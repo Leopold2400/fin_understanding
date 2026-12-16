@@ -1,0 +1,544 @@
+.lab {
+  container: workbook / inline-size;
+  --accent2: #376aef;
+  --tone: #0f9881;
+  --loss: #d35d65;
+}
+.labTabs,
+.labTabs button,
+.lab summary,
+.assumptions h2,
+.sheetTitle,
+.readout strong,
+.labInput,
+.matrixRead,
+.matrixRead span,
+.tooltipLab,
+.plotLegend,
+.plotLegend span,
+.labActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.labTabs {
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+}
+.labTabs button {
+  color: var(--muted);
+  padding: 0 6px 15px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 580;
+}
+.labTabs button[aria-pressed="true"],
+.labTabs button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.labHeading p {
+  margin-top: 5px;
+}
+.labActions {
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.labActions small {
+  font-size: 11px;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: minmax(297px, 0.85fr) minmax(0, 2fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.assumptions {
+  padding: 19px 19px 0;
+}
+.assumptions h2 {
+  font-size: 17px;
+}
+.assumptions h2 svg,
+.sheetTitle svg {
+  color: var(--accent);
+}
+.assumptions select {
+  margin: 16px 0 18px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 9px 10px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.lab details {
+  border-top: 1px solid var(--line);
+}
+.lab summary {
+  padding: 15px 0;
+  font-weight: 605;
+  font-size: 13px;
+}
+.lab summary svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.lab details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.assumptions label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  line-height: 1.4;
+  gap: 5px;
+  margin-bottom: 9px;
+  font-weight: 475;
+  color: var(--text);
+}
+.assumptions label:last-child {
+  margin-bottom: 17px;
+}
+.labInput {
+  width: 37%;
+  min-width: 94px;
+  position: relative;
+  flex-shrink: 0;
+}
+.labInput input[type="number"] {
+  background: var(--soft);
+  border: 1px solid transparent;
+  color: var(--accent);
+  text-align: right;
+  padding: 8px 26px 8px 3px;
+  border-radius: 6px;
+  margin: 0;
+  font: 570 13px "Inter Variable";
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.labInput input::-webkit-outer-spin-button,
+.labInput input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.labInput input:hover {
+  border-color: var(--accent);
+}
+.labInput input[aria-invalid="true"] {
+  border-color: var(--loss);
+}
+.labInput span {
+  position: absolute;
+  right: 6px;
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 11px;
+}
+.assumptions small {
+  border-top: 1px solid var(--line);
+  padding: 15px 0 17px;
+  font-size: 11.5px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 0;
+}
+.metrics > div {
+  padding: 0 clamp(12px, 2cqw, 26px);
+}
+.metrics > div + div {
+  border-left: 1px solid var(--line);
+}
+.metrics strong {
+  font-size: clamp(18px, 2.1cqw, 27px);
+  font-weight: 680;
+  letter-spacing: -0.7px;
+  display: block;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.plot {
+  --primary: var(--accent2);
+  --compare: #a8c0f6;
+}
+.plotLegend {
+  margin-top: 14px;
+  gap: 19px;
+  flex-wrap: wrap;
+}
+.plotLegend span {
+  color: var(--text);
+  font-size: 12px;
+  gap: 6px;
+}
+.plotLegend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.plot .primary {
+  background: var(--primary);
+}
+.plot .gain {
+  background: var(--tone);
+}
+.plot .loss {
+  background: var(--loss);
+}
+.plot .compare {
+  background: var(--compare);
+}
+.plotArea {
+  position: relative;
+  height: clamp(175px, 18cqw, 225px);
+  margin: 29px 0 44px 48px;
+  display: flex;
+}
+.tick {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--line);
+}
+.tick.zero {
+  border-top-style: solid;
+  border-color: var(--muted);
+}
+.tick span {
+  position: absolute;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  color: var(--muted);
+  font: 11px "Inter Variable";
+  white-space: nowrap;
+}
+.period {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.period.selected {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.period .column {
+  display: block;
+  position: relative;
+  width: min(28%, 38px);
+  border-radius: 4px 4px 1px 1px;
+}
+.period .column:first-child:nth-last-child(-n + 3):not(.compare) {
+  width: 56%;
+}
+.period:has(.compare) .column.primary {
+  width: min(28%, 38px);
+}
+.connector {
+  position: absolute;
+  left: 78%;
+  width: 44%;
+  border-top: 1px dashed var(--muted);
+}
+.periodName {
+  position: absolute;
+  top: calc(100% + 10px);
+  color: var(--muted);
+  font-size: 12px;
+}
+.selected .periodName {
+  font-weight: 650;
+  color: var(--accent);
+}
+.tooltipLab,
+.matrixRead {
+  background: var(--bg);
+  padding: 11px 15px;
+  flex-wrap: wrap;
+  color: var(--text);
+  font-size: 12px;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tooltipLab {
+  border-radius: 9px;
+}
+.tooltipLab span strong {
+  margin-left: 3px;
+  color: var(--fg);
+}
+.readout {
+  padding: 18px 22px;
+}
+.readout p,
+.labNotes p,
+.lab .head p,
+.sheetNote {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.readout .warning {
+  background: color-mix(in srgb, #ee9820 14%, var(--surface));
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.labNotes {
+  padding: 0 20px;
+}
+.labNotes p {
+  margin: 0 0 18px;
+}
+.lab .labNotes summary {
+  font-size: 14px;
+}
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.statements .schedule:last-child,
+.valuation .schedule:first-child,
+.buyout .schedule {
+  grid-column: 1/-1;
+}
+.scroller {
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.lab table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.lab th,
+.lab td {
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  min-width: 88px;
+  font-weight: 480;
+}
+.lab thead th {
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 590;
+  white-space: nowrap;
+}
+.lab tr th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.lab tbody th {
+  background: var(--surface);
+}
+.lab .schedule th:first-child {
+  min-width: 180px;
+}
+.lab tr.subtotal > * {
+  background: var(--soft);
+  font-weight: 650;
+}
+.schedule tbody tr:hover :is(th, td) {
+  background: var(--bg);
+}
+.sheetNote,
+.gridNote {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  margin: 0;
+}
+.lab .matrix td {
+  padding: 2px;
+  min-width: 87px;
+}
+.matrix .head {
+  padding-bottom: 14px;
+}
+.matrix button {
+  width: 100%;
+  padding: 11px 18px;
+  text-align: right;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 550;
+  background: var(--bg);
+}
+.matrix .higher {
+  background: color-mix(in srgb, var(--tone) 12%, var(--surface));
+}
+.matrix .lower {
+  background: color-mix(in srgb, var(--loss) 10%, var(--surface));
+}
+.matrix .centre {
+  background: var(--accent2);
+  color: white;
+}
+.matrix button[aria-pressed="true"],
+.matrix button:hover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.matrixRead {
+  padding: 14px 20px;
+}
+.matrixRead span {
+  gap: 4px;
+  font-weight: 585;
+}
+@container workbook (max-width:835px) {
+  .labGrid {
+    grid-template-columns: 265px minmax(0, 1fr);
+  }
+  .assumptions {
+    padding: 14px 13px 0;
+  }
+  .assumptions label {
+    font-size: 12px;
+  }
+  .labInput {
+    min-width: 86px;
+  }
+  .lab .plot {
+    padding: 18px 14px;
+  }
+  .lab .metrics small {
+    font-size: 11px;
+  }
+  .lab .metrics strong {
+    font-size: 16px;
+  }
+  .lab .metrics > div {
+    padding: 0 9px;
+  }
+  .lab .periodName {
+    font-size: 10px;
+  }
+  .lab th,
+  .lab td,
+  .matrix button {
+    padding: 10px;
+  }
+  .sheets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .labHeading p {
+    max-width: 390px;
+  }
+}
+@container workbook (max-width:675px) {
+  .labTabs {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .labTabs button {
+    flex: 1;
+    font-size: 12px;
+    justify-content: center;
+    padding: 0 1px 11px;
+    text-align: center;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .labGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab .labHeading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .labActions {
+    align-items: stretch;
+  }
+  .labHeading p {
+    max-width: none;
+    font-size: 13px;
+  }
+  .assumptions {
+    padding: 18px 16px 0;
+  }
+  .assumptions label {
+    font-size: 13px;
+  }
+  .labGrid .labResults {
+    display: contents;
+  }
+  .metrics {
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    box-shadow: 0 3px 8px #0e1b3412;
+    padding: 13px 0;
+  }
+  .labGrid [role="alert"] {
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 10px 15px;
+    gap: 6px;
+  }
+  .labGrid [role="alert"] > svg {
+    display: none;
+  }
+  .lab .readout {
+    padding: 15px;
+  }
+  .lab .metrics strong {
+    font-size: clamp(13px, 3.8cqw, 20px);
+  }
+  .plotArea {
+    margin-left: 36px;
+  }
+  .plotLegend {
+    gap: 9px;
+  }
+  .plotLegend span,
+  .tick span,
+  .lab .periodName {
+    font-size: 10px;
+  }
+  .tooltipLab {
+    padding: 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .lab table,
+  .matrix button {
+    font-size: 12px;
+  }
+  .lab .schedule th:first-child {
+    min-width: 127px;
+    max-width: 147px;
+    white-space: normal;
+  }
+  .lab .matrix th:first-child {
+    min-width: 63px;
+    max-width: 78px;
+    white-space: normal;
+  }
+  .lab th,
+  .lab td,
+  .matrix button {
+    padding: 9px 8px;
+    min-width: 68px;
+  }
+  .lab .matrix td {
+    min-width: 68px;
+  }
+  .labHeading .btn {
+    width: 100%;
+  }
+}

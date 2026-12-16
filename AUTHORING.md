@@ -38,7 +38,7 @@ topic(
 );
 ```
 
-Add an independently calculated reference answer in src/core.test.ts. Run npm test, build and run the browser checks. If adding a second topic in one difficulty, update the coverage assertion to check the set of levels. The current daily and diagnostic samplers use the first matching topic per slot. Expand their sampling when broadening the bank.
+Add an independently calculated reference answer in src/core.test.ts. Run npm test, build and run the browser checks. The daily challenge draws a seeded sample among topics at the required level in each subject. The diagnostic takes the first topic matching its intended level.
 
 To add a module, append to areas, supply four level records, append a colour and Lucide icon in main.tsx and include its numeric index once in every path. Adjust the daily distribution in progress.ts, diagnostic sizing and interface text if the module count changes. Existing module indices must remain stable.
 
@@ -52,6 +52,32 @@ To add a module, append to areas, supply four level records, append a colour and
 - The debt sweep charges annual interest on opening principal, then repays the lesser of available cash and outstanding debt at year-end. Cash before interest already reflects operating taxes and reinvestment. A cash shortfall requires a separate financing assumption and is rejected. Sponsor returns assume one initial investment and a single exit with no interim distributions.
 - Bond pricing assumes redemption at face value, annual coupons and whole periods with no accrued interest. Portfolio variance is for two fully invested long-only assets. Credit loss is a one-period, undiscounted example. Historical expected shortfall uses equally weighted loss observations and an exact whole-number tail size.
 - Preserve full precision in the engines. Display and accept two decimals except discrete quantities. Check the inputs, the units and a separately worked solution for each new template. For judgement questions, identify relevant evidence and state the conditions under which the answer holds.
+
+## Financial modelling lab
+
+The calculation logic in `src/finance/models.ts` takes percentage points (for example 6 for 6%), monetary values in millions and positive expense magnitudes. Core functions in `src/finance/core.ts` take decimal rates. Report adapters in `src/lab/reports.ts` build labelled, signed rows and practice steps. The schedules display two decimals. The lab rejects inputs outside the ranges in the field definitions and suppresses stale results when the model cannot be calculated.
+
+### Three statements
+
+A single trading year opens with cash 20, receivables 10, inventory 12, equipment 58, payables 10, debt 30, share capital 40 and retained earnings 20. Both sides total 100. All sales and inventory purchases are on credit. Receipts and supplier payments can include opening balances. Trading costs, interest and current taxes settle in cash. Net book value includes current additions less depreciation. The specified charge is assumed to reflect the timing of additions.
+
+Interest uses opening debt. Dividends, debt issuance and repayments occur at year-end. Interest is classified as operating and dividends paid as financing in this exercise. Tax applies to positive pre-tax earnings only. There is no deferred tax, loss relief or VAT. Cash cannot be negative. A warning about negative retained earnings does not establish whether a distribution is legal. The simplified model ignores intrayear liquidity timing. Indirect operating cash is checked against receipts less cash payments, and total assets are checked against liabilities plus equity.
+
+### DCF
+
+The five-year forecast compounds revenue and changes EBITDA margin by a fixed number of percentage points each year. D&A, capex and NWC are percentages of revenue. The increase in NWC is the ratio times the change in sales. Cash taxes apply only to positive EBIT. CAPM derives the levered cost of equity. WACC uses target weights with fully usable interest relief. Cash flows arrive at each year-end.
+
+Year 6 FCFF equals year 5 FCFF grown once at perpetual growth. Sustainable reinvestment is implicit in this continuation assumption. Reassess year 5 before using a case with unusual margins or working capital releases. A non-positive terminal cash flow or a discount rate at or below growth invalidates the perpetuity. The per-share line is in currency units, using millions of shares. A negative signed equity bridge indicates a deficit. The 5 × 5 grid shifts WACC and growth independently by 0.5 percentage point steps. The displayed value is EV.
+
+### LBO
+
+The target is bought cash-free and debt-free. Entry debt equals leverage times base EBITDA. Fees are a percentage of entry EV and are paid at close without tax relief. The sponsor funds the balance. Operating forecasts follow the DCF conventions, with cash taxes assessed after interest on opening principal. The sweep repays a chosen fraction of positive cash after interest, tax, investment and changes in working capital. Repayment cannot exceed principal. Residual cash earns no interest and can cover later deficits. Unfunded shortfalls invalidate the case. No refinancing, mandatory amortisation, interim distributions or exit costs are assumed.
+
+Exit occurs after the fifth annual sweep. EV equals year 5 EBITDA times the exit multiple. Sale proceeds equal EV plus retained cash less remaining debt, floored at zero for sponsor limited liability. At zero proceeds the reported −100% represents total loss. The sensitivity grid reruns sponsor IRR for leverage steps of 0.5× and exit steps of 1×. Invalid or out-of-range combinations show a dash.
+
+### Editing and validation
+
+Update the field definitions, their input groups in `src/lab/Lab.tsx`, the affected report and guide, and the finance reference tests together. Keep the saved keys stable. Each model retains its most recent inputs in the profile, including incomplete edits. Scenarios replace the selected workbook only. A guided run scores the fraction of all steps correct at first submission without a hint. Scores are saved on the final submission. No partial score is recorded when the learner exits early.
 
 ## Progress rules
 

@@ -89,9 +89,11 @@ describe("question bank", () => {
   it("provides unique ids and full level coverage", () => {
     expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
     areas.forEach((_, i) =>
-      expect(topics.filter((t) => t.area === i).map((t) => t.level)).toEqual([
-        0, 1, 2, 3,
-      ]),
+      expect(
+        [
+          ...new Set(topics.filter((t) => t.area === i).map((t) => t.level)),
+        ].sort(),
+      ).toEqual([0, 1, 2, 3]),
     );
   });
   it.each(topics)(
@@ -114,7 +116,8 @@ describe("question bank", () => {
   it("compares each template with an independently worked case at n = 10", () => {
     const expected = [
       10, -12, 10, 90, 85.73, 25, 8.4, 262.29, 120, 73, 69, 18.92, 98, 88, 2.1,
-      40, 120, 286, 23, 66.67, 5.5, 1.2, 10.97, 13, 90.7, 40, 5.77, 4,
+      40, 120, 286, 23, 66.67, 5.5, 1.2, 10.97, 13, 90.7, 40, 5.77, 4, 10, 12,
+      10, 10, 13, 80, 3, 70, 21, 11.11, 4, 16,
     ];
     topics.forEach((t, i) =>
       expect(t.generate(10).answer, t.id).toBeCloseTo(expected[i], 2),

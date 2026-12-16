@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. The first release milestone covers the learning and practice experience. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.2 adds three guided financial models to the learning and practice experience. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -18,6 +18,18 @@ Use **Settings → Export progress** before clearing browsing data or switching 
 4. Use **Practice → Skills diagnostic** for a short starting assessment. Review errors under Performance or select spaced review in Practice.
 5. The ten-question daily challenge uses the device’s local calendar day. Your submitted answers resume on that day. Time includes breaks. Ordinary practice saves attempts, but a reload ends the active session.
 6. Use Ctrl+K or Cmd+K for search, Tab to move, Enter or Space to activate controls and Escape to dismiss a dialogue or mobile menu.
+
+## Explore the modelling lab
+
+Select **Modelling lab** in the sidebar. Each workbook follows a different decision at Alder Components, a fictional manufacturer. Change a blue input or choose a scenario. The tabs save independent cases, so changing one model will not overwrite another. Reset restores the active workbook’s original inputs. Select a chart period or sensitivity cell by mouse, touch or keyboard to inspect exact values.
+
+1. **Three statements** — compare the base case with Late receipts. Closing cash falls from £17.65m to £4.65m. Net profit stays at £10.65m. Check the equal increase in trade receivables.
+2. **DCF valuation** — compare upside and downside operations. Inspect year-end cash flows, WACC, terminal value and the bridge from enterprise to equity value. The sensitivity table holds operating cash flows fixed.
+3. **LBO returns** — adjust financing and deal terms. Compare the debt schedule, sponsor IRR and MOIC across the financing presets. Investigate how much exit value relies on a higher multiple.
+
+Use **Guided exercise** to calculate the active case yourself with the results hidden. The answer review explains each step before moving on. Your best percentage without hints is stored separately from practice XP. Each walkthrough ends with an interpretation question. Reloading ends an unfinished walkthrough.
+
+Existing profiles and earlier backups remain compatible. The 12 new lessons increase the denominator of the completed lessons indicator to 40. Previous completions remain intact.
 
 ## Develop and test
 
@@ -45,27 +57,29 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 
 ## Code map
 
-| Location                               | Responsibility                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------- |
-| src/main.tsx                           | App navigation, dashboard, learning views, settings and local persistence |
-| src/Exercises.tsx                      | Practice filters, input, question checks and explanations                 |
-| src/Statement.tsx                      | Interactive credit sale example                                           |
-| src/finance/core.ts                    | Independent financial functions                                           |
-| src/content/academy.ts                 | Typed lessons, formula entries, questions and career sequences            |
-| src/progress.ts                        | Deterministic daily selection, scheduling, scoring and validation         |
-| src/Art.tsx and src/style.css          | Original vector artwork and responsive light and dark themes              |
-| src/core.test.ts and tests/app.spec.ts | Vitest and Playwright coverage                                            |
-| scripts/package.mjs                    | Checks for external resources and packages the offline file with licences |
+| Location                             | Responsibility                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| src/main.tsx                         | App navigation, dashboard, learning views, settings and local persistence |
+| src/Exercises.tsx                    | Practice filters, input, question checks and explanations                 |
+| src/Statement.tsx                    | Interactive credit sale example                                           |
+| src/finance/core.ts                  | Independent financial functions                                           |
+| src/finance/models.ts                | Workbook inputs, financial engines, consistency checks and scenario grids |
+| src/lab                              | Inputs, schedules, walkthroughs, interactive charts and local model state |
+| src/content/academy.ts               | Typed lessons, formula entries, questions and career sequences            |
+| src/progress.ts                      | Deterministic daily selection, scheduling, scoring and validation         |
+| src/Art.tsx and src/style.css        | Original vector artwork and responsive light and dark themes              |
+| src/**/_.test.ts and tests/_.spec.ts | Vitest and Playwright coverage                                            |
+| scripts/package.mjs                  | Checks for external resources and packages the offline file with licences |
 
 Source edits go in src. Regenerate Academy.html with npm run build. See [the author guide](AUTHORING.md) for formulas, conventions and content changes.
 
 ## Milestones
 
-- **1 · Learning core, ready for review.** 28 short lessons across seven subjects, one per level and subject. 28 generated calculation templates and 28 interpretation questions. Practice, daily challenges, a seven-question diagnostic, track-based ordering, feedback, mastery estimates, achievements, notes, bookmarks, spaced review, backups and formula lookup are functional.
-- **2 · Financial modelling lab.** Extend the credit sale example to transaction entry and a full three-statement model. Add guided DCF and LBO workbooks, sensitivity grids, charts, model checks and more accounting, valuation, buyout and M&A content.
+- **1 · Learning core, complete.** The first milestone introduced 28 lessons covering every subject and difficulty. Practice, daily challenges, a seven-question diagnostic, track-based ordering, feedback, mastery estimates, achievements, notes, bookmarks, spaced review, backups and formula lookup are functional.
+- **2 · Financial modelling lab, ready for review.** Three workbooks, guided calculations, nine scenarios, sensitivity grids, charts and model checks. Twelve additional lessons cover accounting, valuation, buyouts and M&A. The bank contains 40 numerical templates and 40 interpretation questions, separate from the lab walkthroughs.
 - **3 · Curriculum depth.** Reach at least 100 distinct authored questions, expand each syllabus, add six industries of staged cases, new question formats, portfolio and bond calculators, break-even analysis and Monte Carlo.
 - **4 · Professional simulations.** Add six analyst roles, deadlines, inboxes, interviews, model error detection, transparent written-answer rubrics, connected companies and role-specific readiness assessments.
 - **5 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
 - **6 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
 
-The modelling workbooks, simulations and other future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.
+Future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.

@@ -1,3 +1,6 @@
+import { Calculator } from "lucide-react";
+import { Lab } from "./lab/Lab";
+import { emptyLab } from "./lab/state";
 import { Bar } from "./Bar";
 import { Exercise, Review, Practice } from "./Exercises";
 import { Statement } from "./Statement";
@@ -82,6 +85,7 @@ const pages = {
   Dashboard: LayoutDashboard,
   "Learning modules": BookOpen,
   Practice: Layers,
+  "Modelling lab": Calculator,
   "Daily challenge": CalendarDays,
   Performance: ChartNoAxesCombined,
   "Formula library": LibraryBig,
@@ -101,7 +105,8 @@ const icons = [
 ];
 const colours = ["blue", "green", "purple", "orange", "cyan", "red", "blue"];
 const duration = (t: Topic) => 4 + t.level * 2;
-const byArea = (a: number) => topics.filter((t) => t.area === a);
+const byArea = (a: number) =>
+  topics.filter((t) => t.area === a).sort((a, b) => a.level - b.level);
 function AreaIcon({ area }: { area: number }) {
   const Icon = icons[area];
   return (
@@ -619,7 +624,9 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   function diagnose() {
     launch(
       "Skills diagnostic",
-      areas.map((_, i) => task(byArea(i)[i % 2].id, i % 2 === 1)),
+      areas.map((_, i) =>
+        task(byArea(i).find((t) => t.level === i % 2)!.id, i % 2 === 1),
+      ),
     );
   }
   function modules() {
@@ -677,6 +684,28 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             <p>{m(ex.steps)}</p>
           </div>
           {t.id === "links" && <Statement currency={p.currency} />}
+          {t.area <= 3 && (
+            <button
+              className="link"
+              onClick={() => {
+                save({
+                  lab: {
+                    ...(p.lab ?? emptyLab),
+                    selected:
+                      t.area === 0
+                        ? "statements"
+                        : t.area === 2
+                          ? "buyout"
+                          : "valuation",
+                  },
+                });
+                go("Modelling lab");
+              }}
+            >
+              <Calculator size={17} />
+              Explore in the modelling lab
+            </button>
+          )}
           <h3>In practice</h3>
           <p>{t.use}</p>
           <h3>Common mistake</h3>
@@ -977,7 +1006,12 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                       "Replace your current progress and notes with this backup?",
                     )
                   )
-                    save(next);
+                    save({
+                      lab: undefined,
+                      last: undefined,
+                      daily: undefined,
+                      ...next,
+                    });
                 } catch {
                   alert(
                     "This is not a valid Academy backup. Your progress has not changed.",
@@ -1033,6 +1067,12 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       dashboard()
     ) : page === "Learning modules" ? (
       modules()
+    ) : page === "Modelling lab" ? (
+      <Lab
+        state={p.lab ?? emptyLab}
+        save={(lab) => save({ lab })}
+        currency={p.currency}
+      />
     ) : page === "Practice" ? (
       <Practice p={p} launch={launch} diagnose={diagnose} />
     ) : page === challenge ? (
@@ -1094,6 +1134,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               "Dashboard",
               "Learning modules",
               "Practice",
+              "Modelling lab",
               challenge,
               "Performance",
             ] as Page[]

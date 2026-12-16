@@ -23,7 +23,7 @@ test("knowledge check and storage", async ({ page }) => {
   await expect(page.getByText("2 / 2 correct")).toBeVisible();
   await page.reload();
   await expect(page.getByText("20 XP", { exact: true })).toBeVisible();
-  await expect(page.getByText("1 / 28")).toBeVisible();
+  await expect(page.getByText("1 / 40")).toBeVisible();
   await click(page, "Bookmarks");
   await expect(page.getByText("The three financial statements")).toBeVisible();
 });
@@ -93,18 +93,26 @@ test("filtered practice, history and review", async ({ page }) => {
   await page.getByLabel("Format").selectOption("1");
   await page.getByLabel("Session length").selectOption("1");
   await click(page, "Start practice · 1");
+  const selected = (
+    await page
+      .locator("form small")
+      .filter({ hasText: "· Advanced" })
+      .innerText()
+  ).split(" · ")[0];
+  expect([
+    "Separating operational value creation",
+    "Debt schedules and cash sweeps",
+  ]).toContain(selected);
   await page.getByText("Show hint", { exact: false }).click();
   await page.getByPlaceholder("Enter a number").fill("1000");
   await click(page, "Check answer");
   await click(page, "View results");
   await click(page, "Performance");
   await page.getByText("Incorrect answers only").click();
-  await expect(page.locator("summary").last()).toContainText("Debt schedules");
+  await expect(page.locator("summary").last()).toContainText(selected);
   await click(page, "Practice");
   await click(page, "Review now");
-  await expect(
-    page.getByText("Debt schedules and cash sweeps · Advanced"),
-  ).toBeVisible();
+  await expect(page.getByText(selected + " · Advanced")).toBeVisible();
 });
 test("standalone lesson works offline and export restores notes", async ({
   page,

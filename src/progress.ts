@@ -1,3 +1,4 @@
+import { validLab, type LabState } from "./lab/state";
 import { find, topics, paths } from "./content/academy";
 export type Task = { id: string; n: number; choice: boolean };
 export type Attempt = Task & {
@@ -29,6 +30,7 @@ export type Profile = {
   notes: Record<string, string>;
   daily?: Session;
   last?: string;
+  lab?: LabState;
 };
 export const initial: Profile = {
   name: "",
@@ -93,9 +95,10 @@ export function daily(day: string) {
   const rnd = random(Number(day.replaceAll("-", "")));
   const areas = shuffle(paths[0], rnd);
   return Array.from({ length: 10 }, (_, i) => {
-    const t = topics.find(
+    const choices = topics.filter(
       (t) => t.area === areas[i % 7] && t.level === Math.floor(i * 0.4),
-    )!;
+    );
+    const t = choices[Math.floor(rnd() * choices.length)];
     return task(t.id, i % 2 === 1, rnd);
   });
 }
@@ -175,6 +178,7 @@ export function validate(data: unknown): data is Profile {
       ([k, v]) => !!find(k) && typeof v === "string",
     ) &&
     (!p.last || !!find(p.last)) &&
+    (p.lab === undefined || validLab(p.lab)) &&
     (!p.daily ||
       (Array.isArray(p.daily.items) &&
         p.daily.items.length === 10 &&
