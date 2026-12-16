@@ -1,3 +1,4 @@
+import { applied } from "./applied";
 export const formats = [
   "Multiple select",
   "True or false",
@@ -6,6 +7,7 @@ export const formats = [
   "Model completion",
   "Statement completion",
   "Exhibit interpretation",
+  "Applied calculation",
 ] as const;
 export type Format = (typeof formats)[number];
 export type Challenge = {
@@ -33,6 +35,7 @@ const item = (
   build: (n: number) => Challenge,
 ): Drill => ({ key, id, format, build });
 export const drills = [
+  ...applied,
   item("uses", "working", "Multiple select", () => ({
     question:
       "Which movements use operating cash relative to profit, all else equal? Select every applicable movement.",
@@ -316,7 +319,9 @@ export function unpack(value: string): string[] {
   }
 }
 export const numeric = (d: Drill) =>
-  d.format === "Model completion" || d.format === "Statement completion";
+  d.format === "Applied calculation" ||
+  d.format === "Model completion" ||
+  d.format === "Statement completion";
 export function isReady(key: string, n: number, value: string) {
   const d = drillFor(key),
     entries = unpack(value);

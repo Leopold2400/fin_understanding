@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.3 includes 64 lessons, 146 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.4 includes 64 lessons, 300 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -19,11 +19,13 @@ Use **Settings → Export progress** before clearing browsing data or switching 
 5. The ten-question daily challenge uses the device’s local calendar day. Your submitted answers resume on that day. Time includes breaks. Ordinary practice saves attempts, but a reload ends the active session.
 6. Use Ctrl+K or Cmd+K for search, Tab to move, Enter or Space to activate controls and Escape to dismiss a dialogue or mobile menu.
 
-## New practice and case work
+## Question bank and practice
 
-The 146 practice questions comprise 64 calculation templates, 64 interpretation questions and 18 additional exercises. Each calculation template has 20 input variants. The count excludes variants, guided workbook steps and case stages.
+Open **Question bank** to search 300 questions across 64 topics. Filter by module, topic, difficulty, format or status. Use the checkboxes to build a custom set across result pages or practise a random mix of up to ten matches. Your selection stays available when you return from a session until you clear it or reload. Each bookmark here saves an individual question. The separate Bookmarks page retains saved lessons.
 
-In **Practice**, filter by module, difficulty and format. The seven additional formats cover multiple select, true or false, sequencing, matching, missing model cells, statement completion and exhibit interpretation. Try Statement completion to reconcile depreciation across all three statements. Use the up and down buttons to order a sequence. Open an answer in the results to see your reasoning or figures alongside the solution and retry it. Filtered sessions with a limited pool of exercises can be shorter than the requested length.
+Expand **Solution and references** to inspect an example, read the explanation or revisit your own attempts. The bank shows an example input of 10. Practice can use different figures. The incorrect filter uses the most recent attempt at that question. Attempts across modes share a history for each question.
+
+The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations and 77 new true-or-false checks. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
 
 Open **Consulting cases** from the sidebar or Practice. Each case takes about 15–20 minutes. Start with Linden Grocers for a retail expansion decision, or use North Firth Power for a discounted investment case. The other cases cover automotive warranty costs, manufacturing capacity, bank credit decisions and software pricing. Each includes a brief, two choices of hypotheses, two requests for evidence, an exhibit, a calculation, an interpretation and a recommendation. Review each stage before continuing. Reopen a case to resume work after a refresh.
 
@@ -97,9 +99,13 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 
 - **1 · Learning core, complete.** The first milestone introduced 28 lessons covering every subject and difficulty. Practice, daily challenges, a seven-question diagnostic, track-based ordering, feedback, mastery estimates, achievements, notes, bookmarks, spaced review, backups and formula lookup are functional.
 - **2 · Financial modelling lab, complete.** Three workbooks, guided calculations, nine scenarios, sensitivity grids, charts and model checks. Twelve additional lessons cover accounting, valuation, buyouts and M&A. This brought the question bank to 80 prompts.
-- **3 · Curriculum depth, ready for review.** Added 24 lessons across the seven subjects, seven practice formats, six seven-stage cases and four calculators. The question bank now contains 146 prompts. Added tests for calculator reference values, practice scoring, saved cases and mobile use.
-- **4 · Professional simulations.** Add six analyst roles, deadlines, inboxes, interviews, model error detection, transparent written-answer rubrics, connected companies and role-specific readiness assessments.
-- **5 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
-- **6 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
+- **3 · Curriculum depth, complete.** Added 24 lessons across the seven subjects, seven practice formats, six seven-stage cases and four calculators. This brought the bank to 146 prompts. Added tests for calculator reference values, practice scoring, saved cases and mobile use.
+- **4A · Question bank, complete.** Search, filters, individual bookmarks and history, custom sets, solutions and background references.
+- **4B · 300 questions, in review.** 154 additional prompts and an initial reference review across all 64 topics. Complete the specialist source audit before scaling further.
+- **4C and 4D · Content expansion.** Grow to 600 and then 900 distinct questions with reviewed source coverage.
+- **5 · Professional simulations.** Add six analyst roles, deadlines, inboxes, connected companies and role-specific readiness assessments.
+- **6 · Interviews and model review.** Add interview sessions, model error detection and transparent written-answer rubrics.
+- **7 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
+- **8 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
 
 Future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.

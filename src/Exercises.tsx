@@ -1,3 +1,4 @@
+import { reading } from "./content/bank";
 import { drills, formats, drillFor, isReady } from "./content/drills";
 import { DrillView, drillText } from "./DrillView";
 import React, { useState } from "react";
@@ -221,7 +222,10 @@ export function Practice({
     </>
   );
 }
-function solution(a: Attempt) {
+export function solution(
+  a: Task & Pick<Attempt, "currency" | "value" | "correct">,
+) {
+  const ref = reading(a.id);
   const d = a.drill ? drillFor(a.drill).build(a.n) : undefined;
   const t = find(a.id),
     ex = t.generate(a.n),
@@ -231,19 +235,31 @@ function solution(a: Attempt) {
       <strong>
         {a.correct ? "Correct" : "Correct answer"} ·{" "}
         {d
-          ? drillText(a, a.value, true)
+          ? m(drillText(a, a.value, true))
           : a.choice
             ? t.choices[0]
             : fmt(ex.answer) + " " + m(ex.unit)}
       </strong>
       <p>{d ? m(d.explain) : a.choice ? t.reason : m(ex.steps)}</p>
-      <div className="formula">{d?.formula ?? t.formula}</div>
+      <div className="formula">{m(d?.formula ?? t.formula)}</div>
       <p>
         <strong>Watch for</strong> {d?.pitfall ?? t.pitfall}
       </p>
       <p>
         <strong>Analyst application</strong> {t.use}
       </p>
+      <small>
+        Background reading ·{" "}
+        <a
+          className="sourceLink"
+          href={ref.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {ref.label}
+        </a>
+        {ref.further && <span> · Further reading · {ref.further}</span>}
+      </small>
     </>
   );
 }

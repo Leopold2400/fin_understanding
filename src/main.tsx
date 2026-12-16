@@ -1,3 +1,5 @@
+import { Bank, useBank } from "./Bank";
+import { ListChecks } from "lucide-react";
 import type { Tool } from "./finance/calculators";
 import { Cases } from "./cases/Cases";
 import { caseXP } from "./cases/state";
@@ -89,6 +91,7 @@ const pages = {
   Dashboard: LayoutDashboard,
   "Learning modules": BookOpen,
   Practice: Layers,
+  "Question bank": ListChecks,
   "Consulting cases": FolderKanban,
   "Modelling lab": Calculator,
   "Daily challenge": CalendarDays,
@@ -133,6 +136,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     [search, query] = useState(""),
     [modal, show] = useState(""),
     dialog = useRef<HTMLDialogElement>(null);
+  const bankState = useBank();
   const [note, edit] = useState(""),
     [now, tick] = useState(Date.now);
   useEffect(() => {
@@ -210,7 +214,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   const challenge = "Daily challenge";
   function launch(mode: string, items: Task[]) {
     clear();
-    if (mode === challenge) setPage(challenge);
+    if (mode === "Question bank") setPage("Question bank");
+    else if (mode === challenge) setPage(challenge);
     else if (mode !== "Knowledge check") setPage("Practice");
     const s =
       mode === challenge && today
@@ -804,6 +809,11 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               Next lesson <ArrowRight size={17} />
             </button>
           )}
+          {s.mode === "Question bank" && (
+            <button className="btn" onClick={() => go("Question bank")}>
+              Back to question bank
+            </button>
+          )}
           <button className="btn secondary" onClick={() => go("Dashboard")}>
             Back to dashboard
           </button>
@@ -1051,6 +1061,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                     save({
                       lab: undefined,
                       casebook: undefined,
+                      savedQuestions: undefined,
                       last: undefined,
                       daily: undefined,
                       ...next,
@@ -1092,7 +1103,9 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             go(
               session.mode === "Knowledge check"
                 ? "Learning modules"
-                : "Dashboard",
+                : session.mode === "Question bank"
+                  ? "Question bank"
+                  : "Dashboard",
               session.mode === "Knowledge check"
                 ? find(session.items[0].id).area
                 : -1,
@@ -1118,6 +1131,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       />
     ) : page === "Consulting cases" ? (
       <Cases data={p.casebook ?? {}} save={(casebook) => save({ casebook })} />
+    ) : page === "Question bank" ? (
+      <Bank state={bankState} p={p} launch={launch} save={save} />
     ) : page === "Practice" ? (
       <Practice
         p={p}
@@ -1184,6 +1199,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               "Dashboard",
               "Learning modules",
               "Practice",
+              "Question bank",
               "Consulting cases",
               "Modelling lab",
               challenge,

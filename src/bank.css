@@ -1,0 +1,82 @@
+.bankFilters {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+.bankFilters label {
+  min-width: 0;
+}
+.bankFilters select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.bankSearch {
+  position: relative;
+}
+.bankSearch svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.bank .bankSearch input[type="search"] {
+  width: 100%;
+  padding-left: 40px;
+  margin: 0;
+}
+.bankItem {
+  padding: 18px 24px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bankItem + .bankItem {
+  border-top: 1px solid var(--line);
+}
+.bankItem > p {
+  font-weight: 550;
+  color: var(--fg);
+}
+.bankItem summary {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 540;
+}
+.bankItem details[open] > .stack {
+  margin-top: 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 17px;
+}
+.bank .line {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bankItem [aria-pressed="true"],
+.sourceLink {
+  color: var(--accent);
+}
+.bankItem input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.bank button:disabled {
+  opacity: 0.5;
+}
+.bankActions strong {
+  margin-right: auto;
+}
+@media (max-width: 1100px) {
+  .bankFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bankFilters label:last-child {
+    grid-column: span 2;
+  }
+  .bankItem {
+    padding: 15px;
+  }
+}

@@ -144,7 +144,10 @@ for (const format of formats) {
       else if (format === "Matching") {
         for (const select of await page.locator("form select").all())
           await select.selectOption({ index: 1 });
-      } else if (format.endsWith("completion")) {
+      } else if (
+        format.endsWith("completion") ||
+        format === "Applied calculation"
+      ) {
         for (const input of await page.locator("form input").all())
           await input.fill("-10");
       } else await page.locator("form .option").first().click();

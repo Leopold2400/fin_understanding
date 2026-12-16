@@ -1,3 +1,4 @@
+import { bank, keyOf } from "./content/bank";
 import { drillFor, grade } from "./content/drills";
 import { validCases, type Casebook } from "./cases/state";
 import { validLab, type LabState } from "./lab/state";
@@ -34,6 +35,7 @@ export type Profile = {
   last?: string;
   lab?: LabState;
   casebook?: Casebook;
+  savedQuestions?: string[];
 };
 export const initial: Profile = {
   name: "",
@@ -185,6 +187,9 @@ export function validate(data: unknown): data is Profile {
       ([k, v]) => !!find(k) && typeof v === "string",
     ) &&
     (!p.last || !!find(p.last)) &&
+    (p.savedQuestions === undefined ||
+      (Array.isArray(p.savedQuestions) &&
+        p.savedQuestions.every((k) => bank.some((q) => keyOf(q) === k)))) &&
     (p.casebook === undefined || validCases(p.casebook)) &&
     (p.lab === undefined || validLab(p.lab)) &&
     (!p.daily ||

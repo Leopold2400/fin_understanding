@@ -8,7 +8,11 @@ export function drillText(item: Task, value: string, showSolution = false) {
     question = d.build(item.n);
   const result = showSolution ? question.answers : unpack(value);
   return result
-    .map((a, i) => (question.labels ? question.labels[i] + " = " + a : a))
+    .map((a, i) =>
+      question.labels && question.labels.length > 1
+        ? question.labels[i] + " = " + a
+        : a,
+    )
     .join(d.format === "Sequence" ? " → " : " · ");
 }
 function Exhibit({ q, m }: { q: Challenge; m: (s: string) => string }) {
