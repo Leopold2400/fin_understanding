@@ -1,0 +1,61 @@
+# Content and financial conventions
+
+## Lesson and exercise records
+
+The file `src/content/academy.ts` exports typed topic records. Each topic has a stable text ID, an area index, a difficulty index, a title, a concept explanation, a formula, a professional application and a common mistake. A record supplies two related exercises.
+
+- The calculation generator accepts an integer n from 2 through 21. It returns a prompt with the assumptions, an unrounded numeric answer, solution steps and an input unit. The worked example uses n = 10. Standard calculations accept an absolute error of 0.005 in displayed units, with a small floating-point allowance. Whole jobs require the exact integer.
+- The interpretation record has a challenge, a correct answer, two distractors and a reason. The first stored choice is correct. The interface shuffles the options deterministically. Keep the answer texts unique.
+- The runtime identity is the topic ID plus the choice flag. A saved attempt also records n, currency, answer, timestamp, local date, hint usage, mode, result and XP. Keep IDs and templates stable for historical review. Give materially revised exercises new IDs and retain compatibility with saved history.
+- The concept doubles as a hint for interpretation. The formula is the hint for calculations. Estimates of 4, 6, 8 and 10 minutes refer to the full lesson. Learners can access any lesson without prerequisite locks.
+
+## Add an exercise
+
+Copy a similar topic into the topics array, change the ID and arguments, and supply both a numerical exercise and an interpretation question. A simple example follows.
+
+```ts
+topic(
+  "inventory-days",
+  0,
+  1,
+  "Inventory days",
+  "Days held compares average stock at cost with the daily cost of sales.",
+  "Inventory days = average inventory × 365 ÷ annual cost of sales",
+  "Compare stock investment across periods with similar seasonality.",
+  "Using revenue mixes selling prices and cost values.",
+  (n) =>
+    q(
+      `Annual cost of sales is £365m. Average stock is £${n}m. Find inventory days.`,
+      n,
+      `Daily cost of sales is £1m. Divide £${n}m by £1m per day.`,
+      "days",
+    ),
+  "At constant annual cost of sales, average stock doubles. What happens to days held?",
+  "It doubles",
+  "It halves",
+  "It stays constant",
+  "The numerator doubles while the denominator stays fixed.",
+);
+```
+
+Add an independently calculated reference answer in src/core.test.ts. Run npm test, build and run the browser checks. If adding a second topic in one difficulty, update the coverage assertion to check the set of levels. The current daily and diagnostic samplers use the first matching topic per slot. Expand their sampling when broadening the bank.
+
+To add a module, append to areas, supply four level records, append a colour and Lucide icon in main.tsx and include its numeric index once in every path. Adjust the daily distribution in progress.ts, diagnostic sizing and interface text if the module count changes. Existing module indices must remain stable.
+
+## Accounting and valuation
+
+- Use British terminology and IFRS-oriented examples. Specific tax rates are hypothetical. All services are delivered as described, exclusive of VAT. The opening credit sale has no costs, dividends, tax or other movements. Receivables and cash sum to earned revenue. Net profit closes to retained earnings.
+- Book depreciation and tax allowances coincide only where the question specifies. The tax shield assumes sufficient taxable income and immediate cash tax settlement. The simplified operating working capital definition excludes cash and financing debt.
+- Currency amounts default to millions unless the displayed unit says otherwise. Alternative symbols relabel a fictional example at the same scale. The FX lesson fixes its currency pair. Enter percentage answers in percentage points. The engines generally receive decimal rates, while volatility units may be percentages if used consistently.
+- Cash flow is positive for inflows. Capex, increases in working capital, expenses and debt balances enter the formulas as positive amounts where described. A signed cash impact may be negative. FCFF uses after-tax EBIT plus non-cash D&A less capex and incremental operating working capital.
+- Discounting uses annual effective rates and year-end flows. WACC uses target market weights, a usable debt tax shield and only debt and equity. The growing perpetuity starts one year after the forecast, with WACC above sustainable growth. The simplified equity bridge deducts debt and adds excess cash. There are no preference, lease, minority or other claims unless specified.
+- The debt sweep charges annual interest on opening principal, then repays the lesser of available cash and outstanding debt at year-end. Cash before interest already reflects operating taxes and reinvestment. A cash shortfall requires a separate financing assumption and is rejected. Sponsor returns assume one initial investment and a single exit with no interim distributions.
+- Bond pricing assumes redemption at face value, annual coupons and whole periods with no accrued interest. Portfolio variance is for two fully invested long-only assets. Credit loss is a one-period, undiscounted example. Historical expected shortfall uses equally weighted loss observations and an exact whole-number tail size.
+- Preserve full precision in the engines. Display and accept two decimals except discrete quantities. Check the inputs, the units and a separately worked solution for each new template. For judgement questions, identify relevant evidence and state the conditions under which the answer holds.
+
+## Progress rules
+
+- A correct answer receives 10, 15, 20 or 25 XP by difficulty, or 5 XP with a hint. An incorrect answer receives zero. Every 200 XP adds a level. Any submitted answer counts as an active day. The streak remains through the day after the last practice until that day ends.
+- Lesson completion requires two correct answers during the same knowledge check. Mastery is a separate estimate. The last 12 relevant attempts carry a 30-day half-life, a difficulty weight from 1 to 1.75, and 60% credit for hinted successes. Divide weighted success by total weight plus one to dampen sparse results. Unattempted subjects show a dash. This heuristic has not been validated as a professional assessment.
+- A missed topic is immediately due. Hinted success schedules review in one day. Consecutive independent successes schedule 3, 7, 14 and then 30 days. Reviews use the latest attempt for each topic. A due topic can be practised in the Practice screen.
+- Daily challenges use a local YYYY-MM-DD seed. Ten slots cover seven areas with three beginner, two intermediate, three advanced and two expert tasks. Completion time runs from launch through the final submission. A new local day starts a new challenge. Only the current challenge resumes. History retains individual attempts.

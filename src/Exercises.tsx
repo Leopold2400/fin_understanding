@@ -1,0 +1,366 @@
+import React, { useState } from "react";
+import {
+  ArrowRight,
+  ChevronDown,
+  X,
+  Compass,
+  Lightbulb,
+  NotebookPen,
+  CircleCheck,
+} from "lucide-react";
+import { areas, levels, topics, find, money, fmt } from "./content/academy";
+import {
+  shuffle,
+  task,
+  due,
+  options,
+  seconds,
+  type Profile,
+  type Task,
+  type Session,
+  type Attempt,
+} from "./progress";
+import { Bar } from "./Bar";
+export function Practice({
+  p,
+  launch,
+  diagnose,
+}: {
+  p: Profile;
+  launch: (mode: string, items: Task[]) => void;
+  diagnose: () => void;
+}) {
+  const [a, area] = useState(-1),
+    [l, level] = useState(-1),
+    [type, format] = useState(0),
+    [size, count] = useState(5);
+  const list = topics.filter(
+    (t) => (a < 0 || t.area === a) && (l < 0 || t.level === l),
+  );
+  const review = due(p);
+  function begin() {
+    const variants = shuffle(
+      list.flatMap((t) =>
+        type === 1
+          ? [task(t.id)]
+          : type === 2
+            ? [task(t.id, true)]
+            : [task(t.id, true), task(t.id)],
+      ),
+    );
+    const items = variants.slice(0, size);
+    while (type !== 2 && items.length < size) {
+      const id = shuffle(list)[0].id;
+      let n = task(id).n;
+      while (items.some((i) => i.n === n && i.id === id && !i.choice))
+        n = (n % 20) + 2;
+      items.push({ id, n, choice: false });
+    }
+    launch("Practice", items);
+  }
+  return (
+    <>
+      <h1>Build a practice session</h1>
+      <div className="grid lower">
+        <section className="card article stack">
+          <label>
+            Module
+            <select value={a} onChange={(e) => area(+e.target.value)}>
+              <option value="-1">All modules</option>
+              {areas.map((v, i) => (
+                <option value={i} key={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Difficulty
+            <select value={l} onChange={(e) => level(+e.target.value)}>
+              <option value="-1">All levels</option>
+              {levels.map((v, i) => (
+                <option value={i} key={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Format
+            <select value={type} onChange={(e) => format(+e.target.value)}>
+              {["Mixed questions", "Calculations", "Financial intuition"].map(
+                (v, i) => (
+                  <option value={i} key={v}>
+                    {v}
+                  </option>
+                ),
+              )}
+            </select>
+          </label>
+          <label>
+            Session length
+            <select value={size} onChange={(e) => count(+e.target.value)}>
+              {[1, 5, 10].map((v) => (
+                <option key={v} value={v}>
+                  {v} {v === 1 ? "question" : "questions"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="btn" onClick={begin}>
+            Start practice · {type === 2 ? Math.min(list.length, size) : size}
+            <ArrowRight size={17} />
+          </button>
+        </section>
+        <div className="stack">
+          <section className="card padded stack">
+            <Compass />
+            <h2>Skills diagnostic</h2>
+            <p>
+              Sample each subject in seven questions and find a starting point.
+            </p>
+            <button className="btn secondary" onClick={diagnose}>
+              Take diagnostic
+            </button>
+          </section>
+          <section className="card padded stack">
+            <h2>Spaced review</h2>
+            <p>
+              {review.length
+                ? review.length + " topics ready for another attempt."
+                : "Nothing due yet. Missed questions appear here first."}
+            </p>
+            {review.length > 0 && (
+              <button
+                className="btn secondary"
+                onClick={() =>
+                  launch(
+                    "Review",
+                    review.map((a) => ({
+                      id: a.id,
+                      n: (a.n % 20) + 2,
+                      choice: a.choice,
+                    })),
+                  )
+                }
+              >
+                Review now
+              </button>
+            )}
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+function solution(a: Attempt) {
+  const t = find(a.id),
+    ex = t.generate(a.n),
+    m = (s: string) => money(s, t, a.currency);
+  return (
+    <>
+      <strong>
+        {a.correct ? "Correct" : "Correct answer"} ·{" "}
+        {a.choice ? t.choices[0] : fmt(ex.answer) + " " + m(ex.unit)}
+      </strong>
+      <p>{a.choice ? t.reason : m(ex.steps)}</p>
+      <div className="formula">{t.formula}</div>
+      <p>
+        <strong>Watch for</strong> {t.pitfall}
+      </p>
+      <p>
+        <strong>Analyst application</strong> {t.use}
+      </p>
+    </>
+  );
+}
+export function Review({ a, retry }: { a: Attempt; retry: () => void }) {
+  const t = find(a.id);
+  return (
+    <details>
+      <summary className="row">
+        {a.correct ? (
+          <CircleCheck size={18} className="positive" />
+        ) : (
+          <X className="negative" size={18} />
+        )}
+        <div className="grow">
+          <strong>{t.title}</strong>
+          <small>
+            {a.date} · {a.mode} · +{a.xp} XP
+          </small>
+        </div>
+        <ChevronDown size={16} />
+      </summary>
+      <div className="padded stack">
+        <p>
+          {a.choice
+            ? t.challenge
+            : money(t.generate(a.n).prompt, t, a.currency)}
+        </p>
+        <p>Your answer — {a.value}</p>
+        {solution(a)}
+        <button className="btn secondary" onClick={retry}>
+          Try a similar calculation
+        </button>
+      </div>
+    </details>
+  );
+}
+type ExerciseProps = {
+  s: Session;
+  onSubmit: (v: string, h: boolean) => void;
+  leave: () => void;
+  finish: () => void;
+  mark: (id: string) => React.ReactNode;
+  noteFor: (id: string) => void;
+  now: number;
+};
+export function Exercise({
+  s,
+  onSubmit,
+  leave,
+  finish,
+  mark,
+  noteFor,
+  now,
+}: ExerciseProps) {
+  const [index, step] = useState(s.answers.length),
+    [value, enter] = useState(""),
+    [hint, reveal] = useState(false);
+  const item = s.items[index],
+    topic = find(item.id),
+    ex = topic.generate(item.n),
+    a = s.answers[index],
+    m = (v: string) => money(v, topic, s.currency);
+  const valid = item.choice
+    ? !!value
+    : /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()) &&
+      Number.isFinite(Number(value));
+  function next() {
+    if (index + 1 === s.items.length) finish();
+    else {
+      step(index + 1);
+      enter("");
+      reveal(false);
+      window.scrollTo(0, 0);
+    }
+  }
+  return (
+    <div className="reading stack">
+      <div className="line">
+        <button className="link" onClick={leave}>
+          <X size={16} />
+          End session
+        </button>
+        <small>
+          {s.mode} · {seconds((a?.time || now) - s.start)}
+        </small>
+      </div>
+      <form
+        key={index}
+        className="card article stack"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!a && valid) onSubmit(value, hint);
+        }}
+      >
+        <div className="line">
+          <strong>
+            Question {index + 1} of {s.items.length}
+          </strong>
+          <div className="inline">
+            {mark(topic.id)}
+            <button
+              type="button"
+              className="icon"
+              title="Take notes"
+              onClick={() => noteFor(topic.id)}
+            >
+              <NotebookPen size={19} />
+            </button>
+          </div>
+        </div>
+        <Bar value={(s.answers.length / s.items.length) * 100} />
+        <small>
+          {topic.title} · {levels[topic.level]}
+        </small>
+        <h2>{item.choice ? topic.challenge : m(ex.prompt)}</h2>
+        {item.choice ? (
+          options(item).map((v, i) => (
+            <button
+              type="button"
+              aria-pressed={value === v}
+              disabled={!!a}
+              key={v}
+              className={
+                "option " +
+                (value === v ? "picked " : "") +
+                (a && v === topic.choices[0] ? "right" : "")
+              }
+              onClick={() => enter(v)}
+            >
+              {"ABC"[i]}. {v}
+            </button>
+          ))
+        ) : (
+          <label>
+            Your answer ({m(ex.unit)})
+            <input
+              autoFocus
+              disabled={!!a}
+              value={value}
+              inputMode="text"
+              placeholder="Enter a number"
+              onChange={(e) => enter(e.target.value)}
+            />
+            <small>
+              {ex.unit === "jobs"
+                ? "Enter whole jobs."
+                : "Round to two decimal places. Use a decimal point and omit unit symbols."}
+            </small>
+          </label>
+        )}
+        {a ? (
+          <>
+            <div
+              className={"example stack " + (a.correct ? "right" : "miss")}
+              role="status"
+            >
+              <h3>
+                {a.correct
+                  ? "Well done · +" + a.xp + " XP"
+                  : "Incorrect · let’s review"}
+              </h3>
+              {solution(a)}
+            </div>
+            <button autoFocus type="button" className="btn" onClick={next}>
+              {index === s.items.length - 1 ? "View results" : "Next question"}{" "}
+              <ArrowRight size={17} />
+            </button>
+          </>
+        ) : (
+          <>
+            {hint ? (
+              <div className="formula">
+                {item.choice ? topic.concept : topic.formula}
+              </div>
+            ) : (
+              <button
+                className="link"
+                type="button"
+                onClick={() => reveal(true)}
+              >
+                <Lightbulb size={17} />
+                Show hint · reduces XP
+              </button>
+            )}
+            <button disabled={!valid} className="btn">
+              Check answer
+            </button>
+          </>
+        )}
+      </form>
+    </div>
+  );
+}
