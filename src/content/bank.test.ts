@@ -4,8 +4,8 @@ import { topics } from "./academy";
 import { applied } from "./applied";
 import { initial, validate, correct } from "../progress";
 
-it("includes every topic, stable identifiers and a reading for all 600 questions", () => {
-  expect(bank).toHaveLength(600);
+it("includes every topic, stable identifiers and a reading for all 900 questions", () => {
+  expect(bank).toHaveLength(900);
   expect(new Set(bank.map(keyOf)).size).toBe(bank.length);
   for (const t of topics) {
     expect(bank.filter((q) => q.id === t.id).length).toBeGreaterThanOrEqual(4);
@@ -41,4 +41,14 @@ it("checks new numerical templates against worked inputs at ten, plus rounding a
       ).toBe(true);
     }
   });
+});
+
+it("meets the category targets and gives every lesson at least one linked exhibit", () => {
+  const counts = Array(7).fill(0);
+  for (const t of topics) {
+    const questions = bank.filter((q) => q.id === t.id);
+    counts[t.area] += questions.length;
+    expect(questions.length).toBeGreaterThanOrEqual(10);
+  }
+  expect(counts).toEqual([120, 150, 100, 100, 130, 150, 150]);
 });

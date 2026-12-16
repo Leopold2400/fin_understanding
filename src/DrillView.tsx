@@ -6,7 +6,11 @@ import { find, money } from "./content/academy";
 export function drillText(item: Task, value: string, showSolution = false) {
   const d = drillFor(item.drill!),
     question = d.build(item.n);
-  const result = showSolution ? question.answers : unpack(value);
+  const result = showSolution
+    ? d.format === "Exhibit calculation"
+      ? question.answers.map((v) => String(Number(Number(v).toFixed(2))))
+      : question.answers
+    : unpack(value);
   return result
     .map((a, i) =>
       question.labels && question.labels.length > 1

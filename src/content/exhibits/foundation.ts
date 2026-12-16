@@ -216,7 +216,7 @@ Which change eliminates just the cross term while keeping exposures unchanged?|S
 40 144 16 24 13.56466
 
 tail|losses|Historical tail sample|Ten equally likely daily losses in £k. Four are zero. The other six are below. At 80% confidence use the smaller loss of the two worst days as VaR.|F13-m00080
-Loss one=1|Loss two=2|Loss three=3|Loss four=4|Loss five=8|Loss six=10+n
+Loss one=1|Loss two=2|Loss three=3|Loss four=4|Loss five=6+n/5|Loss six=10+n
 probability of positive loss in per cent=100*6/10|mean loss=(a+b+c+d+e+f)/10|stated 80% VaR=e|expected shortfall at 80%=(e+f)/2|tail mean in excess of VaR=D-C
 What if only the single worst loss rises?|Shortfall rises while this VaR stays flat|Both measures fall|VaR rises by the entire increase|The cutoff stays at the second worst loss under the specified convention. A tail average includes the worst day.
 60 3.8 8 14 6

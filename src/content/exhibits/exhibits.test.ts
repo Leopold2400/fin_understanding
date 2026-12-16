@@ -42,5 +42,5 @@ it("checks exhibit totals, reference answers and variants", () => {
     }
     expect.soft(snapshots.size, e.slug).toBe(20);
   }
-  expect(counts).toEqual([37, 55, 31, 31, 48, 48, 50]);
+  expect(counts).toEqual([74, 109, 62, 62, 90, 97, 106]);
 });

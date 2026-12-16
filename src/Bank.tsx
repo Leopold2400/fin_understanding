@@ -1,5 +1,5 @@
 import { drillFor } from "./content/drills";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Bookmark, Search } from "lucide-react";
 import { bank, keyOf, prompt, formatOf } from "./content/bank";
 import { areas, levels, find, topics } from "./content/academy";
@@ -35,7 +35,16 @@ export function Bank({
 }) {
   const { query, set, picks, select } = state,
     starred = p.savedQuestions ?? [];
-  const getLog = (q: Task) => p.history.filter((a) => keyOf(a) === keyOf(q));
+  const history = useMemo(() => {
+    const byQuestion = new Map<string, Profile["history"]>();
+    for (const a of p.history) {
+      const key = keyOf(a);
+      if (!byQuestion.has(key)) byQuestion.set(key, []);
+      byQuestion.get(key)!.push(a);
+    }
+    return byQuestion;
+  }, [p.history]);
+  const getLog = (q: Task) => history.get(keyOf(q)) ?? [];
   const match = bank.filter((q) => {
     const t = find(q.id);
     if (

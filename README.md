@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.4 includes 64 lessons, 600 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.4 includes 64 lessons, 900 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -21,11 +21,11 @@ Use **Settings → Export progress** before clearing browsing data or switching 
 
 ## Question bank and practice
 
-Open **Question bank** to search 600 questions across 64 topics. Filter by module, topic, difficulty, format or status. Use the checkboxes to build a custom set across result pages or practise a random mix of up to ten matches. Your selection stays available when you return from a session until you clear it or reload. Each bookmark here saves an individual question. The separate Bookmarks page retains saved lessons.
+Open **Question bank** to search 900 questions across 64 topics. Filter by module, topic, difficulty, format or status. Use the checkboxes to build a custom set across result pages or practise a random mix of up to ten matches. Your selection stays available when you return from a session until you clear it or reload. Each bookmark here saves an individual question. The separate Bookmarks page retains saved lessons.
 
 Expand **Solution and references** to inspect an example, read the explanation or revisit your own attempts. The bank shows an example input of 10. Practice can use different figures. The incorrect filter uses the most recent attempt at that question. Attempts across modes share a history for each question.
 
-The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations 77 new true-or-false checks and 300 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
+The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations 77 new true-or-false checks and 600 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
 
 Open **Consulting cases** from the sidebar or Practice. Each case takes about 15–20 minutes. Start with Linden Grocers for a retail expansion decision, or use North Firth Power for a discounted investment case. The other cases cover automotive warranty costs, manufacturing capacity, bank credit decisions and software pricing. Each includes a brief, two choices of hypotheses, two requests for evidence, an exhibit, a calculation, an interpretation and a recommendation. Review each stage before continuing. Reopen a case to resume work after a refresh.
 
@@ -103,7 +103,7 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **4A · Question bank, complete.** Search, filters, individual bookmarks and history, custom sets, solutions and background references.
 - **4B · 300 questions, in review.** 154 additional prompts and an initial reference review across all 64 topics. Direct specialist source review remains open. See SOURCES.md for scope.
 - **4C · 600 questions.** Added 49 linked exhibits with 251 calculations and 49 interpretation questions.
-- **4D · 900 questions.** Expand coverage across all modules.
+- **4D · 900 questions.** The 98 exhibits include 502 numeric outputs and 98 supported decisions. Totals by module are 120 accounting, 150 valuation, 100 private equity, 100 M&A, 130 consulting, 150 risk and 150 markets. Each topic has at least ten questions.
 - **5 · Professional simulations.** Add six analyst roles, deadlines, inboxes, connected companies and role-specific readiness assessments.
 - **6 · Interviews and model review.** Add interview sessions, model error detection and transparent written-answer rubrics.
 - **7 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.

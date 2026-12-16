@@ -33,7 +33,7 @@ function parse(raw: string) {
   function build(i: number, n: number): Challenge {
     const { values, table } = run(n);
     const cell = targets[i];
-    const common = { table, context, pitfall: reason, source, group: slug };
+    const common = { table, context, source, group: slug };
     if (!cell)
       return {
         ...common,
@@ -87,10 +87,25 @@ function parse(raw: string) {
       labels: ["Your answer · up to two decimals"],
       answers: [String(Number(values[cell.ref].toFixed(9)))],
       hint,
+      pitfall: cell.formula.includes("ceil")
+        ? "A fractional requirement must be rounded up when only whole units are available."
+        : cell.formula.includes("floor")
+          ? "A partially completed unit cannot be counted towards capacity."
+          : cell.formula.includes("max(") || cell.formula.includes("min(")
+            ? "Apply the stated cap or floor after computing the unconstrained amount."
+            : cell.formula.includes("^")
+              ? "Match compounding periods to the dates in the exhibit. Use the rate for one period."
+              : cell.formula.includes("100")
+                ? "Check the scale of rates, money and percentages before rounding the final answer."
+                : working.length > 1
+                  ? "Carry unrounded intermediate results forward. Verify signs before combining the components."
+                  : "Check the direction of the flow and the units of the requested line.",
       formula: working.join("\n"),
       explain:
-        "Use the exhibit inputs at full precision. The working below shows how to obtain " +
-        cell.label +
+        "Calculation method · " + cell.label.charAt(0).toUpperCase() +
+        cell.label.slice(1) +
+        " = " +
+        hint +
         ".",
     };
   }
