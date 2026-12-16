@@ -1,3 +1,7 @@
+import type { Tool } from "./finance/calculators";
+import { Cases } from "./cases/Cases";
+import { caseXP } from "./cases/state";
+import { FolderKanban } from "lucide-react";
 import { Calculator } from "lucide-react";
 import { Lab } from "./lab/Lab";
 import { emptyLab } from "./lab/state";
@@ -85,6 +89,7 @@ const pages = {
   Dashboard: LayoutDashboard,
   "Learning modules": BookOpen,
   Practice: Layers,
+  "Consulting cases": FolderKanban,
   "Modelling lab": Calculator,
   "Daily challenge": CalendarDays,
   Performance: ChartNoAxesCombined,
@@ -191,7 +196,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   const date = new Date(now),
     day = localDay(date),
     today = p.daily?.day === day ? p.daily : undefined;
-  const xp = p.history.reduce((s, a) => s + a.xp, 0),
+  const xp = caseXP(p.casebook) + p.history.reduce((s, a) => s + a.xp, 0),
     level = 1 + Math.floor(xp / 200);
   const ordered = paths[p.track].flatMap(byArea);
   const next = ordered.find((t) => !p.completed.includes(t.id));
@@ -365,8 +370,10 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       d.setDate(date.getDate() - ((date.getDay() + 6) % 7) + i);
       return d;
     });
-    const active = dates.filter((d) =>
-      p.history.some((h) => h.date === localDay(d)),
+    const active = dates.filter(
+      (d) =>
+        p.history.some((h) => h.date === localDay(d)) ||
+        Object.values(p.casebook ?? {}).some((e) => e.credit === localDay(d)),
     );
     return (
       <section className="card padded">
@@ -408,6 +415,10 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   const awards = [
     ["First steps", p.history.length > 0],
     ["Lesson complete", !!p.completed.length],
+    [
+      "Client adviser",
+      Object.values(p.casebook ?? {}).some((e) => e.done || e.replay),
+    ],
     ["On a roll", streak(p) >= 3],
     ["Century club", xp >= 100],
     [
@@ -593,6 +604,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                           "Review",
                           reviews.map((a) => ({
                             ...task(a.id, a.choice),
+                            drill: a.drill,
                             n: (a.n % 20) + 2,
                           })),
                         )
@@ -645,6 +657,23 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     );
   }
   function reader(t: Topic) {
+    const links: Record<string, Tool> = {
+      break: "breakeven",
+      margin: "breakeven",
+      pricing: "breakeven",
+      capacity: "breakeven",
+      variance: "portfolio",
+      sharpe: "portfolio",
+      stress: "portfolio",
+      expected: "portfolio",
+      bond: "bonds",
+      duration: "bonds",
+      curve: "bonds",
+      tail: "monte",
+      simulation: "monte",
+      statistics: "monte",
+    };
+    const calculator = links[t.id];
     const ex = t.generate(10),
       m = (s: string) => money(s, t, p.currency);
     return (
@@ -684,15 +713,17 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             <p>{m(ex.steps)}</p>
           </div>
           {t.id === "links" && <Statement currency={p.currency} />}
-          {t.area <= 3 && (
+          {(t.area <= 3 || calculator) && (
             <button
               className="link"
               onClick={() => {
                 save({
                   lab: {
                     ...(p.lab ?? emptyLab),
-                    selected:
-                      t.area === 0
+                    calculator,
+                    selected: calculator
+                      ? (p.lab ?? emptyLab).selected
+                      : t.area === 0
                         ? "statements"
                         : t.area === 2
                           ? "buyout"
@@ -710,6 +741,15 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <p>{t.use}</p>
           <h3>Common mistake</h3>
           <p>{t.pitfall}</p>
+          {t.prerequisite && (
+            <button
+              className="link"
+              onClick={() => open(find(t.prerequisite!))}
+            >
+              <BookOpen size={16} />
+              Review first · {find(t.prerequisite).title}
+            </button>
+          )}
           <button
             className="btn"
             onClick={() =>
@@ -780,7 +820,9 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     );
   }
   function retry(a: Attempt) {
-    launch("Follow-up", [{ id: a.id, n: (a.n % 20) + 2, choice: false }]);
+    launch("Follow-up", [
+      { id: a.id, drill: a.drill, n: (a.n % 20) + 2, choice: false },
+    ]);
   }
   const [filter, filterBy] = useState(""),
     [wrong, onlyWrong] = useState(false);
@@ -1008,6 +1050,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                   )
                     save({
                       lab: undefined,
+                      casebook: undefined,
                       last: undefined,
                       daily: undefined,
                       ...next,
@@ -1073,8 +1116,15 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
         save={(lab) => save({ lab })}
         currency={p.currency}
       />
+    ) : page === "Consulting cases" ? (
+      <Cases data={p.casebook ?? {}} save={(casebook) => save({ casebook })} />
     ) : page === "Practice" ? (
-      <Practice p={p} launch={launch} diagnose={diagnose} />
+      <Practice
+        p={p}
+        launch={launch}
+        diagnose={diagnose}
+        openCases={() => go("Consulting cases")}
+      />
     ) : page === challenge ? (
       <div className="reading card article stack">
         <Trophy className="amber" size={40} />
@@ -1134,6 +1184,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               "Dashboard",
               "Learning modules",
               "Practice",
+              "Consulting cases",
               "Modelling lab",
               challenge,
               "Performance",

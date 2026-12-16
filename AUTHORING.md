@@ -6,8 +6,8 @@ The file `src/content/academy.ts` exports typed topic records. Each topic has a 
 
 - The calculation generator accepts an integer n from 2 through 21. It returns a prompt with the assumptions, an unrounded numeric answer, solution steps and an input unit. The worked example uses n = 10. Standard calculations accept an absolute error of 0.005 in displayed units, with a small floating-point allowance. Whole jobs require the exact integer.
 - The interpretation record has a challenge, a correct answer, two distractors and a reason. The first stored choice is correct. The interface shuffles the options deterministically. Keep the answer texts unique.
-- The runtime identity is the topic ID plus the choice flag. A saved attempt also records n, currency, answer, timestamp, local date, hint usage, mode, result and XP. Keep IDs and templates stable for historical review. Give materially revised exercises new IDs and retain compatibility with saved history.
-- The concept doubles as a hint for interpretation. The formula is the hint for calculations. Estimates of 4, 6, 8 and 10 minutes refer to the full lesson. Learners can access any lesson without prerequisite locks.
+- The runtime identity is the topic ID plus the choice flag or the stable drill key for additional formats. A saved attempt also records n, currency, answer, timestamp, local date, hint usage, mode, result and XP. Keep IDs and templates stable for historical review. Give materially revised exercises new IDs and retain compatibility with saved history.
+- The concept doubles as a hint for interpretation. The formula is the hint for calculations. Estimates of 4, 6, 8 and 10 minutes refer to the full lesson. The optional preparation map links the most relevant prerequisite lesson. Learners can access any lesson without prerequisite locks. For an individual exercise the estimated time is 30 seconds for an interpretation, 60 for a calculation or 90 for an additional format, plus 15 seconds per difficulty step. These are planning estimates.
 
 ## Add an exercise
 
@@ -41,6 +41,22 @@ topic(
 Add an independently calculated reference answer in src/core.test.ts. Run npm test, build and run the browser checks. The daily challenge draws a seeded sample among topics at the required level in each subject. The diagnostic takes the first topic matching its intended level.
 
 To add a module, append to areas, supply four level records, append a colour and Lucide icon in main.tsx and include its numeric index once in every path. Adjust the daily distribution in progress.ts, diagnostic sizing and interface text if the module count changes. Existing module indices must remain stable.
+
+## Additional practice formats
+
+Add records to `src/content/drills.ts` with a unique key, a related lesson ID, a format and a deterministic function of n. The lesson supplies the area, difficulty, prerequisite, formula, professional use and common mistake. A drill can override the formula and pitfall. Each builder returns a prompt, hint, explanation and array of correct answer strings. Include the numerical assumptions in the prompt or exhibit.
+
+- For multiple select, true or false and exhibit choices, include unique options. Multiple select requires the complete set in any order.
+- For sequencing, store the correct order. The interface shuffles the initial order. For matching, pair each label with the answer at the same index.
+- For model and statement completion, include a label for each missing value and a signed decimal answer in the displayed unit. Each cell has absolute tolerance 0.005. All cells must pass.
+- A table starts with a heading row. The current bar chart takes labelled non-negative values and needs a positive maximum. Provide a text reading for each bar.
+- The answer is stored as a JSON string array. Reviews reconstruct the original variant and preserve the original currency. Correctness, XP and spaced review use the linked lesson. Test each variant in `src/content/practice.test.ts`.
+
+## Consulting cases
+
+Add a typed record in `src/cases/content.ts` with a stable ID, sector, company, explicit units and timing. Include a commercial decision, sample structure, four hypotheses and four information requests with reasons. The fourth hypothesis should be weakly related to the decision. Both lists are shuffled for display and the learner selects two from each. The exhibit becomes available at the analysis stage. Include a calculation in a stated unit with an independent reference answer, a worked solution, an interpretation prompt with a sensitivity or caveat, one defensible recommendation and three observable criteria. Add a sector icon and colour in `src/cases/Cases.tsx` and include the reference answer in the case tests.
+
+The seven stages save text, selections and review status locally. Fixed currency and scale follow each client brief. Stage five accepts a signed answer within 0.005 displayed units. The first correct calculation contributes 20 XP and an active day. Restarting clears responses and retains earned credit. The other stages use written self-assessment. Casework is tracked separately from practice accuracy, mastery and lesson completion.
 
 ## Accounting and valuation
 
@@ -78,6 +94,15 @@ Exit occurs after the fifth annual sweep. EV equals year 5 EBITDA times the exit
 ### Editing and validation
 
 Update the field definitions, their input groups in `src/lab/Lab.tsx`, the affected report and guide, and the finance reference tests together. Keep the saved keys stable. Each model retains its most recent inputs in the profile, including incomplete edits. Scenarios replace the selected workbook only. A guided run scores the fraction of all steps correct at first submission without a hint. Scores are saved on the final submission. No partial score is recorded when the learner exits early.
+
+## Calculator conventions
+
+`src/finance/calculators.ts` contains pure functions and input ranges. Rates and weights use percentage points, correlation uses a decimal, yield shocks use basis points and monetary inputs use the selected unit. The display rounds to two decimals. The calculator field definitions reject non-finite numbers, invalid bounds and fractional counts.
+
+- **Portfolio** assumes two long-only holdings, annual simple returns and constant weights at the start of the period. The covariance term equals the product of both volatilities and correlation. The minimum-variance equity weight is (bond variance − covariance) divided by (sum of variances − twice covariance), constrained to [0, 1]. A flat variance curve has no unique optimum. Zero volatility makes Sharpe undefined. The stress scenario replaces both returns simultaneously.
+- **Bond** discounts annual coupons and principal at a flat yield immediately after a coupon date. A parallel instantaneous shift reprices the identical cash flows. Modified duration weights each present value by t and divides the total by price × (1 + yield). Convexity weights by t(t + 1) and divides by price × (1 + yield)². The second-order estimate uses the yield change as a decimal. No defaults, options or accrued interest are modelled.
+- **Break-even** uses integer minor currency units, constant monthly fixed costs and constant unit price and variable cost. Sales are whole units capped at both capacity and demand. The threshold is the first non-loss volume, rounded up. With no fixed costs zero sales breaks even. Non-positive contribution cannot cover positive fixed costs. A theoretical threshold can exceed capacity.
+- **Monte Carlo** uses 10,000 independent terminal draws under geometric Brownian motion. For annual drift μ, volatility σ, years T and standard normal Z, wealth equals starting capital × exp((μ − σ²/2)T + σ√T Z). The expected wealth is capital × exp(μT). A seeded 32-bit linear congruential generator and Box–Muller transform make this an educational, reproducible simulation. There are no fees, withdrawals, defaults or path-dependent features. Loss is starting capital less terminal wealth, so a negative loss represents a gain. At confidence c%, take the worst 100 × (100 − c) outcomes. VaR is the smallest loss in that group. Expected shortfall is its arithmetic mean. Percentiles use ascending nearest ranks and the median averages both central observations. Only the histogram pools observations above the 99th percentile into the final bar. Statistics retain all observations.
 
 ## Progress rules
 

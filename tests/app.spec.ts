@@ -23,7 +23,7 @@ test("knowledge check and storage", async ({ page }) => {
   await expect(page.getByText("2 / 2 correct")).toBeVisible();
   await page.reload();
   await expect(page.getByText("20 XP", { exact: true })).toBeVisible();
-  await expect(page.getByText("1 / 40")).toBeVisible();
+  await expect(page.getByText("1 / 64")).toBeVisible();
   await click(page, "Bookmarks");
   await expect(page.getByText("The three financial statements")).toBeVisible();
 });

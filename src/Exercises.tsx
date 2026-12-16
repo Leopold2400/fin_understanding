@@ -1,3 +1,5 @@
+import { drills, formats, drillFor, isReady } from "./content/drills";
+import { DrillView, drillText } from "./DrillView";
 import React, { useState } from "react";
 import {
   ArrowRight,
@@ -25,10 +27,12 @@ export function Practice({
   p,
   launch,
   diagnose,
+  openCases,
 }: {
   p: Profile;
   launch: (mode: string, items: Task[]) => void;
   diagnose: () => void;
+  openCases: () => void;
 }) {
   const [a, area] = useState(-1),
     [l, level] = useState(-1),
@@ -38,7 +42,19 @@ export function Practice({
     (t) => (a < 0 || t.area === a) && (l < 0 || t.level === l),
   );
   const review = due(p);
+  const eligible = drills.filter((d) => list.some((t) => t.id === d.id));
+  const selected = eligible.filter((d) => d.format === formats[type - 3]);
   function begin() {
+    if (type >= 3) {
+      if (!selected.length) return;
+      launch(
+        "Practice",
+        shuffle(selected)
+          .slice(0, size)
+          .map((d) => ({ ...task(d.id), drill: d.key })),
+      );
+      return;
+    }
     const variants = shuffle(
       list.flatMap((t) =>
         type === 1
@@ -48,7 +64,14 @@ export function Practice({
             : [task(t.id, true), task(t.id)],
       ),
     );
-    const items = variants.slice(0, size);
+    const items = (
+      type === 0
+        ? shuffle([
+            ...variants,
+            ...eligible.map((d) => ({ ...task(d.id), drill: d.key })),
+          ])
+        : variants
+    ).slice(0, size);
     while (type !== 2 && items.length < size) {
       const id = shuffle(list)[0].id;
       let n = task(id).n;
@@ -65,7 +88,13 @@ export function Practice({
         <section className="card article stack">
           <label>
             Module
-            <select value={a} onChange={(e) => area(+e.target.value)}>
+            <select
+              value={a}
+              onChange={(e) => {
+                area(+e.target.value);
+                if (type >= 3) format(0);
+              }}
+            >
               <option value="-1">All modules</option>
               {areas.map((v, i) => (
                 <option value={i} key={v}>
@@ -76,7 +105,13 @@ export function Practice({
           </label>
           <label>
             Difficulty
-            <select value={l} onChange={(e) => level(+e.target.value)}>
+            <select
+              value={l}
+              onChange={(e) => {
+                level(+e.target.value);
+                if (type >= 3) format(0);
+              }}
+            >
               <option value="-1">All levels</option>
               {levels.map((v, i) => (
                 <option value={i} key={v}>
@@ -88,13 +123,20 @@ export function Practice({
           <label>
             Format
             <select value={type} onChange={(e) => format(+e.target.value)}>
-              {["Mixed questions", "Calculations", "Financial intuition"].map(
-                (v, i) => (
-                  <option value={i} key={v}>
-                    {v}
-                  </option>
-                ),
-              )}
+              {[
+                "Mixed questions",
+                "Calculations",
+                "Financial intuition",
+                ...formats,
+              ].map((v, i) => (
+                <option
+                  value={i}
+                  key={v}
+                  disabled={i >= 3 && !eligible.some((d) => d.format === v)}
+                >
+                  {v}
+                </option>
+              ))}
             </select>
           </label>
           <label>
@@ -107,8 +149,23 @@ export function Practice({
               ))}
             </select>
           </label>
-          <button className="btn" onClick={begin}>
-            Start practice · {type === 2 ? Math.min(list.length, size) : size}
+          {type >= 3 && (
+            <small>
+              {selected.length} matching exercises. A session uses each once.
+              Clear module and difficulty filters for more formats.
+            </small>
+          )}
+          <button
+            className="btn"
+            disabled={type >= 3 && !selected.length}
+            onClick={begin}
+          >
+            Start practice ·{" "}
+            {type >= 3
+              ? Math.min(selected.length, size)
+              : type === 2
+                ? Math.min(list.length, size)
+                : size}
             <ArrowRight size={17} />
           </button>
         </section>
@@ -140,6 +197,7 @@ export function Practice({
                       id: a.id,
                       n: (a.n % 20) + 2,
                       choice: a.choice,
+                      drill: a.drill,
                     })),
                   )
                 }
@@ -148,12 +206,23 @@ export function Practice({
               </button>
             )}
           </section>
+          <section className="card padded stack">
+            <h2>Consulting cases</h2>
+            <p>
+              Work through a client decision in seven stages, from the first
+              hypothesis to a written recommendation.
+            </p>
+            <button className="btn secondary" onClick={openCases}>
+              Explore cases
+            </button>
+          </section>
         </div>
       </div>
     </>
   );
 }
 function solution(a: Attempt) {
+  const d = a.drill ? drillFor(a.drill).build(a.n) : undefined;
   const t = find(a.id),
     ex = t.generate(a.n),
     m = (s: string) => money(s, t, a.currency);
@@ -161,12 +230,16 @@ function solution(a: Attempt) {
     <>
       <strong>
         {a.correct ? "Correct" : "Correct answer"} ·{" "}
-        {a.choice ? t.choices[0] : fmt(ex.answer) + " " + m(ex.unit)}
+        {d
+          ? drillText(a, a.value, true)
+          : a.choice
+            ? t.choices[0]
+            : fmt(ex.answer) + " " + m(ex.unit)}
       </strong>
-      <p>{a.choice ? t.reason : m(ex.steps)}</p>
-      <div className="formula">{t.formula}</div>
+      <p>{d ? m(d.explain) : a.choice ? t.reason : m(ex.steps)}</p>
+      <div className="formula">{d?.formula ?? t.formula}</div>
       <p>
-        <strong>Watch for</strong> {t.pitfall}
+        <strong>Watch for</strong> {d?.pitfall ?? t.pitfall}
       </p>
       <p>
         <strong>Analyst application</strong> {t.use}
@@ -193,15 +266,19 @@ export function Review({ a, retry }: { a: Attempt; retry: () => void }) {
         <ChevronDown size={16} />
       </summary>
       <div className="padded stack">
-        <p>
-          {a.choice
-            ? t.challenge
-            : money(t.generate(a.n).prompt, t, a.currency)}
-        </p>
-        <p>Your answer — {a.value}</p>
+        {a.drill ? (
+          <DrillView item={a} currency={a.currency} value={a.value} />
+        ) : (
+          <p>
+            {a.choice
+              ? t.challenge
+              : money(t.generate(a.n).prompt, t, a.currency)}
+          </p>
+        )}
+        <p>Your answer — {a.drill ? drillText(a, a.value) : a.value}</p>
         {solution(a)}
         <button className="btn secondary" onClick={retry}>
-          Try a similar calculation
+          {a.drill ? "Practise this format again" : "Try a similar calculation"}
         </button>
       </div>
     </details>
@@ -233,10 +310,13 @@ export function Exercise({
     ex = topic.generate(item.n),
     a = s.answers[index],
     m = (v: string) => money(v, topic, s.currency);
-  const valid = item.choice
-    ? !!value
-    : /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()) &&
-      Number.isFinite(Number(value));
+  const estimate = (item.drill ? 90 : item.choice ? 30 : 60) + topic.level * 15;
+  const valid = item.drill
+    ? isReady(item.drill, item.n, value)
+    : item.choice
+      ? !!value
+      : /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()) &&
+        Number.isFinite(Number(value));
   function next() {
     if (index + 1 === s.items.length) finish();
     else {
@@ -269,6 +349,7 @@ export function Exercise({
           <strong>
             Question {index + 1} of {s.items.length}
           </strong>
+          <small>~{estimate}s</small>
           <div className="inline">
             {mark(topic.id)}
             <button
@@ -285,41 +366,53 @@ export function Exercise({
         <small>
           {topic.title} · {levels[topic.level]}
         </small>
-        <h2>{item.choice ? topic.challenge : m(ex.prompt)}</h2>
-        {item.choice ? (
-          options(item).map((v, i) => (
-            <button
-              type="button"
-              aria-pressed={value === v}
-              disabled={!!a}
-              key={v}
-              className={
-                "option " +
-                (value === v ? "picked " : "") +
-                (a && v === topic.choices[0] ? "right" : "")
-              }
-              onClick={() => enter(v)}
-            >
-              {"ABC"[i]}. {v}
-            </button>
-          ))
+        {item.drill ? (
+          <DrillView
+            item={item}
+            currency={s.currency}
+            value={value}
+            set={enter}
+            disabled={!!a}
+          />
         ) : (
-          <label>
-            Your answer ({m(ex.unit)})
-            <input
-              autoFocus
-              disabled={!!a}
-              value={value}
-              inputMode="text"
-              placeholder="Enter a number"
-              onChange={(e) => enter(e.target.value)}
-            />
-            <small>
-              {ex.unit === "jobs"
-                ? "Enter whole jobs."
-                : "Round to two decimal places. Use a decimal point and omit unit symbols."}
-            </small>
-          </label>
+          <>
+            <h2>{item.choice ? topic.challenge : m(ex.prompt)}</h2>
+            {item.choice ? (
+              options(item).map((v, i) => (
+                <button
+                  type="button"
+                  aria-pressed={value === v}
+                  disabled={!!a}
+                  key={v}
+                  className={
+                    "option " +
+                    (value === v ? "picked " : "") +
+                    (a && v === topic.choices[0] ? "right" : "")
+                  }
+                  onClick={() => enter(v)}
+                >
+                  {"ABC"[i]}. {v}
+                </button>
+              ))
+            ) : (
+              <label>
+                Your answer ({m(ex.unit)})
+                <input
+                  autoFocus
+                  disabled={!!a}
+                  value={value}
+                  inputMode="text"
+                  placeholder="Enter a number"
+                  onChange={(e) => enter(e.target.value)}
+                />
+                <small>
+                  {ex.unit === "jobs"
+                    ? "Enter whole jobs."
+                    : "Round to two decimal places. Use a decimal point and omit unit symbols."}
+                </small>
+              </label>
+            )}
+          </>
         )}
         {a ? (
           <>
@@ -343,7 +436,11 @@ export function Exercise({
           <>
             {hint ? (
               <div className="formula">
-                {item.choice ? topic.concept : topic.formula}
+                {item.drill
+                  ? drillFor(item.drill).build(item.n).hint
+                  : item.choice
+                    ? topic.concept
+                    : topic.formula}
               </div>
             ) : (
               <button

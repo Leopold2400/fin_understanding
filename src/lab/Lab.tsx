@@ -1,6 +1,8 @@
+import { Calculators } from "./Calculators";
 import { useState, useMemo } from "react";
 import {
   BookOpenCheck,
+  Calculator,
   ChartColumnIncreasing,
   CircleCheck,
   CircleAlert,
@@ -212,106 +214,133 @@ export function Lab({ state, save, currency }: Props) {
           return (
             <button
               key={m}
-              aria-pressed={model === m}
-              onClick={() => save({ ...state, selected: m })}
+              aria-pressed={!state.calculator && model === m}
+              onClick={() =>
+                save({ ...state, selected: m, calculator: undefined })
+              }
             >
               <Icon size={18} />
               {titles[m]}
             </button>
           );
         })}
+        <button
+          aria-pressed={!!state.calculator}
+          onClick={() =>
+            save({ ...state, calculator: state.calculator ?? "portfolio" })
+          }
+        >
+          <Calculator size={18} />
+          Calculators
+        </button>
       </div>
-      <div className="labHeading line">
-        <div>
-          <h1>Alder Components</h1>
-          <p>{prompts[model]}</p>
-        </div>
-        <div className="labActions">
-          <button disabled={!data} className="btn" onClick={() => mode(true)}>
-            <BookOpenCheck size={18} />
-            Guided exercise
-            <ArrowRight size={17} />
-          </button>
-          {best !== undefined && <small>Personal best · {best}% unaided</small>}
-        </div>
-      </div>
-      <div className="labGrid" key={model}>
-        <Assumptions
-          model={model}
-          draft={draft ?? {}}
-          update={update}
-          currency={currency}
-        />
-        <div className="labResults stack">
-          {error && (
-            <div className="card padded stack" role="alert">
-              <CircleAlert className="negative" />
-              <h2>Check your inputs</h2>
-              <p>{error}</p>
-              <button className="link" onClick={() => update({})}>
-                Restore base case
-              </button>
+      {state.calculator ? (
+        <Calculators state={state} save={save} currency={currency} />
+      ) : (
+        <>
+          <div className="labHeading line">
+            <div>
+              <h1>Alder Components</h1>
+              <p>{prompts[model]}</p>
             </div>
-          )}
+            <div className="labActions">
+              <button
+                disabled={!data}
+                className="btn"
+                onClick={() => mode(true)}
+              >
+                <BookOpenCheck size={18} />
+                Guided exercise
+                <ArrowRight size={17} />
+              </button>
+              {best !== undefined && (
+                <small>Personal best · {best}% unaided</small>
+              )}
+            </div>
+          </div>
+          <div className="labGrid" key={model}>
+            <Assumptions
+              model={model}
+              draft={draft ?? {}}
+              update={update}
+              currency={currency}
+            />
+            <div className="labResults stack">
+              {error && (
+                <div className="card padded stack" role="alert">
+                  <CircleAlert className="negative" />
+                  <h2>Check your inputs</h2>
+                  <p>{error}</p>
+                  <button className="link" onClick={() => update({})}>
+                    Restore base case
+                  </button>
+                </div>
+              )}
+              {data && (
+                <>
+                  <div className="metrics card">
+                    {data.metrics.map(([label, value, unit]) => (
+                      <div key={label}>
+                        <small>{label}</small>
+                        <strong className={value < 0 ? "negative" : ""}>
+                          {unit ? "" : currency}
+                          {number(value)}
+                          {unit || "m"}
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+                  <Chart chart={data.chart} currency={currency} />
+                  <div className="card readout">
+                    <strong className="positive">
+                      <CircleCheck size={17} />
+                      {data.check}
+                    </strong>
+                    <p>{data.insight}</p>
+                    {data.warning && <p className="warning">{data.warning}</p>}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
           {data && (
             <>
-              <div className="metrics card">
-                {data.metrics.map(([label, value, unit]) => (
-                  <div key={label}>
-                    <small>{label}</small>
-                    <strong className={value < 0 ? "negative" : ""}>
-                      {unit ? "" : currency}
-                      {number(value)}
-                      {unit || "m"}
-                    </strong>
-                  </div>
+              <details className="card labNotes">
+                <summary>
+                  <Info size={17} />
+                  Assumptions and conventions
+                  <ChevronDown size={16} />
+                </summary>
+                <p>
+                  {data.explanation} Figures are in {currency} millions unless
+                  labelled. Parentheses indicate negative amounts. Inputs use
+                  positive magnitudes for expenses. Calculations retain full
+                  precision and display two decimals. The manufacturer and
+                  figures are fictional. Each workbook is an independent case.
+                </p>
+              </details>
+              {data.grid && (
+                <Matrix
+                  key={model + chartKey}
+                  grid={data.grid}
+                  currency={currency}
+                />
+              )}
+              <h2 className="sheetTitle">
+                <Layers3 size={20} />
+                Financial schedules
+              </h2>
+              <div className={"sheets " + model}>
+                {data.sheets.map((sheet) => (
+                  <Schedule
+                    key={sheet.title}
+                    sheet={sheet}
+                    currency={currency}
+                  />
                 ))}
-              </div>
-              <Chart chart={data.chart} currency={currency} />
-              <div className="card readout">
-                <strong className="positive">
-                  <CircleCheck size={17} />
-                  {data.check}
-                </strong>
-                <p>{data.insight}</p>
-                {data.warning && <p className="warning">{data.warning}</p>}
               </div>
             </>
           )}
-        </div>
-      </div>
-      {data && (
-        <>
-          <details className="card labNotes">
-            <summary>
-              <Info size={17} />
-              Assumptions and conventions
-              <ChevronDown size={16} />
-            </summary>
-            <p>
-              {data.explanation} Figures are in {currency} millions unless
-              labelled. Parentheses indicate negative amounts. Inputs use
-              positive magnitudes for expenses. Calculations retain full
-              precision and display two decimals. The manufacturer and figures
-              are fictional. Each workbook is an independent case.
-            </p>
-          </details>
-          {data.grid && (
-            <Matrix
-              key={model + chartKey}
-              grid={data.grid}
-              currency={currency}
-            />
-          )}
-          <h2 className="sheetTitle">
-            <Layers3 size={20} />
-            Financial schedules
-          </h2>
-          <div className={"sheets " + model}>
-            {data.sheets.map((sheet) => (
-              <Schedule key={sheet.title} sheet={sheet} currency={currency} />
-            ))}
-          </div>
         </>
       )}
     </div>

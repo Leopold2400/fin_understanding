@@ -1,0 +1,197 @@
+.caseList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  gap: var(--gap);
+}
+.caseCard {
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  gap: 14px;
+}
+.caseCard:hover {
+  border-color: var(--accent);
+}
+.caseCard .line {
+  width: 100%;
+}
+.caseCard h2 {
+  margin-top: 5px;
+  font-size: 20px;
+}
+.caseCard p {
+  flex: 1;
+}
+.caseCard .line:last-child {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.caseLayout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.roadmap {
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.roadmap div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.roadmap span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 22px;
+  background: var(--bg);
+  font-size: 11px;
+}
+.roadmap .currentStep {
+  color: var(--accent);
+  font-weight: 620;
+}
+.currentStep span {
+  background: #275fe7;
+  color: white;
+}
+.caseLayout textarea {
+  font-weight: 420;
+  line-height: 1.55;
+  margin-top: 8px;
+  resize: vertical;
+}
+.caseLayout input[type="checkbox"] {
+  flex-shrink: 0;
+}
+.picks {
+  display: grid;
+  gap: 8px;
+}
+.picks .option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.picks .option:has(input:checked) {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.caseFeedback {
+  background: var(--soft);
+  padding: 16px;
+  border-radius: 9px;
+  gap: 10px;
+}
+.caseFeedback p,
+.caseLog p {
+  font-size: 14px;
+}
+.caseLog {
+  padding: 18px;
+}
+.caseLog summary {
+  font-weight: 590;
+}
+.caseLog > p {
+  margin-top: 12px;
+}
+.caseLog .written {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin-bottom: 14px;
+  color: var(--fg);
+}
+.exhibit table,
+.drillTable {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.exhibit th,
+.exhibit td,
+.drillTable th,
+.drillTable td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 480;
+}
+.exhibit th:first-child,
+.drillTable th:first-child {
+  text-align: left;
+}
+.exhibit thead th,
+.drillTable thead th {
+  background: var(--bg);
+  font-weight: 600;
+}
+.exhibit p {
+  font-size: 13px;
+  padding: 15px 19px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1070px) {
+  .caseLayout {
+    grid-template-columns: 1fr;
+  }
+  .roadmap {
+    display: none;
+  }
+  .caseLayout > .stack:first-child > section:first-child {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .exhibit th,
+  .exhibit td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .caseCard {
+    padding: 18px;
+  }
+}
+.sequence {
+  gap: 9px;
+}
+.sequence .inline {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+.sequence .icon:disabled {
+  opacity: 0.3;
+}
+.drillChart {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.drillChart > div {
+  display: grid;
+  grid-template-columns: 58px 1fr 54px;
+  gap: 13px;
+  font-size: 13px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.drillChart i {
+  display: block;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--accent);
+}

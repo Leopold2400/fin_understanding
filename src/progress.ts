@@ -1,6 +1,8 @@
+import { drillFor, grade } from "./content/drills";
+import { validCases, type Casebook } from "./cases/state";
 import { validLab, type LabState } from "./lab/state";
 import { find, topics, paths } from "./content/academy";
-export type Task = { id: string; n: number; choice: boolean };
+export type Task = { drill?: string; id: string; n: number; choice: boolean };
 export type Attempt = Task & {
   time: number;
   date: string;
@@ -31,6 +33,7 @@ export type Profile = {
   daily?: Session;
   last?: string;
   lab?: LabState;
+  casebook?: Casebook;
 };
 export const initial: Profile = {
   name: "",
@@ -51,6 +54,8 @@ export function localDay(d = new Date()) {
 }
 export function streak(p: Profile, now = new Date()) {
   const days = new Set(p.history.map((a) => a.date));
+  for (const entry of Object.values(p.casebook ?? {}))
+    if (entry.credit) days.add(entry.credit);
   const date = new Date(now);
   if (!days.has(localDay(date))) date.setDate(date.getDate() - 1);
   let i = 0;
@@ -106,6 +111,7 @@ export function options(t: Task) {
   return shuffle(find(t.id).choices, random(t.n * 127));
 }
 export function correct(t: Task, answer: string) {
+  if (t.drill) return grade(t.drill, t.n, answer);
   const topic = find(t.id);
   if (t.choice) return answer === topic.choices[0];
   const expected = topic.generate(t.n);
@@ -146,6 +152,7 @@ export function validate(data: unknown): data is Profile {
   const valid = (t: Task) =>
     t &&
     !!find(t.id) &&
+    (t.drill === undefined || drillFor(t.drill)?.id === t.id) &&
     typeof t.choice === "boolean" &&
     Number.isInteger(t.n) &&
     t.n >= 2 &&
@@ -178,6 +185,7 @@ export function validate(data: unknown): data is Profile {
       ([k, v]) => !!find(k) && typeof v === "string",
     ) &&
     (!p.last || !!find(p.last)) &&
+    (p.casebook === undefined || validCases(p.casebook)) &&
     (p.lab === undefined || validLab(p.lab)) &&
     (!p.daily ||
       (Array.isArray(p.daily.items) &&

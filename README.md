@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.2 adds three guided financial models to the learning and practice experience. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.3 includes 64 lessons, 146 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -8,7 +8,7 @@ Open **Academy.html** in a modern desktop browser. This file bundles the code, s
 
 If your browser restricts local files or IndexedDB, serve the repository on a local web server. For example, with Python 3 installed, run `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist` after building, then visit http://127.0.0.1:5173. To serve a fresh checkout without a build, copy Academy.html into an empty folder, run `python3 -m http.server 5173 --bind 127.0.0.1` there and open http://127.0.0.1:5173/Academy.html.
 
-Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes.
+Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses and model inputs.
 
 ## Try a session
 
@@ -18,6 +18,16 @@ Use **Settings → Export progress** before clearing browsing data or switching 
 4. Use **Practice → Skills diagnostic** for a short starting assessment. Review errors under Performance or select spaced review in Practice.
 5. The ten-question daily challenge uses the device’s local calendar day. Your submitted answers resume on that day. Time includes breaks. Ordinary practice saves attempts, but a reload ends the active session.
 6. Use Ctrl+K or Cmd+K for search, Tab to move, Enter or Space to activate controls and Escape to dismiss a dialogue or mobile menu.
+
+## New practice and case work
+
+The 146 practice questions comprise 64 calculation templates, 64 interpretation questions and 18 additional exercises. Each calculation template has 20 input variants. The count excludes variants, guided workbook steps and case stages.
+
+In **Practice**, filter by module, difficulty and format. The seven additional formats cover multiple select, true or false, sequencing, matching, missing model cells, statement completion and exhibit interpretation. Try Statement completion to reconcile depreciation across all three statements. Use the up and down buttons to order a sequence. Open an answer in the results to see your reasoning or figures alongside the solution and retry it. Filtered sessions with a limited pool of exercises can be shorter than the requested length.
+
+Open **Consulting cases** from the sidebar or Practice. Each case takes about 15–20 minutes. Start with Linden Grocers for a retail expansion decision, or use North Firth Power for a discounted investment case. The other cases cover automotive warranty costs, manufacturing capacity, bank credit decisions and software pricing. Each includes a brief, two choices of hypotheses, two requests for evidence, an exhibit, a calculation, an interpretation and a recommendation. Review each stage before continuing. Reopen a case to resume work after a refresh.
+
+Calculations are scored automatically. Compare your written reasoning with the example and assess your recommendation against the three criteria. Defensible alternatives are welcome. Completing a case unlocks Client adviser. You can review previous responses or confirm a restart to replace them. The 20 XP for a correct calculation can be earned once per case.
 
 ## Explore the modelling lab
 
@@ -29,7 +39,14 @@ Select **Modelling lab** in the sidebar. Each workbook follows a different decis
 
 Use **Guided exercise** to calculate the active case yourself with the results hidden. The answer review explains each step before moving on. Your best percentage without hints is stored separately from practice XP. Each walkthrough ends with an interpretation question. Reloading ends an unfinished walkthrough.
 
-Existing profiles and earlier backups remain compatible. The 12 new lessons increase the denominator of the completed lessons indicator to 40. Previous completions remain intact.
+Open **Modelling lab → Calculators** for four additional tools. Each saves its inputs locally. Inspect chart points and histogram bars using touch, a pointer or keyboard focus.
+
+- **Portfolio risk** — change equity weight or correlation. Compare the expected return with volatility, Sharpe ratio and joint stress results.
+- **Bond valuation** — set the yield equal to the coupon to verify par pricing. Compare exact repricing against a duration and convexity estimate.
+- **Break-even** — reduce monthly capacity below 500 units to test whether the original cost structure is viable.
+- **Monte Carlo** — compare 95% and 99% tail losses on the same 10,000 simulated outcomes. Choose New sample to change the random seed. Re-enter a previous seed to reproduce it.
+
+Earlier profiles and backups remain compatible. The new lessons increase the completion denominator from 40 to 64. Previous completions stay intact. Case briefs use fixed local currencies. The example currency setting changes the labels on generic examples and calculators without applying an exchange rate.
 
 ## Develop and test
 
@@ -57,27 +74,30 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 
 ## Code map
 
-| Location                             | Responsibility                                                            |
-| ------------------------------------ | ------------------------------------------------------------------------- |
-| src/main.tsx                         | App navigation, dashboard, learning views, settings and local persistence |
-| src/Exercises.tsx                    | Practice filters, input, question checks and explanations                 |
-| src/Statement.tsx                    | Interactive credit sale example                                           |
-| src/finance/core.ts                  | Independent financial functions                                           |
-| src/finance/models.ts                | Workbook inputs, financial engines, consistency checks and scenario grids |
-| src/lab                              | Inputs, schedules, walkthroughs, interactive charts and local model state |
-| src/content/academy.ts               | Typed lessons, formula entries, questions and career sequences            |
-| src/progress.ts                      | Deterministic daily selection, scheduling, scoring and validation         |
-| src/Art.tsx and src/style.css        | Original vector artwork and responsive light and dark themes              |
-| src/**/_.test.ts and tests/_.spec.ts | Vitest and Playwright coverage                                            |
-| scripts/package.mjs                  | Checks for external resources and packages the offline file with licences |
+| Location                                    | Responsibility                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| src/main.tsx                                | App navigation, dashboard, learning views, settings and local persistence |
+| src/Exercises.tsx                           | Practice filters, input, question checks and explanations                 |
+| src/Statement.tsx                           | Interactive credit sale example                                           |
+| src/finance/core.ts                         | Independent financial functions                                           |
+| src/finance/models.ts                       | Workbook inputs, financial engines, consistency checks and scenario grids |
+| src/lab                                     | Inputs, schedules, walkthroughs, interactive charts and local model state |
+| src/content/academy.ts                      | Typed lessons, formula entries, questions and career sequences            |
+| src/progress.ts                             | Deterministic daily selection, scheduling, scoring and validation         |
+| src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes              |
+| src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                   |
+| src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                |
+| src/cases                                   | Industry cases, stage responses, assessment and saved case records        |
+| `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                            |
+| scripts/package.mjs                         | Checks for external resources and packages the offline file with licences |
 
 Source edits go in src. Regenerate Academy.html with npm run build. See [the author guide](AUTHORING.md) for formulas, conventions and content changes.
 
 ## Milestones
 
 - **1 · Learning core, complete.** The first milestone introduced 28 lessons covering every subject and difficulty. Practice, daily challenges, a seven-question diagnostic, track-based ordering, feedback, mastery estimates, achievements, notes, bookmarks, spaced review, backups and formula lookup are functional.
-- **2 · Financial modelling lab, ready for review.** Three workbooks, guided calculations, nine scenarios, sensitivity grids, charts and model checks. Twelve additional lessons cover accounting, valuation, buyouts and M&A. The bank contains 40 numerical templates and 40 interpretation questions, separate from the lab walkthroughs.
-- **3 · Curriculum depth.** Reach at least 100 distinct authored questions, expand each syllabus, add six industries of staged cases, new question formats, portfolio and bond calculators, break-even analysis and Monte Carlo.
+- **2 · Financial modelling lab, complete.** Three workbooks, guided calculations, nine scenarios, sensitivity grids, charts and model checks. Twelve additional lessons cover accounting, valuation, buyouts and M&A. This brought the question bank to 80 prompts.
+- **3 · Curriculum depth, ready for review.** Added 24 lessons across the seven subjects, seven practice formats, six seven-stage cases and four calculators. The question bank now contains 146 prompts. Added tests for calculator reference values, practice scoring, saved cases and mobile use.
 - **4 · Professional simulations.** Add six analyst roles, deadlines, inboxes, interviews, model error detection, transparent written-answer rubrics, connected companies and role-specific readiness assessments.
 - **5 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
 - **6 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.

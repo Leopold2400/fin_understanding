@@ -1,0 +1,115 @@
+.selectors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.selectors button {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 570;
+  background: var(--surface);
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.selectors button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.selectors button:hover {
+  color: var(--accent);
+}
+.calc > .line {
+  margin-bottom: 20px;
+}
+.calc .btn {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.calc .labInput {
+  width: 44%;
+}
+.calc small {
+  margin-top: 16px;
+}
+.calcPlot .plotArea svg {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  inset: 0;
+}
+.calcPlot .plotArea {
+  margin-bottom: 53px;
+}
+.plotPoint {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+.plotPoint.active:before {
+  content: "";
+  position: absolute;
+  inset: 0 50%;
+  border-left: 1px dashed var(--muted);
+}
+.plotPoint span {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 2px var(--surface);
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.plotLabel {
+  position: absolute;
+  bottom: -29px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab .calcPlot .plotArea {
+  margin-left: 58px;
+}
+@container workbook (max-width:780px) {
+  .labTabs {
+    gap: 10px;
+  }
+  .labTabs button {
+    font-size: 12px;
+  }
+  .selectors {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .selectors button {
+    text-align: center;
+  }
+  .lab .calcPlot .plotArea {
+    margin-left: 44px;
+  }
+}
+@container workbook (max-width:450px) {
+  .labTabs button {
+    font-size: 11px;
+    min-width: 0;
+  }
+  .lab .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lab .metrics strong {
+    font-size: clamp(12px, 3.8cqw, 17px);
+  }
+  .plotLabel {
+    font-size: 10px;
+  }
+  .lab .metrics > div {
+    padding: 0 6px;
+  }
+  .lab .calcPlot .plotArea {
+    margin-left: 45px;
+  }
+}
