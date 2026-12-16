@@ -11,10 +11,20 @@ import { emptyLab } from "./lab/state";
 import { Bar } from "./Bar";
 import { Exercise, Review, Practice } from "./Exercises";
 import { Statement } from "./Statement";
-import { useEffect, useState, useRef } from "react";
+import { useMemo, useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import Dexie from "dexie";
 import "./style.css";
+import {
+  adaptive,
+  adaptiveSet,
+  diagnostic,
+  baseline,
+  plan,
+  adjust,
+} from "./learning/plan";
+import { milestones } from "./learning/metrics";
+import { Performance, DailyPlan, Goal } from "./learning/Performance";
 import { Assessment } from "./assessment/Assessment";
 import { assessmentXP, assessmentDates } from "./assessment/state";
 import { Simulator } from "./simulator/Simulator";
@@ -35,7 +45,6 @@ import {
   Search,
   ArrowRight,
   ChevronRight,
-  ChevronDown,
   Flame,
   Zap,
   Target,
@@ -218,11 +227,20 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   const ordered = paths[p.track].flatMap(byArea);
   const next = ordered.find((t) => !p.completed.includes(t.id));
   const reviews = due(p, now);
+  const minute = Math.floor(now / 60000);
+  const picks = useMemo(
+    () => plan(p, now),
+    [p.history, p.track, p.assessments, p.office, minute],
+  );
+  const achievements = useMemo(() => milestones(p, xp, now), [p, xp, minute]);
+  const train = (id?: string) => launch(adaptive, adaptiveSet(p, now, id));
+  const planCard = <DailyPlan suggestions={picks} train={train} open={open} />;
+
   const recommended =
     p.last && !p.completed.includes(p.last)
       ? find(p.last)
-      : reviews.length
-        ? find(reviews[0].id)
+      : picks[0].rank >= 72
+        ? picks[0].topic
         : next || ordered[0];
   const challenge = "Daily challenge";
   function launch(mode: string, items: Task[]) {
@@ -244,7 +262,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     start(s);
     finish(s.answers.length === s.items.length);
   }
-  function submit(value: string, hint: boolean) {
+  function submit(value: string, hint: boolean, responseMs: number) {
     if (!session) return;
     const { items, answers, mode, currency } = session;
     const item = items[answers.length],
@@ -253,6 +271,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     const a: Attempt = {
       ...item,
       value,
+      responseMs,
       hint,
       time: Date.now(),
       date: localDay(),
@@ -261,9 +280,22 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       mode,
       currency,
     };
-    const updated = { ...session, answers: [...answers, a] };
+    const results = [...answers, a];
+    if (results.length === items.length)
+      a.round = {
+        count: results.length,
+        right: results.filter((x) => x.correct).length,
+        solo: results.filter((x) => x.correct && !x.hint).length,
+        elapsed: Math.max(0, a.time - session.start),
+      };
+    const history = [...p.history, a];
+    const updated = adjust(
+      { ...p, history },
+      { ...session, answers: results },
+      a.time,
+    );
     start(updated);
-    const changes: Partial<Profile> = { history: [...p.history, a] };
+    const changes: Partial<Profile> = { history };
     if (mode === challenge) changes.daily = updated;
     if (
       mode === "Knowledge check" &&
@@ -429,29 +461,11 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <Flame size={17} className="amber" />
           {active.length} of 7 days active this week
         </div>
+        <Goal p={p} count={active.length} save={save} />
       </section>
     );
   }
-  const awards = [
-    ["First steps", p.history.length > 0],
-    ["Lesson complete", !!p.completed.length],
-    [
-      "Client adviser",
-      Object.values(p.casebook ?? {}).some((e) => e.done || e.replay),
-    ],
-    [
-      "First workday",
-      Object.values(p.office ?? {}).some((d) => d.completed > 0),
-    ],
-    ["On a roll", streak(p) >= 3],
-    ["Century club", xp >= 100],
-    [
-      "Daily finisher",
-      p.history
-        .filter((h) => h.mode === challenge)
-        .some((a, _, arr) => arr.filter((b) => b.date === a.date).length >= 10),
-    ],
-  ] as const;
+  const awards = achievements.badges.filter((a) => a[2]).slice(-3);
   function insights() {
     const scores = areas
       .map((name, i) => ({
@@ -463,7 +477,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     return (
       <section className="card padded stack">
         <h2>Skill insights</h2>
-        {scores.length >= 2 ? (
+        {scores.length >= 2 &&
+        mastery(scores[0].log) !== mastery(scores.at(-1)!.log) ? (
           <>
             <div>
               <small>Strongest subject</small>
@@ -476,20 +491,17 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           </>
         ) : (
           <p>
-            Practise in two subjects to compare your strongest and weakest
-            skills.
+            Practise in two subjects with different scores to see a comparison.
           </p>
         )}
         <h3>Achievements</h3>
-        {awards.some((a) => a[1]) ? (
-          awards
-            .filter((a) => a[1])
-            .map(([a]) => (
-              <strong className="inline" key={a}>
-                <Medal size={18} className="amber" />
-                {a}
-              </strong>
-            ))
+        {awards.length > 0 ? (
+          awards.map(([a]) => (
+            <strong className="inline" key={a}>
+              <Medal size={18} className="amber" />
+              {a}
+            </strong>
+          ))
         ) : (
           <small>Complete your first exercise to earn a badge.</small>
         )}
@@ -533,7 +545,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                 <BookOpen size={16} />
                 {p.last === recommended.id
                   ? "Continue learning"
-                  : reviews.length
+                  : picks[0].rank >= 72
                     ? "Recommended review"
                     : "Recommended lesson"}
               </div>
@@ -599,6 +611,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               </div>
               {paths[p.track].slice(0, 4).map(moduleRow)}
             </section>
+            {planCard}
             {insights()}
           </div>
           <div className="stack">
@@ -621,7 +634,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                 [
                   Target,
                   reviews.length ? "Review due" : "Skills diagnostic",
-                  reviews.length ? reviews.length + " topics" : "7 questions",
+                  reviews.length ? reviews.length + " topics" : "14 questions",
                   () =>
                     reviews.length
                       ? launch(
@@ -658,12 +671,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     );
   }
   function diagnose() {
-    launch(
-      "Skills diagnostic",
-      areas.map((_, i) =>
-        task(byArea(i).find((t) => t.level === i % 2)!.id, i % 2 === 1),
-      ),
-    );
+    launch(diagnostic, baseline(p));
   }
   function modules() {
     return (
@@ -813,10 +821,44 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           )}
           {s.mode === "Skills diagnostic" && (
             <p>
-              {misses.length
-                ? "Suggested starting point — " + find(misses[0].id).title
+              {misses.length || s.answers.some((a) => a.hint)
+                ? "Suggested starting point — " + picks[0].topic.title
                 : "Try advanced practice next. A short diagnostic gives an initial indication only."}
             </p>
+          )}
+          {s.mode === diagnostic && (
+            <div className="stack">
+              {areas.map((name, i) => {
+                const answers = s.answers.filter((a) => find(a.id).area === i);
+                const focus = answers.find((a) => !a.correct || a.hint);
+                return (
+                  <div key={i} className="line">
+                    <div className="grow">
+                      <strong>{name}</strong>
+                      <small>
+                        {answers
+                          .map((a) => levels[find(a.id).level])
+                          .join(" / ")}{" "}
+                        · {accuracy(answers)}
+                      </small>
+                      {focus && (
+                        <button
+                          className="link"
+                          onClick={() => open(find(focus.id))}
+                        >
+                          Review {find(focus.id).title}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {[adaptive, diagnostic].includes(s.mode) && (
+            <button className="btn" onClick={() => train()}>
+              Start adaptive practice
+            </button>
           )}
           {misses.length > 0 && (
             <button className="btn" onClick={() => open(find(misses[0].id))}>
@@ -853,8 +895,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       { id: a.id, drill: a.drill, n: (a.n % 20) + 2, choice: false },
     ]);
   }
-  const [filter, filterBy] = useState(""),
-    [wrong, onlyWrong] = useState(false);
+  const [filter, filterBy] = useState("");
   function library() {
     return (
       <>
@@ -912,75 +953,18 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     );
   }
   function performance() {
-    const history = p.history.filter((a) => !wrong || !a.correct).reverse();
     return (
-      <>
-        <h1>Your performance</h1>
-        <div className="grid lower">
-          <div className="stack">
-            <section className="card">
-              <div className="head">
-                <h2>Skill mastery</h2>
-                <p>
-                  Recent, repeated success carries more weight. Hints reduce
-                  credit. Expand a subject for accuracy by difficulty.
-                </p>
-              </div>
-              {areas.map((name, i) => {
-                const log = p.history.filter((a) => find(a.id).area === i);
-                return (
-                  <details key={name}>
-                    <summary className="row">
-                      <AreaIcon area={i} />
-                      <div className="grow">
-                        <strong>{name}</strong>
-                        <Bar value={mastery(log)} />
-                      </div>
-                      {log.length ? mastery(log) + "%" : "—"}
-                      <ChevronDown size={16} />
-                    </summary>
-                    <div className="padded stack">
-                      {levels.map((l, d) => {
-                        const a = log.filter((a) => find(a.id).level === d);
-                        return (
-                          <div key={l} className="line">
-                            <strong>{l}</strong>
-                            <small>
-                              {a.length} attempts · {accuracy(a)} accuracy ·{" "}
-                              {a.length ? mastery(a) + "%" : "—"} mastery
-                            </small>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </details>
-                );
-              })}
-            </section>
-            <section className="card">
-              <div className="head stack">
-                <h2>Question history</h2>
-                <label className="inline">
-                  <input
-                    type="checkbox"
-                    checked={wrong}
-                    onChange={(e) => onlyWrong(e.target.checked)}
-                  />
-                  Incorrect answers only
-                </label>
-                {!history.length && <p>No matching attempts yet.</p>}
-              </div>
-              {history.map((a, i) => (
-                <Review key={i} a={a} retry={() => retry(a)} />
-              ))}
-            </section>
-          </div>
-          <div className="stack">
-            {activity()}
-            {insights()}
-          </div>
-        </div>
-      </>
+      <Performance
+        p={p}
+        save={save}
+        open={open}
+        train={train}
+        retry={retry}
+        now={now}
+        achievements={achievements}
+        planCard={planCard}
+        go={go}
+      />
     );
   }
   function settings() {
@@ -1013,7 +997,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             </select>
           </label>
           <small>
-            Reorders your recommended modules. Every lesson remains open.
+            Updates your suggested topics and career plan in Performance. Every
+            lesson remains open.
           </small>
           <label>
             Example currency
@@ -1082,6 +1067,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                       casebook: undefined,
                       office: undefined,
                       assessments: undefined,
+                      weeklyGoal: undefined,
                       savedQuestions: undefined,
                       last: undefined,
                       daily: undefined,
@@ -1171,6 +1157,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       <Bank state={bankState} p={p} launch={launch} save={save} />
     ) : page === "Practice" ? (
       <Practice
+        planCard={planCard}
         p={p}
         launch={launch}
         diagnose={diagnose}

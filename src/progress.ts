@@ -1,3 +1,5 @@
+import { group, reviewAt } from "./learning/mastery";
+export { mastery } from "./learning/mastery";
 import {
   assessmentDates,
   validAssessments,
@@ -11,6 +13,8 @@ import { validLab, type LabState } from "./lab/state";
 import { find, topics, paths } from "./content/academy";
 export type Task = { drill?: string; id: string; n: number; choice: boolean };
 export type Attempt = Task & {
+  responseMs?: number;
+  round?: { count: number; right: number; solo: number; elapsed: number };
   time: number;
   date: string;
   correct: boolean;
@@ -29,6 +33,7 @@ export type Session = {
   currency: string;
 };
 export type Profile = {
+  weeklyGoal?: number;
   name: string;
   track: number;
   currency: string;
@@ -78,19 +83,6 @@ export function streak(p: Profile, now = new Date()) {
     date.setDate(date.getDate() - 1);
   }
   return i;
-}
-export function mastery(attempts: Attempt[], now = Date.now()) {
-  if (!attempts.length) return 0;
-  let weights = 0,
-    score = 0;
-  for (const a of attempts.slice(-12)) {
-    const w =
-      2 ** (-Math.max(0, now - a.time) / 86400000 / 30) *
-      (1 + find(a.id).level * 0.25);
-    weights += w;
-    score += w * Number(a.correct) * (a.hint ? 0.6 : 1);
-  }
-  return Math.round((100 * score) / (weights + 1));
 }
 export function random(seed: number) {
   let s = seed | 0;
@@ -142,25 +134,12 @@ export function accuracy(list: Attempt[]) {
     : "—";
 }
 export function due(p: Profile, now = Date.now()) {
-  return topics
-    .flatMap((t) => {
-      const log = p.history.filter((a) => a.id === t.id);
-      const last = log.at(-1);
-      if (!last) return [];
-      let run = 0;
-      for (const a of log.slice().reverse()) {
-        if (!a.correct || a.hint) break;
-        run++;
-      }
-      const days = !last.correct
-        ? 0
-        : last.hint
-          ? 1
-          : [3, 7, 14, 30][Math.min(3, run - 1)];
-      return last.time + days * 86400000 <= now ? [last] : [];
-    })
+  return Array.from(group(p.history).values())
+    .filter((log) => reviewAt(log) <= now)
+    .map((log) => log.at(-1)!)
     .sort((a, b) => Number(a.correct) - Number(b.correct) || a.time - b.time);
 }
+const natural = (x: number) => Number.isSafeInteger(x) && x >= 0;
 export function validate(data: unknown): data is Profile {
   const p = data as Profile;
   const valid = (t: Task) =>
@@ -173,6 +152,16 @@ export function validate(data: unknown): data is Profile {
     t.n <= 21;
   const result = (a: Attempt) =>
     valid(a) &&
+    (a.responseMs === undefined || natural(a.responseMs)) &&
+    (a.round === undefined ||
+      (!!a.round &&
+        natural(a.round.count) &&
+        a.round.count > 0 &&
+        natural(a.round.right) &&
+        a.round.right <= a.round.count &&
+        natural(a.round.solo) &&
+        a.round.solo <= a.round.right &&
+        natural(a.round.elapsed))) &&
     typeof a.value === "string" &&
     typeof a.correct === "boolean" &&
     Number.isFinite(a.time) &&
@@ -185,6 +174,8 @@ export function validate(data: unknown): data is Profile {
   return (
     !!p &&
     typeof p.name === "string" &&
+    (p.weeklyGoal === undefined ||
+      (natural(p.weeklyGoal) && p.weeklyGoal >= 1 && p.weeklyGoal <= 7)) &&
     Number.isInteger(p.track) &&
     !!paths[p.track] &&
     typeof p.dark === "boolean" &&

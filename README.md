@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.6 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.7 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -15,9 +15,22 @@ Use **Settings → Export progress** before clearing browsing data or switching 
 1. Start **The three financial statements** on the dashboard. Move the invoice collection slider and compare operating cash flow with profit.
 2. Complete both knowledge checks correctly for lesson credit. Incorrect results include a follow-up calculation.
 3. Choose a career focus and example currency in Settings. All topics remain open.
-4. Use **Practice → Skills diagnostic** for a short starting assessment. Review errors under Performance or select spaced review in Practice.
+4. Use **Practice → Skills diagnostic** for two adaptive passes across all seven subjects. Review errors under Performance or select spaced review in Practice.
 5. The ten-question daily challenge uses the device’s local calendar day. Your submitted answers resume on that day. Time includes breaks. Ordinary practice saves attempts, but a reload ends the active session.
 6. Use Ctrl+K or Cmd+K for search, Tab to move, Enter or Space to activate controls and Escape to dismiss a dialogue or mobile menu.
+
+## Adaptive practice and performance
+
+Start **Today’s practice** from Dashboard or Practice. This five-question session updates after each answer. The suggested first topic includes a reason and a link to the lesson. Repeated mistakes can bring up a prerequisite. Independent answers can lead to more difficult questions. Use **Take diagnostic** for a 14-question assessment mixing calculations and conceptual questions. The second pass depends on your earlier answers in each subject. All modules remain available.
+
+The **Performance** page has four sections.
+
+- **Overview** compares the last 7 or 30 local calendar days with the preceding period. Filter by subject and use the slider to inspect daily accuracy and historical mastery. The study calendar covers the current week and twelve earlier weeks. Click a date or move with the arrow keys. Select a subject below the radar chart to open its breakdown. Question history includes an incorrect-only filter and follow-up practice.
+- **Skills** shows each topic, difficulty, next review, evidence for the mastery estimate and patterns in incorrect answers. Reversed signs and likely scale errors are inferred from the submitted values. Other mistakes are grouped by format. Use a lesson or start a five-question session on the topic.
+- **Career** shares the career focus in Settings. Each of seven career plans has five competencies covering 15 topics. A competency needs attempts on all three topics, at least six answers in total and two distinct study days. The overall estimate appears after all five competencies have evidence. Interview and simulator results stay separate. These are learning estimates with no independent validation as a measure of job readiness.
+- **Records** shows personal bests, professional achievements, topic milestones and current and best interview, simulator and file review scores. Set a weekly goal of one to seven active days here or on the dashboard. The default is three. Weeks begin on Monday.
+
+Earlier backups work without conversion. Existing answers are rescored for mastery under the new rules. Their original correctness, XP and completion records are preserved. Response times and perfect-session awards require new timing and session data recorded by version 0.7. Timing runs from opening a question until submission, including breaks on that question. History before the update is excluded from time averages. The activity calendar and career plans use local data only.
 
 ## Question bank and practice
 
@@ -99,24 +112,25 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 
 ## Code map
 
-| Location                                    | Responsibility                                                                         |
-| ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| src/main.tsx                                | App navigation, dashboard, learning views, settings and local persistence              |
-| src/Exercises.tsx                           | Practice filters, input, question checks and explanations                              |
-| src/Statement.tsx                           | Interactive credit sale example                                                        |
-| src/finance/core.ts                         | Independent financial functions                                                        |
-| src/finance/models.ts                       | Workbook inputs, financial engines, consistency checks and scenario grids              |
-| src/lab                                     | Inputs, schedules, walkthroughs, interactive charts and local model state              |
-| src/content/academy.ts                      | Typed lessons, formula entries, questions and career sequences                         |
-| src/progress.ts                             | Deterministic daily selection, scheduling, scoring and validation                      |
-| src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes                           |
-| src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                                |
-| src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                             |
-| src/assessment                              | Interview and error-detection content, grading, clock, reports and saved state         |
-| src/simulator                               | Role briefs, fictional attachments, clock, marking, local workday records and feedback |
-| src/cases                                   | Industry cases, stage responses, assessment and saved case records                     |
-| `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                                         |
-| scripts/package.mjs                         | Checks for external resources and packages the offline file with licences              |
+| Location                                    | Responsibility                                                                               |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| src/main.tsx                                | App navigation, dashboard, learning views, settings and local persistence                    |
+| src/Exercises.tsx                           | Practice filters, input, question checks and explanations                                    |
+| src/Statement.tsx                           | Interactive credit sale example                                                              |
+| src/finance/core.ts                         | Independent financial functions                                                              |
+| src/finance/models.ts                       | Workbook inputs, financial engines, consistency checks and scenario grids                    |
+| src/lab                                     | Inputs, schedules, walkthroughs, interactive charts and local model state                    |
+| src/content/academy.ts                      | Typed lessons, formula entries, questions and career sequences                               |
+| src/learning                                | Mastery estimates, review intervals, adaptive selection, analytics, career plans and records |
+| src/progress.ts                             | Deterministic daily selection, scheduling, scoring and validation                            |
+| src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes                                 |
+| src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                                      |
+| src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                                   |
+| src/assessment                              | Interview and error-detection content, grading, clock, reports and saved state               |
+| src/simulator                               | Role briefs, fictional attachments, clock, marking, local workday records and feedback       |
+| src/cases                                   | Industry cases, stage responses, assessment and saved case records                           |
+| `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                                               |
+| scripts/package.mjs                         | Checks for external resources and packages the offline file with licences                    |
 
 Source edits go in src. Regenerate Academy.html with npm run build. See [the author guide](AUTHORING.md) for formulas, conventions and content changes.
 
@@ -131,7 +145,7 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **4D · 900 questions.** The 98 exhibits include 502 numeric outputs and 98 supported decisions. Totals by module are 120 accounting, 150 valuation, 100 private equity, 100 M&A, 130 consulting, 150 risk and 150 markets. Each topic has at least ten questions.
 - **5 · Analyst simulator, complete.** Added 18 assignments across six roles with linked companies, inboxes, simulated deadlines, feedback, written self-review and workday reports.
 - **6 · Interviews and model review, complete.** Added eight four-question interviews, three numerical variants per round, optional countdowns, transparent self-review criteria and ten files with line-by-line error feedback.
-- **7 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
+- **7 · Adaptive learning, complete.** Added adaptive practice, a 14-question diagnostic, evidence-based score limits, career preparation, records, weekly goals and interactive analytics. Independent educational calibration remains open.
 - **8 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
 
 Future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.

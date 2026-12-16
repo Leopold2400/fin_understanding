@@ -126,9 +126,29 @@ Update the field definitions, their input groups in `src/lab/Lab.tsx`, the affec
 ## Progress rules
 
 - A correct answer receives 10, 15, 20 or 25 XP by difficulty, or 5 XP with a hint. An incorrect answer receives zero. Every 200 XP adds a level. Any submitted answer counts as an active day. The streak remains through the day after the last practice until that day ends.
-- Lesson completion requires two correct answers during the same knowledge check. Mastery is a separate estimate. The last 12 relevant attempts carry a 30-day half-life, a difficulty weight from 1 to 1.75, and 60% credit for hinted successes. Divide weighted success by total weight plus one to dampen sparse results. Unattempted subjects show a dash. This heuristic has not been validated as a professional assessment.
-- A missed topic is immediately due. Hinted success schedules review in one day. Consecutive independent successes schedule 3, 7, 14 and then 30 days. Reviews use the latest attempt for each topic. A due topic can be practised in the Practice screen.
+- Lesson completion requires two correct answers during the same knowledge check. Topic mastery is derived from answer history independently of lesson completion.
+- A missed topic is immediately due. A hint schedules review after one day, as does a correction on the first independent success day with a miss among the last four attempts. Otherwise consecutive independent success days schedule 3, 7, 14 and then 30 days. Repeating on the same local date cannot accumulate multiple success days. Scheduling uses elapsed 24-hour intervals.
 - Daily challenges use a local YYYY-MM-DD seed. Ten slots cover seven areas with three beginner, two intermediate, three advanced and two expert tasks. Completion time runs from launch through the final submission. A new local day starts a new challenge. Only the current challenge resumes. History retains individual attempts.
+
+### Phase 7 scoring
+
+The scoring system in `src/learning/mastery.ts` estimates performance on the most recent 12 attempts **per topic**. It is a transparent educational heuristic. It has been checked against synthetic histories and has not been calibrated against an external exam or employment outcome.
+
+1. Within that window, weight attempts relative to the most recent answer using a 30-day half-life. Let A be the weighted fraction correct and U the weighted fraction correct without a hint. Both use the full sum of weights as the denominator.
+2. Sum five components. Accuracy contributes 35 × A. Difficulty contributes 20 × U × (0.7 + 0.1 × level), where level runs from 0 to 3. Consistency contributes 20 × U × min(1, distinct days with unaided correct attempts / 3). Retention contributes 15 × U × min(1, unaided correct attempts at least 24 hours after the first in the window / 2). Independence contributes 10 × U.
+3. Multiply by min(1, 0.35 + 0.13 × attempt count). After 14 days without practice apply a 60-day half-life to the additional elapsed time. Round the result to the nearest whole percentage point. An unattempted topic has no rating.
+4. Limit the result to 69% until there are independent correct answers across two questions and two days. The cap then rises to 84%. Remove it once there are at least six attempts, independent successes on three question IDs and three dates, and an independent success at least 72 hours after the first answer in the window. Numeric changes to one question do not count as separate IDs.
+5. The bands begin at 0, 25, 50, 70 and 85. Group scores average the rounded scores of assessed topics equally. A topic milestone records whether the score ever reached 85% at the time of a correct answer. Current scores can decline with time.
+
+### Recommendations and charts
+
+`src/learning/plan.ts` ranks recent errors, weak prerequisites, due topics, missed interview, simulator and file checks, hints, and coverage gaps. A daily seed varies the ordering of otherwise similar suggestions. Adaptive practice only replaces a future item. The diagnostic pairs an initial beginner item with a second item in the same subject and the opposite question format. A missed or assisted answer keeps the next check at beginner level. Prior independent success can move the follow-up to advanced or expert. Add at least one topic per level for each subject. Prerequisites are recommendations only.
+
+`src/learning/metrics.ts` defines the five competencies per career and the relevant interview and simulator IDs. Each competency uses three unique lesson IDs. Its score is the mean of the three topic estimates after the minimum evidence described in README.md. Overall readiness averages all five rated competencies. Career badges instead require independent correct answers in all 15 topics and a best linked interview score of at least three. Keep every career mapped to 15 different topics and a valid interview. Add the appropriate simulator if one exists.
+
+History can include optional `responseMs` on new attempts and `round` on the last answer of a completed session. Replaying a session creates a new record. A perfect session requires at least five questions, all correct without hints. Older records lack session boundaries and timing. Never infer them from gaps between attempts. Activity dates combine attempts, submitted workdays, assessment submissions and credited case calculations. Charts use local calendar days. Mastery trends recompute historical estimates from the evidence available by each date under current rules. Inactive dates have no accuracy observation.
+
+Test adaptive plans, scoring boundaries, dates and backup compatibility in `src/learning/learning.test.ts`. Check interactions and screens in `tests/learning.spec.ts`.
 
 ## Question bank and applied exercises
 

@@ -1,7 +1,8 @@
+import { mistake } from "./learning/metrics";
 import { reading } from "./content/bank";
 import { drills, formats, drillFor, isReady } from "./content/drills";
 import { DrillView, drillText } from "./DrillView";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -25,11 +26,13 @@ import {
 } from "./progress";
 import { Bar } from "./Bar";
 export function Practice({
+  planCard,
   p,
   launch,
   diagnose,
   openCases,
 }: {
+  planCard: React.ReactNode;
   p: Profile;
   launch: (mode: string, items: Task[]) => void;
   diagnose: () => void;
@@ -171,11 +174,13 @@ export function Practice({
           </button>
         </section>
         <div className="stack">
+          {planCard}
           <section className="card padded stack">
             <Compass />
             <h2>Skills diagnostic</h2>
             <p>
-              Sample each subject in seven questions and find a starting point.
+              Try 14 questions across all seven subjects. The second pass adapts
+              to your first answers.
             </p>
             <button className="btn secondary" onClick={diagnose}>
               Take diagnostic
@@ -227,6 +232,7 @@ export function solution(
 ) {
   const d = a.drill ? drillFor(a.drill).build(a.n) : undefined;
   const ref = reading(a.id, d?.source);
+  const flag = a.value ? mistake(a) : undefined;
   const t = find(a.id),
     ex = t.generate(a.n),
     m = (s: string) => money(s, t, a.currency);
@@ -240,6 +246,21 @@ export function solution(
             ? t.choices[0]
             : fmt(ex.answer) + " " + m(ex.unit)}
       </strong>
+      {flag === "Reversed sign" && (
+        <p>
+          <strong>Check the sign.</strong> The amount matches in size but runs
+          in the opposite direction.{" "}
+          {a.id === "working" && !d
+            ? "An increase in operating working capital ties up cash."
+            : "Check which movement the question asks you to measure."}
+        </p>
+      )}
+      {flag === "Possible unit or percentage error" && (
+        <p>
+          <strong>Check the scale.</strong> Compare the requested units with
+          your input. For example, 5% is 0.05 as a decimal.
+        </p>
+      )}
       <p>{d ? m(d.explain) : a.choice ? t.reason : m(ex.steps)}</p>
       <div className="formula" style={{ whiteSpace: "pre-line" }}>
         {m(d?.formula ?? t.formula)}
@@ -279,6 +300,7 @@ export function Review({ a, retry }: { a: Attempt; retry: () => void }) {
           <strong>{t.title}</strong>
           <small>
             {a.date} · {a.mode} · +{a.xp} XP
+            {a.responseMs !== undefined ? " · " + seconds(a.responseMs) : ""}
           </small>
         </div>
         <ChevronDown size={16} />
@@ -304,7 +326,7 @@ export function Review({ a, retry }: { a: Attempt; retry: () => void }) {
 }
 type ExerciseProps = {
   s: Session;
-  onSubmit: (v: string, h: boolean) => void;
+  onSubmit: (v: string, h: boolean, responseMs: number) => void;
   leave: () => void;
   finish: () => void;
   mark: (id: string) => React.ReactNode;
@@ -320,6 +342,7 @@ export function Exercise({
   noteFor,
   now,
 }: ExerciseProps) {
+  const opened = useRef(Date.now());
   const [index, step] = useState(s.answers.length),
     [value, enter] = useState(""),
     [hint, reveal] = useState(false);
@@ -338,6 +361,7 @@ export function Exercise({
   function next() {
     if (index + 1 === s.items.length) finish();
     else {
+      opened.current = Date.now();
       step(index + 1);
       enter("");
       reveal(false);
@@ -360,7 +384,8 @@ export function Exercise({
         className="card article stack"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!a && valid) onSubmit(value, hint);
+          if (!a && valid)
+            onSubmit(value, hint, Math.max(0, Date.now() - opened.current));
         }}
       >
         <div className="line">
