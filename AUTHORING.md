@@ -69,6 +69,14 @@ Each entry in `src/simulator/briefs.ts` pairs a permanent role ID with three ski
 
 The clock, validation and one-time awards live in `src/simulator/state.ts`. The three jobs take 90, 130 and 160 simulated minutes with deadlines of 10:30, 13:00 and 16:00 respectively. Finishing exactly on time counts. Each assignment allows one 30-minute request. Replays use the same facts. Technical points, self-review and punctuality remain separate.
 
+## Interviews and error detection
+
+- In `src/assessment/interviews.ts`, add a stable track ID, name, fictional interviewer, short brief, target in seconds and a deterministic builder for variants 0–2. Supply four prompts, each with a lesson ID, question, unit-labelled answer field, full precision key, hint, worked answer and two distinct criteria for self-review. Add the corresponding icon to `Assessment.tsx`. The timer compares elapsed milliseconds to the target. It runs from question opening through submission, including breaks and reloads, and never changes the technical mark.
+- In `src/assessment/reviews.ts`, give a self-contained brief. For each statement include its text, a boolean that is true for a flawed line and a specific reason. Include both correct and incorrect lines. Evaluate each against the original data so an earlier error cannot make another line ambiguous. Choose a numerical repair, include units and working, and state timing and signs.
+- Set `source` to a verified book, chapter and module key if the topic reading is too broad. For example, `S3-m46935` links to the contingency tables section of OpenStax Introductory Statistics 2e. Update SOURCES.md for new references. Preserve released IDs and question order because draft answers, flags, rubric ticks and credit are positional.
+- In `src/assessment/state.ts`, numbers use absolute tolerance 0.005 with a small floating-point allowance. A review earns one additional point only if the submitted flags match all and only the incorrect rows. A hint halves XP. Only an improvement over the stored XP for a question or file adds credit. Written criteria are never machine graded. Profiles without assessments remain valid.
+- Add independent reference results for every numerical variant and a one-based error key for each review in `src/assessment/assessment.test.ts`. Check the interactive flow with `tests/assessment.spec.ts`. Include a deliberately wrong sign, an extra flag and a missed one when changing grading.
+
 ## Accounting and valuation
 
 - Use British terminology and IFRS-oriented examples. Specific tax rates are hypothetical. All services are delivered as described, exclusive of VAT. The opening credit sale has no costs, dividends, tax or other movements. Receivables and cash sum to earned revenue. Net profit closes to retained earnings.

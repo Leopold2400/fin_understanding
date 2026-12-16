@@ -1,3 +1,8 @@
+import {
+  assessmentDates,
+  validAssessments,
+  type Assessments,
+} from "./assessment/state";
 import { validOffice, workDates, type Office } from "./simulator/state";
 import { bank, keyOf } from "./content/bank";
 import { drillFor, grade } from "./content/drills";
@@ -37,6 +42,7 @@ export type Profile = {
   lab?: LabState;
   casebook?: Casebook;
   office?: Office;
+  assessments?: Assessments;
   savedQuestions?: string[];
 };
 export const initial: Profile = {
@@ -60,6 +66,7 @@ export function streak(p: Profile, now = new Date()) {
   const days = new Set([
     ...p.history.map((a) => a.date),
     ...workDates(p.office),
+    ...assessmentDates(p.assessments),
   ]);
   for (const entry of Object.values(p.casebook ?? {}))
     if (entry.credit) days.add(entry.credit);
@@ -195,6 +202,7 @@ export function validate(data: unknown): data is Profile {
     (p.savedQuestions === undefined ||
       (Array.isArray(p.savedQuestions) &&
         p.savedQuestions.every((k) => bank.some((q) => keyOf(q) === k)))) &&
+    (p.assessments === undefined || validAssessments(p.assessments)) &&
     (p.office === undefined || validOffice(p.office)) &&
     (p.casebook === undefined || validCases(p.casebook)) &&
     (p.lab === undefined || validLab(p.lab)) &&

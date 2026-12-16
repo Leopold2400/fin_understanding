@@ -1,0 +1,543 @@
+import {
+  depreciation,
+  equity,
+  portfolioVariance,
+  pv,
+  returns,
+  sweep,
+  terminal,
+} from "../finance/core";
+
+export type Prompt = {
+  title: string;
+  topic: string;
+  ask: string;
+  label: string;
+  answer: number;
+  hint: string;
+  source?: string;
+  model: string;
+  criteria: [string, string];
+};
+export type Track = {
+  id: string;
+  title: string;
+  interviewer: string;
+  brief: string;
+  seconds: number;
+  build: (variant: number) => Prompt[];
+};
+const q = (
+  title: string,
+  topic: string,
+  ask: string,
+  label: string,
+  answer: number,
+  hint: string,
+  model: string,
+  a: string,
+  b: string,
+  source?: string,
+): Prompt => ({
+  title,
+  topic,
+  ask,
+  label,
+  answer,
+  hint,
+  model,
+  criteria: [a, b],
+  source,
+});
+export const tracks: Track[] = [
+  {
+    id: "bank",
+    title: "Investment banking",
+    interviewer: "Amira Shah · M&A associate",
+    brief:
+      "Walk a buyer from reported earnings to an offer for a UK packaging group.",
+    seconds: 120,
+    build(n) {
+      const d = 12 + 4 * n,
+        stock = 12 + 3 * n,
+        ebitda = 32 + 4 * n,
+        fcf = 16 + 4 * n;
+      return [
+        q(
+          "Three statements",
+          "taxshield",
+          `Our target records £${d}m more depreciation. It is fully deductible at 25% with immediate cash tax relief. Nothing else changes. What is the signed change in operating cash flow? Walk me through all three statements.`,
+          "Operating cash flow change (£m)",
+          depreciation(d, 0.25).cash,
+          "Start with the after-tax fall in profit, then add back a non-cash charge.",
+          `EBIT falls £${d}m and net income falls £${d * 0.75}m. Add back £${d}m in the cash flow statement. The £${d / 4}m tax saving increases cash. Net fixed assets fall £${d}m, so total assets fall £${d * 0.75}m, matching the fall in retained earnings. Without immediate tax relief the cash benefit could be deferred.`,
+          "Reconcile the change in profit to cash.",
+          "Balance the asset movement against retained earnings.",
+        ),
+        q(
+          "Cash conversion",
+          "working",
+          `Inventory increases £${stock}m, receivables rise £6m and payables rise £4m. Give the signed operating cash flow adjustment. Why might a profitable target need a credit line?`,
+          "Cash flow adjustment (£m)",
+          -stock - 2,
+          "Decide whether each balance ties up or releases cash.",
+          `Operating working capital rises by ${stock} + 6 − 4 = £${stock + 2}m. Subtract that increase from profit. Inventory awaits sale, customers have yet to pay and supplier credit offsets only £4m. I would check collection days and seasonality before assuming the funding need is permanent.`,
+          "Explain why the cash sign reverses.",
+          "Identify a financing need and a test for persistence.",
+        ),
+        q(
+          "Offer bridge",
+          "bridge",
+          `The buyer offers 8× sustainable EBITDA of £${ebitda}m. Debt is £70m, excess cash £9m and outside shareholders own a stake worth £11m in a fully consolidated subsidiary. What goes to ordinary shareholders? Explain the minority adjustment.`,
+          "Ordinary equity (£m)",
+          equity(8 * ebitda, 70, 9) - 11,
+          "The multiple includes 100% of subsidiary earnings.",
+          `EV is 8 × ${ebitda} = £${8 * ebitda}m. Deduct debt and the outside stake, then add excess cash. The multiple captured profits attributable to outside owners too. Ignoring their claim would overstate proceeds by £11m.`,
+          "Match consolidated earnings with consolidated EV.",
+          "Account separately for debt, outside claims and excess cash.",
+        ),
+        q(
+          "Terminal assumptions",
+          "terminal",
+          `Final explicit year FCFF is £${fcf}m. Nominal WACC is 10% and perpetual growth is 2%. Give terminal EV at that year end. How would you challenge a request to increase growth to 9%?`,
+          "Terminal EV (£m)",
+          terminal(fcf, 0.1, 0.02),
+          "Use next year’s cash flow in the numerator.",
+          `Year-ahead FCFF is ${fcf} × 1.02 = £${(fcf * 102) / 100}m. Divide by 0.10 − 0.02. No discounting is needed at this date. At 9% growth the spread shrinks to one point. I would test long-run market growth and the investment needed to sustain it, then show a sensitivity range.`,
+          "Distinguish terminal date from present value.",
+          "Challenge reinvestment needs and sensitivity to the spread.",
+        ),
+      ];
+    },
+  },
+  {
+    id: "buyout",
+    title: "Private equity",
+    interviewer: "Leon Ward · Investment director",
+    brief:
+      "Underwrite a five-year buyout, trace the debt sweep and defend an exit case.",
+    seconds: 120,
+    build(n) {
+      const e = 20 + 5 * n,
+        debt = e * 5,
+        cash = 18 + 3 * n,
+        cheque = e * 4 + 5,
+        proceeds = 7 * (e + 8) - 50;
+      return [
+        q(
+          "Sponsor cheque",
+          "sources",
+          `We pay 9× £${e}m EBITDA for a debt-free, cash-free business. Fees are £5m. New debt is 5× EBITDA. How much sponsor cash is needed? What do the fees change?`,
+          "Sponsor equity (£m)",
+          cheque,
+          "Set total sources equal to purchase price plus fees.",
+          `Uses are £${9 * e}m plus £5m. Lenders fund £${debt}m. The sponsor covers the rest. Fees increase the invested capital without buying extra operations, lowering returns for fixed proceeds.`,
+          "Reconcile total sources and uses.",
+          "Explain how fees change the return denominator.",
+        ),
+        q(
+          "Sweep mechanics",
+          "sweep",
+          `Opening principal is £${debt}m. Interest is 8% of opening debt. £${cash}m cash is available before interest and all residual cash repays principal at year end. What debt remains? How would repayment affect next year?`,
+          "Closing debt (£m)",
+          sweep(debt, 0.08, cash).closing,
+          "Pay interest before reducing principal.",
+          `Interest is £${debt * 0.08}m, leaving £${cash - debt * 0.08}m to sweep. Deduct only that residual from £${debt}m. A smaller opening balance lowers next year’s interest at the same rate. Using closing debt for this year's interest would overstate repayment.`,
+          "Use opening debt for interest.",
+          "Describe the next period’s interest benefit.",
+        ),
+        q(
+          "Multiple compression",
+          "exitbridge",
+          `Year-five EBITDA reaches £${e + 8}m but buyers pay 7× versus 9× at entry. Exit net debt is £50m. There are no sale fees. What equity proceeds do we get? Separate the operating and multiple effects on EV from entry EBITDA of £${e}m.`,
+          "Exit proceeds (£m)",
+          proceeds,
+          "Hold the entry multiple fixed for the EBITDA bridge first.",
+          `Exit EV is £${7 * (e + 8)}m. Subtract £50m once. At 9×, the £8m EBITDA gain adds £72m of EV. Losing two turns on exit EBITDA removes £${2 * (e + 8)}m. Debt reduction affects equity separately.`,
+          "Quantify the EBITDA effect at a fixed multiple.",
+          "Separate the repricing effect from deleveraging.",
+        ),
+        q(
+          "Investment committee",
+          "irr",
+          `We invest £${cheque}m at close and receive £${proceeds}m exactly five years later. No interim flows. Calculate gross annual IRR. Would you support the case against a 15% hurdle?`,
+          "Gross IRR (%)",
+          returns(cheque, proceeds, 5).irr * 100,
+          "Compound the equity multiple over five years.",
+          `Compute (${proceeds} / ${cheque})^(1/5) − 1. The hurdle needs 1.15^5 ≈ 2.01×. This case falls short. I would seek a lower entry price or evidenced margin gains before approval. More leverage increases loss exposure.`,
+          "Compare the compounded return with the hurdle.",
+          "Name a credible lever and its downside.",
+        ),
+      ];
+    },
+  },
+  {
+    id: "strategy",
+    title: "Consulting case",
+    interviewer: "Eva Klein · Engagement manager",
+    brief:
+      "Diagnose a rail caterer’s profit decline and decide whether to roll out a pilot.",
+    seconds: 150,
+    build(n) {
+      const riders = 100 + 20 * n,
+        orders = riders * 0.3,
+        lift = riders * 4 * 0.05;
+      return [
+        q(
+          "Structure the decline",
+          "margin",
+          `Monthly passengers are flat at ${riders},000. Purchase rate fell from 40% to 30%. Contribution per order stayed £4 and fixed costs did not change. Give the signed monthly profit change. How would you structure the investigation?`,
+          "Profit change (£k)",
+          -riders * 0.4,
+          "Split profit into traffic, conversion, unit contribution and fixed costs.",
+          `Lost orders are ${riders}k × 10% = ${riders / 10}k. Each lost order costs £4. Conversion explains the measured decline. Break it down by route and departure window to distinguish mix from deterioration within routes.`,
+          "Isolate conversion from traffic and price.",
+          "Propose a segment split that could distinguish causes.",
+        ),
+        q(
+          "Test a hypothesis",
+          "sizing",
+          `The caterer served ${orders},000 orders last month. Staff logged 6,000 additional purchase attempts that failed at checkout. What fraction of all logged attempts failed? How would you test whether queues explain the drop?`,
+          "Failed attempts (%)",
+          600 / (orders + 6),
+          "Include failed attempts in the denominator.",
+          `Divide 6 by (${orders} + 6) in thousands. Logged attempts miss passengers who leave before checkout. Compare observed waits and abandonment on similar departures, varying staffing on randomly assigned services if practical.`,
+          "Distinguish logged failures from unobserved demand.",
+          "Design a comparison that isolates wait time.",
+          "S1-m46919",
+        ),
+        q(
+          "Pilot economics",
+          "break",
+          `On matched services an extra till appears to lift purchase rate from 30% to 35%. Across ${riders},000 monthly passengers, each incremental order contributes £4. Staffing costs £18k monthly. What is the monthly net gain at full scale? What assumption matters most?`,
+          "Net gain (£k)",
+          lift - 18,
+          "Apply the five percentage point lift to passengers, then charge staffing.",
+          `Extra contribution is ${riders} × 0.05 × 4 = £${lift}k. Deduct £18k. The estimate assumes comparable demand and no displacement of other sales. Peak-hour results may overstate the lift elsewhere.`,
+          "Distinguish percentage points from percentage growth.",
+          "Challenge transfer of the pilot result to all services.",
+        ),
+        q(
+          "Recommendation",
+          "pricing",
+          `Full rollout costs £18k monthly for ${riders},000 passengers at £4 contribution per order. Calculate the break-even purchase-rate uplift. Recommend a decision if credible uplift ranges from 2 to 6 percentage points.`,
+          "Required uplift (percentage points)",
+          1800 / (4 * riders),
+          "Required extra orders divided by passenger volume gives the uplift.",
+          `We need 18,000 / 4 = 4,500 extra orders. Divide by ${riders},000 and multiply by 100. The range spans break-even. I would phase the rollout on busy routes and expand only if measured incremental contribution covers staffing after displacement.`,
+          "Compare both ends of the range with the threshold.",
+          "Give a decision and a measurable expansion rule.",
+        ),
+      ];
+    },
+  },
+  {
+    id: "riskdesk",
+    title: "Risk management",
+    interviewer: "Owen Ellis · Risk manager",
+    brief:
+      "Brief a bank’s risk committee on expected loss, tail exposure and liquidity.",
+    seconds: 120,
+    build(n) {
+      const book = 40 + 10 * n,
+        loss = 12 + 3 * n,
+        face = 50 + 10 * n;
+      return [
+        q(
+          "Credit exposure",
+          "credit",
+          `A £${book}m drawn book has 2% one-year default probability and 40% recovery. Exposure is fixed and there is no discounting. Estimate annual expected loss. Is this a worst-case budget?`,
+          "Expected loss (£k)",
+          book * 12,
+          "Convert recovery to loss given default, then scale millions into thousands.",
+          `EL = ${book} × 0.02 × 0.60 million. Multiply by 1,000 for £k. This is a mean. Correlated defaults and weaker recoveries in a downturn can generate much larger losses.`,
+          "Distinguish recovery from loss severity.",
+          "Explain why a mean misses clustered defaults.",
+        ),
+        q(
+          "Rate shock",
+          "duration",
+          `A £${face}m bond portfolio has modified duration 4. Estimate the signed £m price change for a parallel rise of 75 basis points. When might the approximation mislead?`,
+          "Value change (£m)",
+          -face * 0.03,
+          "Use the negative slope and express the yield shock as a decimal.",
+          `ΔV ≈ −4 × 0.0075 × £${face}m. A rise in yield reduces present value. Duration is local and linear. For a large move, an embedded option or a twist I would reprice the individual cash flows.`,
+          "Convert the rate shock and explain the sign.",
+          "Identify a limitation and a better test.",
+        ),
+        q(
+          "Tail losses",
+          "tail",
+          `In 100 equally weighted scenarios the three largest losses are £${loss}m, £9m and £6m. Define 98% expected shortfall as the mean of the worst 2%. Calculate it. Why could a single quantile conceal this risk?`,
+          "Expected shortfall (£m)",
+          (loss + 9) / 2,
+          "Two scenarios make up the tail.",
+          `Average ${loss} and 9. The £6m observation is outside this tail. A quantile locates a cutoff without measuring severity beyond it. I would also challenge whether two observations represent extreme conditions reliably.`,
+          "Select the two worst losses.",
+          "Explain cutoff versus severity and sample limitations.",
+        ),
+        q(
+          "Same-day funding",
+          "liquid",
+          `A £${book}m collateral call settles at noon. We hold £20m cash, must keep £5m, and can raise £20m before noon against separate securities after haircuts. A £12m sale settles tomorrow. What further funding is needed? Give a contingency.`,
+          "Shortfall (£m)",
+          book - 35,
+          "Test the availability date of each source.",
+          `Today’s capacity is 20 − 5 + 20 = £35m. Deduct it from £${book}m. Tomorrow’s proceeds cannot meet today’s deadline. I would confirm a committed same-day line and escalate before the draw cut-off.`,
+          "Respect the cash floor and settlement dates.",
+          "Propose a funding action with an execution check.",
+        ),
+      ];
+    },
+  },
+  {
+    id: "quant",
+    title: "Quantitative finance",
+    interviewer: "Sara Lund · Quant researcher",
+    brief:
+      "Reason through a two-asset strategy, a signal test and a simulation budget.",
+    seconds: 120,
+    build(n) {
+      const up = 12 + 4 * n,
+        a = 10 + 2 * n,
+        base = 10 + 5 * n,
+        trials = 2500 * (n + 1);
+      return [
+        q(
+          "Scenario weights",
+          "expected",
+          `A strategy earns ${up}% in an up state with probability 0.6 and loses 8% otherwise. What is the expected one-period return? Would you compound that figure to forecast a typical path?`,
+          "Expected return (%)",
+          0.6 * up - 0.4 * 8,
+          "Weight signed returns by their probabilities.",
+          `The arithmetic mean is 0.6 × ${up} − 0.4 × 8. A typical repeated path compounds gross returns. Under independent identical draws, long-run log growth averages log gross returns and reflects volatility drag.`,
+          "Weight both outcomes with the correct signs.",
+          "Distinguish mean return from compounded path growth.",
+        ),
+        q(
+          "Diversification",
+          "variance",
+          `Two assets each have ${a}% annual volatility and correlation −0.5. We invest equally. What is portfolio volatility? Why does some risk remain?`,
+          "Annual volatility (%)",
+          Math.sqrt(portfolioVariance(0.5, a, a, -0.5)),
+          "Work in variance first. Include both cross terms.",
+          `Variance in percentage units is ${a}² × (0.25 + 0.25 + 2 × 0.25 × (−0.5)). Its square root is half the standalone volatility. Complete cancellation here would require perfect negative correlation.`,
+          "Include covariance and take the square root.",
+          "Explain the condition for complete hedging.",
+        ),
+        q(
+          "Signal quality",
+          "statistics",
+          `Of 1,000 days, ${base}% are stress days. An alarm fires on 80% of stress days and 10% of calm days. Given an alarm, what is the probability of stress? Explain the base-rate effect.`,
+          "Conditional probability (%)",
+          (100 * 8 * base) / (8 * base + 100 - base),
+          "Count genuine alerts and false alerts separately.",
+          `There are ${8 * base} true positives and ${100 - base} false positives. Divide genuine alerts by all alerts. The 80% hit rate conditions on stress. Many calm days can generate substantial false alarms even with a low false-positive rate.`,
+          "Condition on the total alert count.",
+          "Contrast detection rate with precision.",
+          "S3-m46935",
+        ),
+        q(
+          "Simulation precision",
+          "simulation",
+          `With ${trials.toLocaleString("en-GB")} independent paths the estimated standard error of a mean payoff is £0.60. Assuming stable finite variance, how many total paths target £0.20? What risk remains?`,
+          "Total paths",
+          trials * 9,
+          "Standard error scales as the reciprocal square root of sample size.",
+          `The error must shrink by 3. Multiply the original count by 3². Extra paths reduce sampling noise but leave an incorrect payoff model or biased input distribution in place.`,
+          "Explain square-root scaling.",
+          "Identify a source of model bias.",
+          "S7-m46994",
+        ),
+      ];
+    },
+  },
+  {
+    id: "news",
+    title: "Commercial awareness",
+    interviewer: "Hugo Price · Markets strategist",
+    brief:
+      "Turn fictional UK and European market headlines into a client briefing.",
+    seconds: 100,
+    build(n) {
+      const rate = 3.6 + n * 0.2,
+        fx = 1.1 + n * 0.05,
+        ebit = 24 + 4 * n,
+        cost = 50 + 10 * n;
+      return [
+        q(
+          "Inflation surprise",
+          "policy",
+          `UK inflation prints ${rate.toFixed(1)}% against a 3.2% consensus, down from 4.5%. Give the signed surprise in basis points. What might happen to front-end gilt yields?`,
+          "Surprise (bp)",
+          (rate - 3.2) * 100,
+          "Use consensus as the benchmark. One percentage point equals 100 bp.",
+          `Subtract 3.2% from ${rate.toFixed(1)}% and convert points to basis points. Inflation slowed but exceeded forecasts. If markets delay expected cuts, short yields could rise. A transitory component or weak activity news could temper the move.`,
+          "Separate the surprise from the prior reading.",
+          "Give a conditional repricing channel and a caveat.",
+        ),
+        q(
+          "Exporter translation",
+          "fx",
+          `A euro-area exporter receives $11m next month, with fixed euro costs and no hedge. The quote moves from $1.00 to $${fx.toFixed(2)} per euro. What is the signed euro revenue change? How could a hedge change the outcome?`,
+          "Revenue change (€m)",
+          11 / fx - 11,
+          "The quote is dollars per euro, so divide the dollar receipt.",
+          `At the new rate the receipt buys 11 / ${fx.toFixed(2)} million euros, versus €11m initially. A stronger euro cuts translated sales. An existing forward selling the full dollar amount for euros could lock in a different rate, subject to receipt and settlement.`,
+          "Explain why the quote requires division.",
+          "Identify a hedge and the exposure it covers.",
+        ),
+        q(
+          "Debt repricing",
+          "leverage",
+          `A company earns £${ebit}m annual EBIT. Interest on £100m floating debt resets from 4% to 6% for a full year. No other debt. What is new EBIT interest cover? Is a 4× minimum breached?`,
+          "Interest cover (×)",
+          ebit / 6,
+          "Compare annual EBIT with the new annual interest bill.",
+          `Interest becomes £6m. Divide ${ebit} by 6. The ratio ${ebit === 24 ? "meets the minimum exactly with no cushion" : "stays above 4×"}. The threshold requires £24m EBIT. Check whether the actual covenant uses adjusted earnings or another testing period.`,
+          "Test the minimum including equality.",
+          "Flag a covenant definition or downside risk.",
+          "F6-m00043",
+        ),
+        q(
+          "Energy pass-through",
+          "commodity",
+          `A factory spends £${cost}m annually on power. Half the volume is fixed at the old price. The rest reprices 20% higher for the year. Customers absorb 40% of the extra cost. With flat volumes, what is the signed EBITDA change? What might break that estimate?`,
+          "EBITDA change (£m)",
+          -cost * 0.06,
+          "Apply repricing only to exposed volume, then remove the recovered share.",
+          `The gross shock is ${cost} × 0.5 × 0.2 = £${cost / 10}m. The business bears 60% of it. Delayed customer resets or lower demand following price rises could deepen the hit.`,
+          "Apply the hedge and pass-through in order.",
+          "Challenge reset timing or the volume assumption.",
+        ),
+      ];
+    },
+  },
+  {
+    id: "mental",
+    title: "Mental maths",
+    interviewer: "Ravi Gill · Associate",
+    brief:
+      "Give quick estimates and exact answers for margins, discounts and growth.",
+    seconds: 40,
+    build(n) {
+      const sales = 80 + 20 * n,
+        price = 80 + 40 * n,
+        share = 20 + 10 * n,
+        loss = 20 + 5 * n;
+      return [
+        q(
+          "Margin shortcut",
+          "margin",
+          `Sales are £${sales}m with a 12.5% operating margin. What is operating profit?`,
+          "Operating profit (£m)",
+          sales / 8,
+          "Convert the percentage to a simple fraction.",
+          `12.5% is one eighth. Halve ${sales} three times to get £${sales / 8}m. Check against a 10% margin of £${sales / 10}m.`,
+          "Convert the rate to a fraction.",
+          "Check the answer against 10%.",
+          "F6-m00045",
+        ),
+        q(
+          "Reverse discount",
+          "pricing",
+          `A tool sells for £${price} after a 20% discount. What was its original price?`,
+          "Original price (£)",
+          price / 0.8,
+          "The sale price represents four fifths of the original.",
+          `Divide £${price} by 0.8, or add one quarter of the sale price. Adding 20% to the smaller base would recover only 96% of the original price.`,
+          "Identify the correct base.",
+          "Check by reapplying the discount.",
+        ),
+        q(
+          "Weighted return",
+          "expected",
+          `A fund puts ${share}% in a sleeve returning 13% and the balance in one returning 3%. No flows or fees. What is its period return?`,
+          "Fund return (%)",
+          3 + share / 10,
+          "Start with 3% on everything, then add the premium.",
+          `The premium is 10 points on ${share}% of the fund. Add ${share / 10} points to 3%. The result must lie between 3% and 13%.`,
+          "Use portfolio weights.",
+          "Check the result lies between the two returns.",
+          "F15-m00094",
+        ),
+        q(
+          "Recover a loss",
+          "equities",
+          `A holding loses ${loss}%. What percentage gain on the remaining value restores the original balance?`,
+          "Required gain (%)",
+          (100 * loss) / (100 - loss),
+          "Start with £100 and calculate the new base.",
+          `£100 becomes £${100 - loss}. The required gain is £${loss} divided by £${100 - loss}, expressed as a percentage. A gain of ${loss}% on the smaller amount would fall short.`,
+          "Use the reduced denominator.",
+          "Explain why equal percentage moves do not cancel.",
+          "F15-m00093",
+        ),
+      ];
+    },
+  },
+  {
+    id: "puzzles",
+    title: "Financial brainteasers",
+    interviewer: "Freya Koch · Portfolio analyst",
+    brief:
+      "Make assumptions explicit in four short probability and valuation puzzles.",
+    seconds: 105,
+    build(n) {
+      const prizes = 3 + n,
+        loss = 8 + 2 * n,
+        amount = 10 + 2 * n,
+        cash = 110 + 11 * n,
+        funds = 4 + 2 * n;
+      return [
+        q(
+          "The last envelope",
+          "expected",
+          `Exactly one of ${prizes} identical envelopes holds £60. A colleague opens one at random without knowing its contents. It is empty. What is the fair risk-neutral price of one uniformly chosen remaining envelope? Explain the update.`,
+          "Fair price (£)",
+          60 / (prizes - 1),
+          "Condition on the observed empty envelope.",
+          `The prize remains among ${prizes - 1} exchangeable envelopes. A random choice has chance 1/${prizes - 1}. Multiply by £60. This reasoning assumes the opener has no private information and there are no costs or discounting.`,
+          "Condition on the observed result.",
+          "State why the remaining choices are symmetric.",
+          "S4-m46959",
+        ),
+        q(
+          "The second draw",
+          "statistics",
+          `A pool holds ${funds} loans of which exactly two will default. Select two distinct loans uniformly without replacement. What is the chance both default? Why can’t you square the initial rate?`,
+          "Probability (%)",
+          200 / (funds * (funds - 1)),
+          "After one default, count what is left.",
+          `The first default has probability 2/${funds}. Conditional on it, one of ${funds - 1} remaining loans defaults. Multiply the probabilities. The fixed default count makes the draws dependent.`,
+          "Update both numerator and denominator.",
+          "Explain why independence fails.",
+          "S3-m46947",
+        ),
+        q(
+          "The right to walk",
+          "expected",
+          `A project pays either +£${amount}m or −£${loss}m with equal probability. Before investing you may buy perfect information and then decline the project for zero. All cash flows are immediate. For a risk-neutral investor, what is the maximum information fee?`,
+          "Information value (£m)",
+          loss / 2,
+          "Compare expected value with and without the right to decline after observing the outcome.",
+          `Without information I invest because (${amount} − ${loss}) / 2 is positive. With information I invest only on the upside, worth £${amount / 2}m in expectation before fees. Avoiding £${loss}m half the time adds £${loss / 2}m. The fee buys the difference.`,
+          "Identify the best uninformed action.",
+          "Value the avoided downside incrementally.",
+          "S4-m46959",
+        ),
+        q(
+          "Two quotes",
+          "time",
+          `A default-free note pays £${cash} in one year and trades at £${97 + 9 * n}. You can borrow or lend at 10% and trade without fees. What is the locked-in profit today per note with no future net cash flow? Describe the trades.`,
+          "Profit today (£)",
+          pv(cash, 0.1, 1) - (97 + 9 * n),
+          "Borrow the present value of the promised repayment.",
+          `Borrow £${Math.round(cash / 1.1)} at 10%, buy the note and keep the £${3 + n} difference today. In one year its £${cash} payment repays the loan exactly. Funding restrictions or counterparty risk would undermine the trade.`,
+          "Match the repayment to the note payoff.",
+          "Identify a practical friction.",
+        ),
+      ];
+    },
+  },
+];

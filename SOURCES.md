@@ -1,4 +1,4 @@
-# Question bank and simulator review · 0.5
+# Academy content review · 0.6
 
 The 900 prompts are Academy originals. The initial 146 prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
 
@@ -9,6 +9,20 @@ The linked OpenStax editions are official GitHub snapshots. Each link points to 
 US accounting textbooks supply general concepts. For an IFRS conclusion, the stated IFRS standard takes precedence. Direct access to the IFRS website was unavailable during this pass. References labelled further reading are suggested checks, including IAS 36, IFRS 3 and the Basel framework. They have not been independently verified here.
 
 In particular, the introductory readings cover inputs to many specialist questions. They do not establish all the specific buyout sweep conventions, takeover assumptions, regulatory risk measures or consulting judgements. These applications use the stated hypothetical terms. A full question-by-question specialist audit remains open. Check those claims against primary guidance or a specialist text before marking them verified.
+
+## Interviews and error detection
+
+All 32 interview prompts, ten review files and their fictional data were written for the Academy. The interviews cycle through three numerical sets. Reference checks cover all 96 answers, all ten file outputs and the classification of every line. The four-question scores describe these tasks only. They are not validated hiring assessments.
+
+Each review links to the relevant OpenStax section from the topic map or a more specific section. The interest-cover, margin and portfolio questions use Finance sections on [solvency](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00043/index.cnxml), [profitability](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00045/index.cnxml) and [individual returns](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00093/index.cnxml). For quantitative methods the following sections were checked in the OpenStax Introductory Statistics 2e source text.
+
+- [Experimental Design and Ethics](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46919/index.cnxml) covers random assignment for the pricing and queue tests.
+- [Contingency Tables](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46935/index.cnxml) covers conditional probability for the signal test.
+- [Two Basic Rules of Probability](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46947/index.cnxml) covers dependent draws without replacement.
+- [Mean or Expected Value and Standard Deviation](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46959/index.cnxml) covers expectation for the envelope and information problems.
+- [The Central Limit Theorem for Sample Means](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46994/index.cnxml) covers the standard error of an independent sample mean.
+
+The readings support the methods. Scenario assumptions, price shocks and decisions are illustrative. No live market data or proprietary interview material is used.
 
 ## Analyst simulator
 

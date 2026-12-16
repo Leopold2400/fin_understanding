@@ -36,6 +36,12 @@ export function prompt(t: Task, currency: string) {
 }
 
 const texts = {
+  S: [
+    "Introductory Statistics 2e",
+    "introductory-statistics-bundle",
+    "24e9884724b13baba2b8879d03103cccafc7e25d",
+    "introductory-statistics-2e",
+  ],
   F: [
     "Finance 2e",
     "finance",
@@ -146,7 +152,8 @@ export function reading(id: string, source?: string) {
   return {
     label: "OpenStax · " + book + " · Ch. " + chapter.slice(1),
     url:
-      "https://github.com/openstax/osbooks-principles-" +
+      "https://github.com/openstax/osbooks-" +
+      (chapter[0] === "S" ? "" : "principles-") +
       repo +
       "/blob/" +
       rev +

@@ -15,8 +15,12 @@ import { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import Dexie from "dexie";
 import "./style.css";
+import { Assessment } from "./assessment/Assessment";
+import { assessmentXP, assessmentDates } from "./assessment/state";
 import { Simulator } from "./simulator/Simulator";
 import {
+  MessagesSquare,
+  FileSearch,
   LayoutDashboard,
   BookOpen,
   Layers,
@@ -95,6 +99,8 @@ const pages = {
   Practice: Layers,
   "Question bank": ListChecks,
   "Analyst simulator": BriefcaseBusiness,
+  "Interview mode": MessagesSquare,
+  "Error detection": FileSearch,
   "Consulting cases": FolderKanban,
   "Modelling lab": Calculator,
   "Daily challenge": CalendarDays,
@@ -204,6 +210,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     day = localDay(date),
     today = p.daily?.day === day ? p.daily : undefined;
   const xp =
+      assessmentXP(p.assessments) +
       analystXP(p.office) +
       caseXP(p.casebook) +
       p.history.reduce((s, a) => s + a.xp, 0),
@@ -384,6 +391,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     const active = dates.filter(
       (d) =>
         p.history.some((h) => h.date === localDay(d)) ||
+        assessmentDates(p.assessments).includes(localDay(d)) ||
         workDates(p.office).includes(localDay(d)) ||
         Object.values(p.casebook ?? {}).some((e) => e.credit === localDay(d)),
     );
@@ -1073,6 +1081,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                       lab: undefined,
                       casebook: undefined,
                       office: undefined,
+                      assessments: undefined,
                       savedQuestions: undefined,
                       last: undefined,
                       daily: undefined,
@@ -1140,6 +1149,15 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
         state={p.lab ?? emptyLab}
         save={(lab) => save({ lab })}
         currency={p.currency}
+      />
+    ) : page === "Interview mode" || page === "Error detection" ? (
+      <Assessment
+        key={page}
+        audit={page === "Error detection"}
+        data={p.assessments ?? {}}
+        save={(assessments) => save({ assessments })}
+        lesson={(id) => open(find(id))}
+        now={now}
       />
     ) : page === "Analyst simulator" ? (
       <Simulator
@@ -1219,6 +1237,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               "Practice",
               "Question bank",
               "Analyst simulator",
+              "Interview mode",
+              "Error detection",
               "Consulting cases",
               "Modelling lab",
               challenge,

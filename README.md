@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.5 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.6 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -8,7 +8,7 @@ Open **Academy.html** in a modern desktop browser. This file bundles the code, s
 
 If your browser restricts local files or IndexedDB, serve the repository on a local web server. For example, with Python 3 installed, run `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist` after building, then visit http://127.0.0.1:5173. To serve a fresh checkout without a build, copy Academy.html into an empty folder, run `python3 -m http.server 5173 --bind 127.0.0.1` there and open http://127.0.0.1:5173/Academy.html.
 
-Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses, simulator drafts and replies, and model inputs.
+Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses, simulator drafts and replies, interview answers, error reviews and model inputs.
 
 ## Try a session
 
@@ -39,6 +39,20 @@ Choose investment banking, private equity, strategy consulting, risk, corporate 
 2. Enter two figures in the specified units, select an interpretation and write a reply. The draft is saved locally. Submitting locks it. Nothing is emailed.
 3. Review both calculations and the factual check. Compare your reply with one possible response and use the three self-review criteria to assess your reasoning. Written recommendations have no automatic score.
 4. Open the day review to revisit assignments and recommended lessons. Each new correct check is worth 10 XP, up to 90 XP per role. Submissions count towards activity and streaks. These 54 checks are separate from practice accuracy, mastery and the 900 questions. Replay replaces the current replies and self-review after confirmation, keeping your best technical score, XP and activity dates.
+
+## Interview mode
+
+Choose investment banking, private equity, a consulting case, risk management, quantitative finance, commercial awareness, mental maths or financial brainteasers. Each has four original prompts with three sets of figures. Start with **Investment banking** to walk through statement links, working capital, an offer and terminal value.
+
+- Interviews default to untimed. Turn on **Use a countdown** before starting a new round to see per-question targets. Opening the first question or selecting **Next question** starts the clock. It continues across navigation and reloads. Submission stops it while you read feedback. Going over time affects only the pacing summary.
+- Enter the requested number and explain your reasoning in writing. Use the units and sign in the prompt. After submission, compare with the worked response and tick the two criteria you addressed. Written responses are self-assessed. The technical score only counts the four calculations.
+- Select a question in the final report to revisit feedback, or follow a suggested lesson for a missed calculation. Confirm a replay to replace this round and cycle to the next set of figures. The best score and XP stay saved.
+
+## Error detection
+
+Choose a fictional draft to review. Flag every incorrect line, then calculate the corrected output independently from the original brief. A perfect set of flags earns one point and the calculation earns another. After submission each line shows the explanation, including missed errors and false alarms. Retrying replaces the draft and keeps the best result. The file figures remain the same for comparison.
+
+Both modes save drafts locally. Each technical point earns 10 XP, or 5 with a hint. Replays retain the highest XP for each interview question or review file. Submitted answers contribute to streaks and activity. These modes are separate from the 900 practice questions, practice accuracy and lesson mastery.
 
 ## Explore the modelling lab
 
@@ -98,6 +112,7 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 | src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes                           |
 | src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                                |
 | src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                             |
+| src/assessment                              | Interview and error-detection content, grading, clock, reports and saved state         |
 | src/simulator                               | Role briefs, fictional attachments, clock, marking, local workday records and feedback |
 | src/cases                                   | Industry cases, stage responses, assessment and saved case records                     |
 | `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                                         |
@@ -115,7 +130,7 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **4C · 600 questions.** Added 49 linked exhibits with 251 calculations and 49 interpretation questions.
 - **4D · 900 questions.** The 98 exhibits include 502 numeric outputs and 98 supported decisions. Totals by module are 120 accounting, 150 valuation, 100 private equity, 100 M&A, 130 consulting, 150 risk and 150 markets. Each topic has at least ten questions.
 - **5 · Analyst simulator, complete.** Added 18 assignments across six roles with linked companies, inboxes, simulated deadlines, feedback, written self-review and workday reports.
-- **6 · Interviews and model review.** Add interview sessions, model error detection and transparent written-answer rubrics.
+- **6 · Interviews and model review, complete.** Added eight four-question interviews, three numerical variants per round, optional countdowns, transparent self-review criteria and ten files with line-by-line error feedback.
 - **7 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
 - **8 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
 

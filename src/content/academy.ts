@@ -192,7 +192,7 @@ export const topics = [
       q(
         `A retailer adds £${n}m of inventory. Trade receivables rise £6m and payables rise £4m. What is the signed impact of these changes on operating cash flow?`,
         -n - 2,
-        `NWC rises by ${n} + 6 − 4 = £${n + 2}m. Subtract this increase from profit in the indirect cash flow statement.`,
+        `NWC rises by ${n} + 6 − 4 = £${n + 2}m. That ties up cash. The signed operating cash flow adjustment is −£${n + 2}m. Inventory and receivables absorb cash, while supplier credit offsets £4m.`,
       ),
     "A retailer cuts average collection time by ten days at stable sales. What is the immediate effect?",
     "A one-off release of cash",

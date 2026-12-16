@@ -1,0 +1,260 @@
+.assess {
+  --gap: 18px;
+  overflow-wrap: anywhere;
+}
+.assess .line {
+  flex-wrap: wrap;
+}
+.assess input[type="checkbox"] {
+  flex-shrink: 0;
+}
+.assessIntro.card {
+  display: grid;
+  grid-template-columns: 1fr minmax(210px, 28%);
+  align-items: center;
+  gap: 40px;
+  padding: 27px 32px;
+  background: linear-gradient(112deg, #102649, #163d79);
+  color: white;
+  border: none;
+}
+.assessIntro .stack {
+  gap: 9px;
+}
+.assessIntro .stack > .inline {
+  color: #b4d2ff;
+  font-size: 11px;
+  letter-spacing: 1.55px;
+  font-weight: 650;
+}
+.assessIntro h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  letter-spacing: -0.7px;
+}
+.assessIntro p {
+  color: #d8e6ff;
+  max-width: 660px;
+}
+.timing,
+.auditKey {
+  border-left: 1px solid #ffffff44;
+  padding-left: 28px;
+  display: grid;
+  gap: 8px;
+}
+.timing label {
+  cursor: pointer;
+}
+.timing p,
+.auditKey span {
+  font-size: 13px;
+  color: #d8e6ff;
+  line-height: 1.55;
+}
+.assessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.assessCard {
+  padding: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.assessCard .line {
+  width: 100%;
+}
+.assessCard:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px #132f660a;
+}
+.assessCard p {
+  flex: 1;
+}
+.assessCard .line:last-child {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.assessCard .line:last-child span {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  gap: 5px;
+}
+.assess .tile {
+  min-width: 40px;
+  height: 40px;
+}
+.assessWork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, 28%);
+  gap: 20px;
+  align-items: start;
+}
+.assessSide .inline {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 520;
+}
+.assessSide .inline span {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+.assessSide .currentQ {
+  font-weight: 650;
+  color: var(--accent);
+}
+.assessSide .currentQ span {
+  background: var(--soft);
+}
+.qaCard h2 {
+  font-size: 23px;
+}
+.qaCard .promptText {
+  font-size: 16px;
+  color: var(--fg);
+  line-height: 1.7;
+}
+.qaCard textarea {
+  margin-top: 10px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.qaCard form > small {
+  margin-top: -10px;
+}
+.assessFeedback,
+.assessHint,
+.criteria,
+.written {
+  border-radius: 10px;
+  background: var(--soft);
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+.assessFeedback.miss {
+  border-left: 4px solid #d55956;
+}
+.assessFeedback.pass {
+  border-left: 4px solid var(--green);
+}
+.written {
+  white-space: pre-wrap;
+  background: var(--bg);
+  display: block;
+}
+.criteria label {
+  font-weight: 480;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.auditSheet {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.auditSheet legend {
+  font-weight: 620;
+  padding: 0;
+  margin-bottom: 12px;
+}
+.auditSheet label,
+.auditResult {
+  padding: 14px;
+  border: 1px solid var(--line);
+  margin-top: -1px;
+  line-height: 1.55;
+}
+.auditSheet label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-weight: 480;
+}
+.auditSheet label:has(:focus-visible),
+.auditSheet label:hover,
+.auditSheet .flagged {
+  background: var(--soft);
+  color: var(--accent);
+}
+.auditResult div {
+  font-weight: 600;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.reportFigures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.reportFigures div {
+  background: var(--soft);
+  padding: 17px;
+  border-radius: 10px;
+}
+.reportFigures strong {
+  font-size: 21px;
+}
+.reportRow {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.reportRow .line {
+  width: 100%;
+}
+.reportRow .link {
+  margin: 10px 0 0 29px;
+}
+.reportRow .line:hover {
+  color: var(--accent);
+}
+@media (max-width: 1100px) {
+  .assessWork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assessIntro.card {
+    grid-template-columns: 1fr 240px;
+    gap: 22px;
+    padding: 24px;
+  }
+}
+@media (max-width: 720px) {
+  .assessIntro.card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 21px;
+  }
+  .timing,
+  .auditKey {
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 1px solid #ffffff44;
+  }
+  .reportFigures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .assess .btn {
+    width: 100%;
+  }
+  .qaCard .promptText {
+    font-size: 15px;
+  }
+  .qaCard .line > .inline {
+    max-width: 100%;
+  }
+  .assess .tile {
+    flex-shrink: 0;
+  }
+  .assess .padded {
+    padding: 17px;
+  }
+}
