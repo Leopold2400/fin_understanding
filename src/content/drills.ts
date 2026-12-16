@@ -1,3 +1,4 @@
+import { exhibitDrills } from "./exhibits";
 import { applied } from "./applied";
 export const formats = [
   "Multiple select",
@@ -8,9 +9,14 @@ export const formats = [
   "Statement completion",
   "Exhibit interpretation",
   "Applied calculation",
+  "Exhibit calculation",
+  "Business judgement",
 ] as const;
 export type Format = (typeof formats)[number];
 export type Challenge = {
+  context?: string;
+  source?: string;
+  group?: string;
   question: string;
   formula?: string;
   pitfall?: string;
@@ -22,7 +28,8 @@ export type Challenge = {
   table?: string[][];
   chart?: { label: string; values: number[]; names: string[] };
 };
-type Drill = {
+export type Drill = {
+  group?: string;
   key: string;
   id: string;
   format: Format;
@@ -34,7 +41,8 @@ const item = (
   format: Format,
   build: (n: number) => Challenge,
 ): Drill => ({ key, id, format, build });
-export const drills = [
+export const drills: Drill[] = [
+  ...exhibitDrills,
   ...applied,
   item("uses", "working", "Multiple select", () => ({
     question:
@@ -309,7 +317,8 @@ export const drills = [
     };
   }),
 ];
-export const drillFor = (key: string) => drills.find((d) => d.key === key)!;
+const byKey = new Map(drills.map((d) => [d.key, d]));
+export const drillFor = (key: string) => byKey.get(key)!;
 export function unpack(value: string): string[] {
   try {
     const x = JSON.parse(value);
@@ -319,6 +328,7 @@ export function unpack(value: string): string[] {
   }
 }
 export const numeric = (d: Drill) =>
+  d.format === "Exhibit calculation" ||
   d.format === "Applied calculation" ||
   d.format === "Model completion" ||
   d.format === "Statement completion";

@@ -4,8 +4,8 @@ import { topics } from "./academy";
 import { applied } from "./applied";
 import { initial, validate, correct } from "../progress";
 
-it("includes every topic, stable identifiers and a reading for all 300 questions", () => {
-  expect(bank).toHaveLength(300);
+it("includes every topic, stable identifiers and a reading for all 600 questions", () => {
+  expect(bank).toHaveLength(600);
   expect(new Set(bank.map(keyOf)).size).toBe(bank.length);
   for (const t of topics) {
     expect(bank.filter((q) => q.id === t.id).length).toBeGreaterThanOrEqual(4);

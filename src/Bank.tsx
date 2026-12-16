@@ -1,3 +1,4 @@
+import { drillFor } from "./content/drills";
 import { useState } from "react";
 import { Bookmark, Search } from "lucide-react";
 import { bank, keyOf, prompt, formatOf } from "./content/bank";
@@ -99,9 +100,14 @@ export function Bank({
     );
   }
   function start(items: Task[]) {
+    const inputs = new Map<string, number>();
     launch(
       "Question bank",
-      items.map((q) => ({ ...q, n: task(q.id).n })),
+      items.map((q) => {
+        const key = (q.drill && drillFor(q.drill).group) || keyOf(q);
+        if (!inputs.has(key)) inputs.set(key, task(q.id).n);
+        return { ...q, n: inputs.get(key)! };
+      }),
     );
   }
   const toggle = (keys: string[], id: string) =>
@@ -185,6 +191,7 @@ export function Bank({
           </p>
         )}
         {match.slice(page * 12, page * 12 + 12).map((q) => {
+          const group = q.drill && drillFor(q.drill).group;
           const key = keyOf(q),
             t = find(q.id),
             log = getLog(q),
@@ -226,6 +233,20 @@ export function Bank({
                     "Unanswered"
                   )}
                 </small>
+                {group && (
+                  <button
+                    className="link"
+                    onClick={() =>
+                      start(
+                        bank.filter(
+                          (t) => t.drill && drillFor(t.drill).group === group,
+                        ),
+                      )
+                    }
+                  >
+                    Practise full exhibit
+                  </button>
+                )}
                 <button className="link" onClick={() => start([q])}>
                   Practise
                 </button>

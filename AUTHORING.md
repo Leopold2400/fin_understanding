@@ -115,3 +115,14 @@ Update the field definitions, their input groups in `src/lab/Lab.tsx`, the affec
 The catalogue in `src/content/bank.ts` derives two entries per lesson and one per drill. Its keys also identify history and question bookmarks. The lesson ID alone still groups mastery and scheduled review. Keep keys stable when adding records. Each topic needs an entry in the chapter map and a corresponding reference in SOURCES.md. Check the publication, edition and actual section text before adding it. Record any limits on the reference, especially when applying a general principle to a specific accounting or regulatory treatment.
 
 In `src/content/applied.ts`, each pair contains a stable key, quantitative prompt, numerical function, worked method, separate true-or-false statement, truth value and rationale. Use the existing topic ID or append a colon and a unique suffix for a second pair. Use # for the input value in the prompt and worked method. Include the required unit, signs and timing. Validate all 20 variations and supply an independent reference at input 10 in `src/content/bank.test.ts`. Check the example and practice screens on a phone. Update the question count assertions, documentation and source map when the catalogue grows.
+## Linked exhibits
+
+Use the five-line blocks in `src/content/exhibits` for problems that share a set of assumptions. Separate records with a blank line and fields with a vertical bar.
+
+1. Supply topic ID, permanent exhibit slug, title, explicit assumptions and OpenStax chapter-module reference.
+2. Enter labelled inputs as label=value. Lowercase letters a, b and so on refer to inputs in order. The scenario number n runs from 2 to 21.
+3. Enter distinct calculation targets as label=formula. Uppercase A, B and so on refer to earlier calculated results. Include the unit in the label or context. The restricted grammar supports arithmetic, powers, parentheses, min, max, abs, sqrt, floor and ceil. Use explicit multiplication.
+4. Give one decision question, the best supported answer, two alternatives and a rationale. Use only a conclusion that follows from the supplied information.
+5. Enter independently calculated values for all targets at n = 10, separated by spaces. Keep full precision in the calculations. The displayed intermediate figures are rounded. The checker accepts absolute differences of 0.005 in the requested unit.
+
+Keep the slug and target order stable for history. Verify references, generated figures, units and economic assumptions across the range before publishing. A full exhibit session shares the same scenario between its questions. Sampling a calculation separately should still provide every necessary input.

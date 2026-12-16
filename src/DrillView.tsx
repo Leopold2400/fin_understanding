@@ -94,6 +94,7 @@ export function DrillView({ item, currency, value, set, disabled }: Props) {
     <>
       <small>{drill.format}</small>
       {set ? <h2>{m(q.question)}</h2> : <p>{m(q.question)}</p>}
+      {q.context && <p>{m(q.context)}</p>}
       <Exhibit q={q} m={m} />
       {set &&
         (drill.format === "Sequence" ? (

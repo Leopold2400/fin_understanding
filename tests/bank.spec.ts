@@ -7,9 +7,9 @@ test("question bank supports selections across filters, solutions, saved questio
     page.getByRole("button", { name, exact: true }).click();
   await click("Question bank");
   const bank = page.locator(".bank");
-  await expect(bank).toContainText("300 results");
+  await expect(bank).toContainText("600 results");
   await click("Next");
-  await expect(bank).toContainText("Page 2 of 25");
+  await expect(bank).toContainText("Page 2 of 50");
   await click("Previous");
   const search = page.getByLabel("Search questions");
   await search.fill("Opening equity is");
@@ -51,4 +51,34 @@ test("question bank supports selections across filters, solutions, saved questio
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+test("linked exhibit keeps inputs stable through the decision and records each skill", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const click = async (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await click("Question bank");
+  const search = page.getByLabel("Search questions");
+  await search.fill("Harbour service ledger");
+  await page
+    .getByRole("button", { name: "Practise full exhibit" })
+    .first()
+    .click();
+  const table = page.locator("form .drillTable");
+  const before = await table.innerText();
+  const fee = Number(await table.locator("td").first().textContent());
+  for (const answer of [fee - 60, 8, fee - 40, 28, 40, fee - 68]) {
+    expect(await table.innerText()).toBe(before);
+    await page.getByPlaceholder("Enter a number").fill(String(answer));
+    await click("Check answer");
+    await expect(page.getByRole("status")).toContainText("Well done");
+    await click("Next question");
+  }
+  await click("Receivables grow more than accruals");
+  await click("Check answer");
+  await click("View results");
+  await expect(page.getByText("7 / 7 correct")).toBeVisible();
+  await click("Back to question bank");
+  await expect(page.locator(".bankItem > .line span.positive")).toHaveCount(7);
 });

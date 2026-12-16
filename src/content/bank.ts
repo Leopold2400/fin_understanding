@@ -140,8 +140,8 @@ const further: Record<string, string> = {
   fxforward:
     "BIS Quarterly Review, September 2016, Covered interest parity lost",
 };
-export function reading(id: string) {
-  const [chapter, module] = chapters[id].split("-");
+export function reading(id: string, source?: string) {
+  const [chapter, module] = (source ?? chapters[id]).split("-");
   const [book, repo, rev] = texts[chapter[0] as keyof typeof texts];
   return {
     label: "OpenStax · " + book + " · Ch. " + chapter.slice(1),

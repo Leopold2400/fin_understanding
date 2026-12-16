@@ -85,3 +85,54 @@ In particular, the introductory readings cover inputs to many specialist questio
 | Equity markets and earnings revisions | 2 | 4 | [Market Value Ratios](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00044/index.cnxml) |
 | Commodity costs and hedging | 2 | 4 | [Commodity Price Risk](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00128/index.cnxml) |
 | Covered interest parity | 2 | 4 | [Exchange Rates and Risk](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00129/index.cnxml) |
+
+## Linked exhibits
+
+Each exhibit below uses an original business situation, explicit assumptions and formula checks. Its linked textbook section covers the underlying method. Contract terms such as a sweep priority, leverage cap, definition of adjusted EBITDA or year-end payment date are given in the exercise. Treat the specified terms as fictional. No specialist publication is claimed to validate these deal terms.
+
+The workbook tests calculate each output against a reference case and check twenty input sets for each exhibit. They do not replace independent expert review. All section IDs below were checked against the OpenStax chapter and module text. The earlier table records coverage at the 300-question milestone.
+
+| Reading | Exhibits |
+| --- | --- |
+| [Calculate the Cost of Goods Sold and Ending Inventory Using the Periodic Method](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m67890/index.cnxml) | Warehouse moving average |
+| [Explain and Apply Depreciation Methods to Allocate Capitalized Costs](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m67897/index.cnxml) | Fleet tax timing |
+| [Describe Accounting for Intangible Assets and Record Related Transactions](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m67899/index.cnxml) | Acquisition allocation |
+| [Tracking Inflation](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m64146/index.cnxml) | Fixed household basket |
+| [Monetary Policy and Economic Outcomes](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m63941/index.cnxml) | Bank repricing gap |
+| [How the Foreign Exchange Market Works](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m64200/index.cnxml) | European cross rate |
+| [Demand, Supply, and Equilibrium in Markets for Goods and Services](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m63601/index.cnxml) | City ticketing opportunity |
+| [Federal Deficits and the National Debt](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m63972/index.cnxml) | Treasury financing plan |
+| [Bond Valuation](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00062/index.cnxml) | Yield stress memo, Short gilt valuation |
+| [Using the Yield Curve](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00063/index.cnxml) | Curve movement |
+| [Risks of Interest Rates and Default](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00064/index.cnxml) | Two-segment loan book |
+| [Multiple Approaches to Stock Valuation](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00067/index.cnxml) | Peer range for a logistics firm, Control transaction screen, Auction bid limits |
+| [Discounted Cash Flow (DCF) Model](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00069/index.cnxml) | Two-year DCF, Equity distribution capacity, Consolidated takeover bridge |
+| [Measures of Spread](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00079/index.cnxml) | Benchmark tracking |
+| [Measures of Position](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00080/index.cnxml) | Historical tail sample |
+| [Probability Distributions](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00082/index.cnxml) | Project payoff distribution |
+| [Risk and Return to an Individual Asset](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00093/index.cnxml) | Total shareholder return |
+| [Risk and Return to Multiple Assets](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00094/index.cnxml) | Balanced mandate |
+| [The Capital Asset Pricing Model (CAPM)](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00095/index.cnxml) | Equity hurdle review |
+| [Applications in Performance Measurement](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00096/index.cnxml) | Fund mandate comparison |
+| [Net Present Value (NPV) Method](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00100/index.cnxml) | Depot retrofit |
+| [Internal Rate of Return (IRR) Method](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00101/index.cnxml) | Fund distribution statement |
+| [The Concept of Capital Structure](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00106/index.cnxml) | Management rollover |
+| [Calculating the Weighted Average Cost of Capital](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00108/index.cnxml) | Market financing mix |
+| [Forecasting Sales](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00114/index.cnxml) | Subscription cohort |
+| [Exchange Rates and Risk](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00129/index.cnxml) | Export currency collar |
+| [Business Cycles and Economic Activity](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00020/index.cnxml) | Quarterly output release |
+| [Cash versus Accrual Accounting](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00025/index.cnxml) | Harbour service ledger |
+| [How Does a Company Recognize a Sale and an Expense?](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00027/index.cnxml) | Museum membership roll-forward |
+| [Operating Cash Flow and Free Cash Flow to the Firm (FCFF)](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00036/index.cnxml) | Plant reinvestment plan |
+| [Operating Efficiency Ratios](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00041/index.cnxml) | Trade credit review |
+| [Liquidity Ratios](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00042/index.cnxml) | Wholesale liquidity test |
+| [Solvency Ratios](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00043/index.cnxml) | Covenant cure |
+| [Market Value Ratios](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00044/index.cnxml) | Mixed consideration, All-share exchange |
+| [Perpetuities](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00052/index.cnxml) | Procurement combination |
+| [Annuities](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00053/index.cnxml) | Equipment reserve |
+| [Loan Amortization](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00054/index.cnxml) | Two-tranche cash sweep |
+| [Evaluate and Determine Whether to Make or Buy a Component](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68083/index.cnxml) | Overflow order |
+| [Evaluate and Determine How to Make Decisions When Resources Are Constrained](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68086/index.cnxml) | Lathe schedule |
+| [Explain Contribution Margin and Calculate Contribution Margin per Unit, Contribution Margin Ratio, and Total Contribution Margin](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68115/index.cnxml) | Factory mix bridge |
+| [Calculate a Break-Even Point in Units and Dollars](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68116/index.cnxml) | Concert economics, Clinic launch |
+| [Perform Break-Even Sensitivity Analysis for a Single Product Under Changing Business Situations](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68118/index.cnxml) | Menu price experiment |

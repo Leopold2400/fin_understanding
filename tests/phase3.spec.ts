@@ -146,7 +146,7 @@ for (const format of formats) {
           await select.selectOption({ index: 1 });
       } else if (
         format.endsWith("completion") ||
-        format === "Applied calculation"
+        format.endsWith("calculation")
       ) {
         for (const input of await page.locator("form input").all())
           await input.fill("-10");

@@ -225,8 +225,8 @@ export function Practice({
 export function solution(
   a: Task & Pick<Attempt, "currency" | "value" | "correct">,
 ) {
-  const ref = reading(a.id);
   const d = a.drill ? drillFor(a.drill).build(a.n) : undefined;
+  const ref = reading(a.id, d?.source);
   const t = find(a.id),
     ex = t.generate(a.n),
     m = (s: string) => money(s, t, a.currency);
@@ -241,9 +241,11 @@ export function solution(
             : fmt(ex.answer) + " " + m(ex.unit)}
       </strong>
       <p>{d ? m(d.explain) : a.choice ? t.reason : m(ex.steps)}</p>
-      <div className="formula">{m(d?.formula ?? t.formula)}</div>
+      <div className="formula" style={{ whiteSpace: "pre-line" }}>
+        {m(d?.formula ?? t.formula)}
+      </div>
       <p>
-        <strong>Watch for</strong> {d?.pitfall ?? t.pitfall}
+        <strong>Watch for</strong> {m(d?.pitfall ?? t.pitfall)}
       </p>
       <p>
         <strong>Analyst application</strong> {t.use}
