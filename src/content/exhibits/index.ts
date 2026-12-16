@@ -102,7 +102,8 @@ function parse(raw: string) {
                   : "Check the direction of the flow and the units of the requested line.",
       formula: working.join("\n"),
       explain:
-        "Calculation method · " + cell.label.charAt(0).toUpperCase() +
+        "Calculation method · " +
+        cell.label.charAt(0).toUpperCase() +
         cell.label.slice(1) +
         " = " +
         hint +

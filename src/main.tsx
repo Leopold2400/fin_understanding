@@ -1,3 +1,4 @@
+import { analystXP, workDates } from "./simulator/state";
 import { Bank, useBank } from "./Bank";
 import { ListChecks } from "lucide-react";
 import type { Tool } from "./finance/calculators";
@@ -14,6 +15,7 @@ import { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import Dexie from "dexie";
 import "./style.css";
+import { Simulator } from "./simulator/Simulator";
 import {
   LayoutDashboard,
   BookOpen,
@@ -92,6 +94,7 @@ const pages = {
   "Learning modules": BookOpen,
   Practice: Layers,
   "Question bank": ListChecks,
+  "Analyst simulator": BriefcaseBusiness,
   "Consulting cases": FolderKanban,
   "Modelling lab": Calculator,
   "Daily challenge": CalendarDays,
@@ -200,7 +203,10 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
   const date = new Date(now),
     day = localDay(date),
     today = p.daily?.day === day ? p.daily : undefined;
-  const xp = caseXP(p.casebook) + p.history.reduce((s, a) => s + a.xp, 0),
+  const xp =
+      analystXP(p.office) +
+      caseXP(p.casebook) +
+      p.history.reduce((s, a) => s + a.xp, 0),
     level = 1 + Math.floor(xp / 200);
   const ordered = paths[p.track].flatMap(byArea);
   const next = ordered.find((t) => !p.completed.includes(t.id));
@@ -378,6 +384,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     const active = dates.filter(
       (d) =>
         p.history.some((h) => h.date === localDay(d)) ||
+        workDates(p.office).includes(localDay(d)) ||
         Object.values(p.casebook ?? {}).some((e) => e.credit === localDay(d)),
     );
     return (
@@ -423,6 +430,10 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     [
       "Client adviser",
       Object.values(p.casebook ?? {}).some((e) => e.done || e.replay),
+    ],
+    [
+      "First workday",
+      Object.values(p.office ?? {}).some((d) => d.completed > 0),
     ],
     ["On a roll", streak(p) >= 3],
     ["Century club", xp >= 100],
@@ -1061,6 +1072,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                     save({
                       lab: undefined,
                       casebook: undefined,
+                      office: undefined,
                       savedQuestions: undefined,
                       last: undefined,
                       daily: undefined,
@@ -1128,6 +1140,12 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
         state={p.lab ?? emptyLab}
         save={(lab) => save({ lab })}
         currency={p.currency}
+      />
+    ) : page === "Analyst simulator" ? (
+      <Simulator
+        office={p.office ?? {}}
+        save={(office) => save({ office })}
+        lesson={(id) => open(find(id))}
       />
     ) : page === "Consulting cases" ? (
       <Cases data={p.casebook ?? {}} save={(casebook) => save({ casebook })} />
@@ -1200,6 +1218,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               "Learning modules",
               "Practice",
               "Question bank",
+              "Analyst simulator",
               "Consulting cases",
               "Modelling lab",
               challenge,

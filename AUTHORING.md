@@ -58,6 +58,17 @@ Add a typed record in `src/cases/content.ts` with a stable ID, sector, company, 
 
 The seven stages save text, selections and review status locally. Fixed currency and scale follow each client brief. Stage five accepts a signed answer within 0.005 displayed units. The first correct calculation contributes 20 XP and an active day. Restarting clears responses and retains earned credit. The other stages use written self-assessment. Casework is tracked separately from practice accuracy, mastery and lesson completion.
 
+## Analyst workdays
+
+Each entry in `src/simulator/briefs.ts` pairs a permanent role ID with three skills and three requests. Position is part of the save format. Preserve the order of released requests and checks or migrate existing saves. For a new role add its icon in `Simulator.tsx` and update role-count tests. Each request needs the following.
+
+- Give the sender, client, decision, deadline context, file label and a table with column headers. Define currency, scale, timing, taxes and signs. Keep optional evidence useful for judgement while ensuring both figures can be calculated from the original brief alone.
+- Set `topic` to an existing lesson ID with a background reading. Supply two labelled numeric checks with unrounded answers and working. Use the independent finance functions where applicable. Answers are accepted within half a unit of the second decimal place. Percentage inputs use percentage points, so enter 7.5 for 7.5%.
+- Write a diagnostic question, the defensible factual answer, two alternatives and the explanation, in that order. The interface shuffles the alternatives. Give one possible written reply and three specific criteria that allow other well-supported conclusions.
+- Check every numeric output against an independently worked example in `src/simulator/simulator.test.ts`. Run the full suite including `tests/simulator.spec.ts`, which completes every role. Keep shared company facts consistent across roles.
+
+The clock, validation and one-time awards live in `src/simulator/state.ts`. The three jobs take 90, 130 and 160 simulated minutes with deadlines of 10:30, 13:00 and 16:00 respectively. Finishing exactly on time counts. Each assignment allows one 30-minute request. Replays use the same facts. Technical points, self-review and punctuality remain separate.
+
 ## Accounting and valuation
 
 - Use British terminology and IFRS-oriented examples. Specific tax rates are hypothetical. All services are delivered as described, exclusive of VAT. The opening credit sale has no costs, dividends, tax or other movements. Receivables and cash sum to earned revenue. Net profit closes to retained earnings.
@@ -110,11 +121,13 @@ Update the field definitions, their input groups in `src/lab/Lab.tsx`, the affec
 - Lesson completion requires two correct answers during the same knowledge check. Mastery is a separate estimate. The last 12 relevant attempts carry a 30-day half-life, a difficulty weight from 1 to 1.75, and 60% credit for hinted successes. Divide weighted success by total weight plus one to dampen sparse results. Unattempted subjects show a dash. This heuristic has not been validated as a professional assessment.
 - A missed topic is immediately due. Hinted success schedules review in one day. Consecutive independent successes schedule 3, 7, 14 and then 30 days. Reviews use the latest attempt for each topic. A due topic can be practised in the Practice screen.
 - Daily challenges use a local YYYY-MM-DD seed. Ten slots cover seven areas with three beginner, two intermediate, three advanced and two expert tasks. Completion time runs from launch through the final submission. A new local day starts a new challenge. Only the current challenge resumes. History retains individual attempts.
+
 ## Question bank and applied exercises
 
 The catalogue in `src/content/bank.ts` derives two entries per lesson and one per drill. Its keys also identify history and question bookmarks. The lesson ID alone still groups mastery and scheduled review. Keep keys stable when adding records. Each topic needs an entry in the chapter map and a corresponding reference in SOURCES.md. Check the publication, edition and actual section text before adding it. Record any limits on the reference, especially when applying a general principle to a specific accounting or regulatory treatment.
 
 In `src/content/applied.ts`, each pair contains a stable key, quantitative prompt, numerical function, worked method, separate true-or-false statement, truth value and rationale. Use the existing topic ID or append a colon and a unique suffix for a second pair. Use # for the input value in the prompt and worked method. Include the required unit, signs and timing. Validate all 20 variations and supply an independent reference at input 10 in `src/content/bank.test.ts`. Check the example and practice screens on a phone. Update the question count assertions, documentation and source map when the catalogue grows.
+
 ## Linked exhibits
 
 Use the five-line blocks in `src/content/exhibits` for problems that share a set of assumptions. Separate records with a blank line and fields with a vertical bar.

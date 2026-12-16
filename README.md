@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.4 includes 64 lessons, 900 distinct practice questions, six consulting cases, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Version 0.5 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -8,7 +8,7 @@ Open **Academy.html** in a modern desktop browser. This file bundles the code, s
 
 If your browser restricts local files or IndexedDB, serve the repository on a local web server. For example, with Python 3 installed, run `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist` after building, then visit http://127.0.0.1:5173. To serve a fresh checkout without a build, copy Academy.html into an empty folder, run `python3 -m http.server 5173 --bind 127.0.0.1` there and open http://127.0.0.1:5173/Academy.html.
 
-Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses and model inputs.
+Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses, simulator drafts and replies, and model inputs.
 
 ## Try a session
 
@@ -25,11 +25,20 @@ Open **Question bank** to search 900 questions across 64 topics. Filter by modul
 
 Expand **Solution and references** to inspect an example, read the explanation or revisit your own attempts. The bank shows an example input of 10. Practice can use different figures. The incorrect filter uses the most recent attempt at that question. Attempts across modes share a history for each question.
 
-The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations 77 new true-or-false checks and 600 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
+The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations, 77 new true-or-false checks and 600 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
 
 Open **Consulting cases** from the sidebar or Practice. Each case takes about 15–20 minutes. Start with Linden Grocers for a retail expansion decision, or use North Firth Power for a discounted investment case. The other cases cover automotive warranty costs, manufacturing capacity, bank credit decisions and software pricing. Each includes a brief, two choices of hypotheses, two requests for evidence, an exhibit, a calculation, an interpretation and a recommendation. Review each stage before continuing. Reopen a case to resume work after a refresh.
 
 Calculations are scored automatically. Compare your written reasoning with the example and assess your recommendation against the three criteria. Defensible alternatives are welcome. Completing a case unlocks Client adviser. You can review previous responses or confirm a restart to replace them. The 20 XP for a correct calculation can be earned once per case.
+
+## Analyst simulator
+
+Choose investment banking, private equity, strategy consulting, risk, corporate finance or asset management. Each role has a separate inbox with three assignments. Try the investment banking valuation first, then consider the same Alder Components bid from the sponsor’s and fund manager’s perspectives. Each assignment includes all the figures needed. The roles share fictional facts and can be completed in any order.
+
+1. Plan the day from 08:30. Read the deadlines and time estimates. Reading and drafting take no simulated time. Asking for optional context advances the clock by 30 minutes. Submitting advances it by the work estimate. A late submission still receives full technical feedback.
+2. Enter two figures in the specified units, select an interpretation and write a reply. The draft is saved locally. Submitting locks it. Nothing is emailed.
+3. Review both calculations and the factual check. Compare your reply with one possible response and use the three self-review criteria to assess your reasoning. Written recommendations have no automatic score.
+4. Open the day review to revisit assignments and recommended lessons. Each new correct check is worth 10 XP, up to 90 XP per role. Submissions count towards activity and streaks. These 54 checks are separate from practice accuracy, mastery and the 900 questions. Replay replaces the current replies and self-review after confirmation, keeping your best technical score, XP and activity dates.
 
 ## Explore the modelling lab
 
@@ -76,22 +85,23 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 
 ## Code map
 
-| Location                                    | Responsibility                                                            |
-| ------------------------------------------- | ------------------------------------------------------------------------- |
-| src/main.tsx                                | App navigation, dashboard, learning views, settings and local persistence |
-| src/Exercises.tsx                           | Practice filters, input, question checks and explanations                 |
-| src/Statement.tsx                           | Interactive credit sale example                                           |
-| src/finance/core.ts                         | Independent financial functions                                           |
-| src/finance/models.ts                       | Workbook inputs, financial engines, consistency checks and scenario grids |
-| src/lab                                     | Inputs, schedules, walkthroughs, interactive charts and local model state |
-| src/content/academy.ts                      | Typed lessons, formula entries, questions and career sequences            |
-| src/progress.ts                             | Deterministic daily selection, scheduling, scoring and validation         |
-| src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes              |
-| src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                   |
-| src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                |
-| src/cases                                   | Industry cases, stage responses, assessment and saved case records        |
-| `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                            |
-| scripts/package.mjs                         | Checks for external resources and packages the offline file with licences |
+| Location                                    | Responsibility                                                                         |
+| ------------------------------------------- | -------------------------------------------------------------------------------------- |
+| src/main.tsx                                | App navigation, dashboard, learning views, settings and local persistence              |
+| src/Exercises.tsx                           | Practice filters, input, question checks and explanations                              |
+| src/Statement.tsx                           | Interactive credit sale example                                                        |
+| src/finance/core.ts                         | Independent financial functions                                                        |
+| src/finance/models.ts                       | Workbook inputs, financial engines, consistency checks and scenario grids              |
+| src/lab                                     | Inputs, schedules, walkthroughs, interactive charts and local model state              |
+| src/content/academy.ts                      | Typed lessons, formula entries, questions and career sequences                         |
+| src/progress.ts                             | Deterministic daily selection, scheduling, scoring and validation                      |
+| src/Art.tsx and src/style.css               | Original vector artwork and responsive light and dark themes                           |
+| src/finance/calculators.ts                  | Portfolio, bond, break-even and terminal wealth engines                                |
+| src/content/drills.ts and src/DrillView.tsx | Additional practice formats, grading and accessible inputs                             |
+| src/simulator                               | Role briefs, fictional attachments, clock, marking, local workday records and feedback |
+| src/cases                                   | Industry cases, stage responses, assessment and saved case records                     |
+| `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                                         |
+| scripts/package.mjs                         | Checks for external resources and packages the offline file with licences              |
 
 Source edits go in src. Regenerate Academy.html with npm run build. See [the author guide](AUTHORING.md) for formulas, conventions and content changes.
 
@@ -104,7 +114,7 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **4B · 300 questions, in review.** 154 additional prompts and an initial reference review across all 64 topics. Direct specialist source review remains open. See SOURCES.md for scope.
 - **4C · 600 questions.** Added 49 linked exhibits with 251 calculations and 49 interpretation questions.
 - **4D · 900 questions.** The 98 exhibits include 502 numeric outputs and 98 supported decisions. Totals by module are 120 accounting, 150 valuation, 100 private equity, 100 M&A, 130 consulting, 150 risk and 150 markets. Each topic has at least ten questions.
-- **5 · Professional simulations.** Add six analyst roles, deadlines, inboxes, connected companies and role-specific readiness assessments.
+- **5 · Analyst simulator, complete.** Added 18 assignments across six roles with linked companies, inboxes, simulated deadlines, feedback, written self-review and workday reports.
 - **6 · Interviews and model review.** Add interview sessions, model error detection and transparent written-answer rubrics.
 - **7 · Adaptive learning.** Expand the recommendations, diagnostic coverage, records and performance visualisations. Calibrate difficulty and mastery against independent reviews.
 - **8 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.

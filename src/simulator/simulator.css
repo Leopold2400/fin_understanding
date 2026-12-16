@@ -1,0 +1,386 @@
+.sim {
+  --gap: 18px;
+}
+.sim .line {
+  flex-wrap: wrap;
+}
+.card.simIntro {
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(112deg, #102649, #163d79);
+  color: #fff;
+  border: 0;
+}
+.simKicker {
+  font-weight: 680;
+  letter-spacing: 1.75px;
+  font-size: 10px;
+  color: #a8c9ff;
+}
+.simIntro h2 {
+  font-size: clamp(21px, 2.1vw, 30px);
+  letter-spacing: -0.7px;
+  margin: 9px 0;
+}
+.simIntro p {
+  max-width: 620px;
+  color: #d4e4ff;
+  line-height: 1.65;
+}
+.simInfo {
+  display: grid;
+  gap: 15px;
+  padding: 8px 18px 8px 32px;
+  border-left: 1px solid #ffffff36;
+}
+.simInfo span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 510;
+}
+.simInfo svg {
+  color: #a6cafe;
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 18px;
+}
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 23px;
+}
+.roleCard:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px #132f660a;
+}
+.roleCard h2 {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+}
+.roleCard p {
+  flex: 1;
+}
+.roleCard .line,
+.roleProgress {
+  width: 100%;
+}
+.roleProgress {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.roleProgress .bar {
+  height: 5px;
+}
+.simClock {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+.simClock strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.officeGrid {
+  display: grid;
+  grid-template-columns: minmax(255px, 30%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.mailList {
+  gap: 12px;
+}
+.mailList .head {
+  padding: 18px;
+}
+.mailRow {
+  padding: 18px 20px;
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+.mailRow:hover,
+.currentMail {
+  background: var(--soft);
+}
+.currentMail {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.currentMail > strong,
+.sim .link {
+  color: var(--accent);
+}
+.mailRow:last-child {
+  border-radius: 0 0 13px 13px;
+}
+.mailView .initials {
+  border-radius: 50%;
+  height: 39px;
+  width: 39px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 660;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.simDeadline {
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 580;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.attachment {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.attachment .inline {
+  background: var(--bg);
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.attachment svg {
+  color: var(--green);
+}
+.attachment table {
+  width: 100%;
+  font-size: 13px;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.attachment th,
+.attachment td {
+  text-align: right;
+  font-weight: 470;
+  border-top: 1px solid var(--line);
+  padding: 11px 15px;
+}
+.attachment th:first-child {
+  text-align: left;
+}
+.attachment thead th {
+  font-weight: 640;
+  color: var(--muted);
+  font-size: 12px;
+}
+.replyForm,
+.simCheck,
+.simRubric {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.replyForm small,
+.sim .link + small,
+.simCheck small,
+.simIntro + small,
+.simSkills small {
+  margin-top: 5px;
+}
+.answerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.answerGrid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.simChoice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.simChoice legend {
+  font-weight: 620;
+  padding: 0;
+}
+.simChoice .option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.simChoice .option:has(:checked) {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.simChoice input[type="radio"],
+.simRubric input[type="checkbox"] {
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+}
+.replyForm textarea {
+  line-height: 1.6;
+  resize: vertical;
+  font-weight: 430;
+}
+.replyForm details {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.simNote,
+.sampleReply {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg);
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sampleReply {
+  background: var(--soft);
+  margin-top: 0;
+}
+.simCheck p,
+.sampleReply p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.simRubric {
+  gap: 12px;
+}
+.simRubric label {
+  font-weight: 460;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.simScores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.simScores > div {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 15px;
+}
+.simScores strong {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.simSkills .line {
+  width: 100%;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.simSkills .line:hover,
+.simSkills .inline {
+  color: var(--accent);
+}
+.simStudy {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 1051px) {
+  .backInbox.link {
+    display: none;
+  }
+  .mailList {
+    position: sticky;
+    top: 20px;
+  }
+}
+@media (max-width: 1050px) {
+  .officeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .openMail .mailList {
+    display: none;
+  }
+  .card.simIntro {
+    padding: 24px;
+    gap: 20px;
+  }
+  .simInfo {
+    padding-right: 0;
+    padding-left: 17px;
+  }
+}
+@media (max-width: 700px) {
+  .card.simIntro,
+  .answerGrid {
+    grid-template-columns: 1fr;
+  }
+  .simInfo {
+    padding: 14px 0 0;
+    border-left: none;
+    border-top: 1px solid #ffffff36;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  .simInfo span {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .sim .article {
+    padding: 18px;
+  }
+  .simTitle h1 {
+    font-size: 22px;
+  }
+  .simClock {
+    padding: 8px 12px;
+  }
+  .simClock > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .simClock strong {
+    font-size: 16px;
+  }
+  .attachment th,
+  .attachment td {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+  .simScores {
+    gap: 5px;
+  }
+  .simScores > div {
+    padding: 10px 8px;
+  }
+  .simScores strong {
+    font-size: 17px;
+  }
+  .simScores small {
+    font-size: 11px;
+  }
+  .sim .btn {
+    font-size: 13px;
+  }
+  .mailView h2 {
+    font-size: 19px;
+  }
+}

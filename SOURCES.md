@@ -1,6 +1,6 @@
-# Question bank review · 0.4
+# Question bank and simulator review · 0.5
 
-The 300 prompts are Academy originals. The 146 earlier prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
+The 900 prompts are Academy originals. The initial 146 prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
 
 ## Evidence and limits
 
@@ -10,7 +10,11 @@ US accounting textbooks supply general concepts. For an IFRS conclusion, the sta
 
 In particular, the introductory readings cover inputs to many specialist questions. They do not establish all the specific buyout sweep conventions, takeover assumptions, regulatory risk measures or consulting judgements. These applications use the stated hypothetical terms. A full question-by-question specialist audit remains open. Check those claims against primary guidance or a specialist text before marking them verified.
 
-## Validation
+## Analyst simulator
+
+The 18 assignments use fictional correspondence and original datasets. Each feedback page links to the topic reading below. The readings give background on the method. The companies, lending terms, timing rules, prices and investment mandates are invented for these exercises. The 36 quantitative answers have reference-value tests. The 18 factual questions use stated assumptions. Written responses are examples for self-review. Neither the technical score nor the clock measures professional readiness outside these tasks.
+
+## Validation of the first 300 questions
 
 - Each of the 64 lesson templates and 77 new numerical templates has a separately worked reference value at input 10. Generation and scoring tests exercise all 20 inputs. The examples use fictional data.
 - The other 159 prompts include interpretation, true or false, existing model and statement tasks, matching, sequencing, multiple select and exhibits. Automated checks cover keys, answer formats, answer acceptance and rejection, and unique prompts at the example input. These checks cannot decide whether every interpretation is economically sound.
