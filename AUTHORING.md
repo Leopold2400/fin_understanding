@@ -9,6 +9,14 @@ The file `src/content/academy.ts` exports typed topic records. Each topic has a 
 - The runtime identity is the topic ID plus the choice flag or the stable drill key for additional formats. A saved attempt also records n, currency, answer, timestamp, local date, hint usage, mode, result and XP. Keep IDs and templates stable for historical review. Give materially revised exercises new IDs and retain compatibility with saved history.
 - The concept doubles as a hint for interpretation. The formula is the hint for calculations. Estimates of 4, 6, 8 and 10 minutes refer to the full lesson. The optional preparation map links the most relevant prerequisite lesson. Learners can access any lesson without prerequisite locks. For an individual exercise the estimated time is 30 seconds for an interpretation, 60 for a calculation or 90 for an additional format, plus 15 seconds per difficulty step. These are planning estimates.
 
+## Add a complete topic with linked practice
+
+Use `src/content/expansion.ts` for the integrated lesson format. Give each record a permanent ID, subject, difficulty, explanation, formula, use, pitfall, generator, conceptual check, source and applied pair. The source key identifies the OpenStax book, chapter and module. In the applied pair, # expands to the scenario input. Keep both checks understandable outside the lesson. The first stored conceptual choice is correct and is shuffled on display.
+
+Add the matching five-line exhibit in `src/content/exhibits/expansion.ts` with the same topic and source key. The five numeric cells and one business decision produce six additional questions. In total this pattern adds ten IDs per lesson. The lesson list, bank filters, question lookup, review sessions and reading map use the same records. The New lessons panel lists this collection.
+
+Update the independent worked values in core.test.ts and bank.test.ts, the category counts in the bank and exhibit tests, and an endpoint check in expansion.test.ts. Update the release totals, run the register check below and inspect the row diff for removed IDs. Old question keys must keep the same meaning for saved attempts.
+
 ## Add an exercise
 
 Copy a similar topic into the topics array, change the ID and arguments, and supply both a numerical exercise and an interpretation question. A simple example follows.

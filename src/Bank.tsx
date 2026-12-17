@@ -20,7 +20,13 @@ const filters = {
 export function useBank() {
   const [query, set] = useState(filters);
   const [picks, select] = useState<string[]>([]);
-  return { query, set, picks, select };
+  return {
+    query,
+    set,
+    picks,
+    select,
+    forTopic: (topic: string) => set({ ...filters, topic }),
+  };
 }
 export function Bank({
   state,
@@ -125,7 +131,7 @@ export function Bank({
     <div className="bank stack">
       <div className="line">
         <h1>Question bank</h1>
-        <small>{bank.length} questions</small>
+        <small>{bank.length.toLocaleString("en-GB")} questions</small>
       </div>
       <section className="card padded stack">
         <label className="bankSearch">
@@ -167,7 +173,8 @@ export function Bank({
       </section>
       <div className="line bankActions">
         <strong>
-          {match.length} {match.length === 1 ? "result" : "results"}
+          {match.length.toLocaleString("en-GB")}{" "}
+          {match.length === 1 ? "result" : "results"}
         </strong>
         {picks.length > 0 ? (
           <>

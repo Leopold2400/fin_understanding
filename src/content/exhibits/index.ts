@@ -1,5 +1,6 @@
 import type { Challenge, Drill } from "../drills";
 import { compile } from "./formula";
+import { expandedCases } from "./expansion";
 import { foundation } from "./foundation";
 import { extension } from "./extension";
 const show = (n: number) => String(Number(n.toFixed(5)));
@@ -132,7 +133,7 @@ function parse(raw: string) {
     expected: benchmark.split(" ").map(Number),
   };
 }
-export const exhibits = [foundation, extension]
+export const exhibits = [foundation, extension, expandedCases]
   .filter((s) => s.trim())
   .flatMap((s) =>
     s

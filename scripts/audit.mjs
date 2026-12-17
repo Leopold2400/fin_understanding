@@ -29,7 +29,7 @@ try {
   ];
   const ids = new Set();
   const modules = new Set();
-  assert.equal(topics.length, 64);
+  assert.equal(topics.length, 78);
   for (const task of bank) {
     const key = keyOf(task),
       topic = find(task.id),
@@ -85,7 +85,7 @@ try {
       20,
     ]);
   }
-  assert.equal(ids.size, 900);
+  assert.equal(ids.size, 1040);
   const report =
     rows
       .map((row) =>

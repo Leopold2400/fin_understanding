@@ -4,13 +4,13 @@ import { topics } from "./academy";
 import { applied } from "./applied";
 import { initial, validate, correct } from "../progress";
 
-it("includes every topic, stable identifiers and a reading for all 900 questions", () => {
-  expect(bank).toHaveLength(900);
+it("includes every topic, stable identifiers and a reading for all 1,040 questions", () => {
+  expect(bank).toHaveLength(1040);
   expect(new Set(bank.map(keyOf)).size).toBe(bank.length);
   for (const t of topics) {
     expect(bank.filter((q) => q.id === t.id).length).toBeGreaterThanOrEqual(4);
     expect(reading(t.id).url).toMatch(
-      /openstax\/osbooks-principles-.+\/blob\/[0-9a-f]{40}\/modules\/m\d{5}\/index.cnxml$/,
+      /openstax\/osbooks-(?:principles-.+|introductory-statistics-bundle)\/blob\/[0-9a-f]{40}\/modules\/m\d{5}\/index.cnxml$/,
     );
   }
   expect(validate({ ...initial, savedQuestions: bank.map(keyOf) })).toBe(true);
@@ -25,7 +25,8 @@ it("checks new numerical templates against worked inputs at ten, plus rounding a
     80, 80, 64, 4, 1.8, 5, 87, 40, 0, 125, 4, 20, 8, 20, 15, -2, 20, 7, 15, 11,
     10, 4, 20, 98, 12, 40, -2.5, 90, 50, 20, 100, 7, 4, 7, 2, 10, 99.5, -0.5,
     12.5, 8, 15.5, 2.9, 10, -2, 11.11111, 4, 400, 12, 60, 75, 27, 32, 3,
-    17.35537, 0, 4.88088, 8.26446, 400, 90, 3.5, 50,
+    17.35537, 0, 4.88088, 8.26446, 400, 90, 3.5, 50, 9, 15, 2, 19.52381, 12.5,
+    11, 100, 15, 3000, 13, 40, 8, 2, 5.76923,
   ];
   const numbers = applied.filter((d) => d.format === "Applied calculation");
   expect(numbers.length).toBe(expected.length);
@@ -50,5 +51,5 @@ it("meets the category targets and gives every lesson at least one linked exhibi
     counts[t.area] += questions.length;
     expect(questions.length).toBeGreaterThanOrEqual(10);
   }
-  expect(counts).toEqual([120, 150, 100, 100, 130, 150, 150]);
+  expect(counts).toEqual([140, 170, 120, 120, 150, 170, 170]);
 });

@@ -149,7 +149,7 @@ it("sends a recurring FCFF error to working capital, then back to FCFF", () => {
   history.push(attempt(0, { id: "working" }));
   expect(plan({ ...initial, history }, time)[0].topic.id).toBe("fcff");
 });
-it("keeps all 64 starting topics available and steps up or revisits a prerequisite", () => {
+it("keeps all 78 starting topics available and steps up or revisits a prerequisite", () => {
   for (const topic of topics) {
     const items = adaptiveSet(initial, time, topic.id);
     expect(items).toHaveLength(5);

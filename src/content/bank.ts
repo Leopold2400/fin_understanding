@@ -1,3 +1,4 @@
+import { expansion } from "./expansion";
 import { topics, find, money } from "./academy";
 import { drills, drillFor } from "./drills";
 import type { Task } from "../progress";
@@ -68,6 +69,7 @@ const texts = {
   ],
 };
 const chapters: Record<string, string> = {
+  ...Object.fromEntries(expansion.map((t) => [t.id, t.source])),
   links: "F5-m00035",
   working: "F19-m00120",
   taxshield: "F5-m00035",

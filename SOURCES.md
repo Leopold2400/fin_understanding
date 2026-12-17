@@ -1,6 +1,6 @@
-# Academy content review · 1.0.0-rc.1
+# Academy content review · 1.0.0-rc.2
 
-The 900 prompts are Academy originals. The initial 146 prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
+The 1,040 prompts are Academy originals. The initial 146 prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
 
 ## Evidence and limits
 
@@ -12,9 +12,32 @@ In particular, the introductory readings cover inputs to many specialist questio
 
 ## Release audit
 
-[VALIDATION.csv](VALIDATION.csv) maps all 900 stable question IDs to their format, module, lesson, difficulty and supporting reading. All 65 distinct bank references matched module IDs in the local OpenStax collection. The follow-up column identifies additional specialist readings where listed. Blank cells do not imply specialist approval. This check covered the local snapshots. Direct online verification of IFRS, Basel and NYU valuation references was unavailable.
+[VALIDATION.csv](VALIDATION.csv) maps all 1,040 stable question IDs to their format, module, lesson, difficulty and supporting reading. All 75 distinct bank references matched module IDs in the local OpenStax collection. The follow-up column identifies additional specialist readings where listed. Blank cells do not imply specialist approval. This check covered the local snapshots. Direct online verification of IFRS, Basel and NYU valuation references was unavailable.
 
-The review clarified signed reserve gaps when deposits exceed the target, separated an opening cohort decline from a hypothetical decline, covered losses as well as gains on equipment disposal and clarified the condition for a rising debt ratio. It also removed a fixed currency name from an inflation-linked coupon label. Tests exercise automated grading on 18,000 prompt and seed pairs. A second arithmetic implementation checked the 10,040 exhibit outputs. See [RELEASE.md](RELEASE.md) for the scope of each check.
+The review clarified signed reserve gaps when deposits exceed the target, separated an opening cohort decline from a hypothetical decline, covered losses as well as gains on equipment disposal and clarified the condition for a rising debt ratio. It also removed a fixed currency name from an inflation-linked coupon label. Tests exercise automated grading on 20,800 prompt and seed pairs. A second arithmetic implementation checked the 11,440 exhibit outputs. See [RELEASE.md](RELEASE.md) for the scope of each check.
+
+## Phase 9 sources and assumptions
+
+The 14 lessons below each add ten prompts. The reading for each lesson was checked in the local OpenStax material. Each link points to a specific edition and section. Company names, loan terms, tax rates, production constraints and survey figures are original teaching examples. The accounting questions illustrate accrual and ratio mechanics. The concentration screen does not apply a legal threshold or predict UK merger clearance.
+
+| Lesson | Linked exhibit | Supporting OpenStax section |
+| --- | --- | --- |
+| Prepayments and monthly expenses | Fleet insurance renewal | [Discuss the Adjustment Process and Illustrate Common Types of Adjusting Entries](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m67850/index.cnxml) |
+| DuPont analysis of return on equity | Precision tools returns | [Profitability Ratios and the DuPont Method](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00045/index.cnxml) |
+| CAPM and the equity risk premium | Fund purchase screen | [The Capital Asset Pricing Model (CAPM)](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00095/index.cnxml) |
+| Valuing a fixed payment stream | Equipment rental bids | [Annuities](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00053/index.cnxml) |
+| Can the business service its debt? | Acquisition loan review | [Loan Amortization](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00054/index.cnxml) |
+| Payment-in-kind interest and exit debt | Capitalising acquisition tranche | [Time Value of Money (TVM) Basics](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00048/index.cnxml) |
+| Market concentration after a merger | Local pharmacy combination | [Corporate Mergers](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m63887/index.cnxml) |
+| Break-even synergies in a mixed bid | Mixed offer earnings test | [Discuss the Applicability of Earnings per Share as a Method to Measure Performance](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m67921/index.cnxml) |
+| Separating fixed and variable costs | Dispatch cost budget | [Estimate a Variable and Fixed Cost Equation and Predict Future Costs](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68111/index.cnxml) |
+| Pricing a one-off order at capacity | Print works tender | [Evaluate and Determine Whether to Accept or Reject a Special Order](https://github.com/openstax/osbooks-principles-accounting-bundle/blob/2165bf6454c0279c1284e19ac7febc101f7956ad/modules/m68082/index.cnxml) |
+| Conditional probability in credit screening | Credit watchlist review | [Contingency Tables](https://github.com/openstax/osbooks-introductory-statistics-bundle/blob/24e9884724b13baba2b8879d03103cccafc7e25d/modules/m46935/index.cnxml) |
+| Regression scenarios and residual risk | Equity mandate attribution | [Linear Regression Analysis](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00087/index.cnxml) |
+| Unemployment and participation | Regional labour survey | [How Economists Define and Compute Unemployment Rate](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m64100/index.cnxml) |
+| Real output and the GDP deflator | National accounts briefing | [Adjusting Nominal Values to Real Values](https://github.com/openstax/osbooks-principles-economics-bundle/blob/3a278d79f1e64a6b61e064a6902870bd6136b97e/modules/m63724/index.cnxml) |
+
+Debt service cover uses the cash definition supplied in the loan case. The PIK case applies compound interest to a fictional annual capitalisation clause. The mixed-bid example applies ordinary EPS arithmetic to a day-one acquisition with explicit financing and tax assumptions. The credit and regression cases describe sample associations, which cannot by themselves establish causation. The labour survey uses the groups defined in the question.
 
 ## Interviews and error detection
 
@@ -41,7 +64,7 @@ The 18 assignments use fictional correspondence and original datasets. Each feed
 - The first reference pass caught two incorrect test expectations. Enterprise value was 90 + 30 + 10 − 5 = 125 including outside interests. Year-one net synergy was 10 × 50% × 80% = 4 after tax. The reference values now match the worked calculations.
 - Question IDs use the topic ID plus the exercise type or a stable drill key. Examples and repeat attempts do not increase the count.
 
-## Topic references
+## Topic references for the first 300 questions
 
 | Topic | Before | Now | Background reading |
 | --- | ---: | ---: | --- |
@@ -110,7 +133,7 @@ The 18 assignments use fictional correspondence and original datasets. Each feed
 | Commodity costs and hedging | 2 | 4 | [Commodity Price Risk](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00128/index.cnxml) |
 | Covered interest parity | 2 | 4 | [Exchange Rates and Risk](https://github.com/openstax/osbooks-principles-finance/blob/e3e5135ae36e21282d7afb4cccd5ce09f421d830/modules/m00129/index.cnxml) |
 
-## Linked exhibits
+## Linked exhibits from Phase 4
 
 Each exhibit below uses an original business situation, explicit assumptions and formula checks. Its linked textbook section covers the underlying method. Contract terms such as a sweep priority, leverage cap, definition of adjusted EBITDA or year-end payment date are given in the exercise. Treat the specified terms as fictional. No specialist publication is claimed to validate these deal terms.
 

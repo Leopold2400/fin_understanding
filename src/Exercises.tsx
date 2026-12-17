@@ -286,7 +286,7 @@ export function solution(
           your input. For example, 5% is 0.05 as a decimal.
         </p>
       )}
-      <p>{d ? m(d.explain) : a.choice ? t.reason : m(ex.steps)}</p>
+      <p>{d ? m(d.explain) : a.choice ? m(t.reason) : m(ex.steps)}</p>
       <div className="formula" style={{ whiteSpace: "pre-line" }}>
         {m(d?.formula ?? t.formula)}
       </div>

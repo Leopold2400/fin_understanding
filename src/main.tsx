@@ -1,6 +1,8 @@
 import { offlineStatus } from "./offline";
 import { analystXP, workDates } from "./simulator/state";
 import { Bank, useBank } from "./Bank";
+import { expansion } from "./content/expansion";
+import { bank, reading } from "./content/bank";
 import { ListChecks } from "lucide-react";
 import type { Tool } from "./finance/calculators";
 import { Cases } from "./cases/Cases";
@@ -710,6 +712,25 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <h1>{area < 0 ? "All modules" : areas[area]}</h1>
           {area >= 0 && link("All modules", () => go("Learning modules"))}
         </div>
+        {area < 0 && (
+          <details className="card additions">
+            <summary className="row">
+              <span className="tile">
+                <BookOpen size={20} />
+              </span>
+              <span className="grow">
+                <strong>New lessons</strong>
+                <small>
+                  {expansion.length} lessons across {areas.length} subjects ·{" "}
+                  {expansion.filter((t) => p.completed.includes(t.id)).length}{" "}
+                  completed
+                </small>
+              </span>
+              <ChevronRight className="muted" size={18} />
+            </summary>
+            {expansion.map(lessonRow)}
+          </details>
+        )}
         <section className="card">
           {area < 0
             ? paths[p.track].map(moduleRow)
@@ -736,6 +757,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       statistics: "monte",
     };
     const calculator = links[t.id];
+    const ref = reading(t.id);
     const ex = t.generate(10),
       m = (s: string) => money(s, t, p.currency);
     return (
@@ -802,7 +824,18 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <h3>In practice</h3>
           <p>{t.use}</p>
           <h3>Common mistake</h3>
-          <p>{t.pitfall}</p>
+          <p>{m(t.pitfall)}</p>
+          <small>
+            Background reading ·{" "}
+            <a
+              className="sourceLink"
+              href={ref.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {ref.label}
+            </a>
+          </small>
           {t.prerequisite && (
             <button
               className="link"
@@ -823,6 +856,16 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <small>
             Answer both questions correctly to complete this lesson.
           </small>
+          <button
+            className="link"
+            onClick={() => {
+              bankState.forTopic(t.title);
+              go("Question bank");
+            }}
+          >
+            <ListChecks size={17} /> Browse{" "}
+            {bank.filter((q) => q.id === t.id).length} questions on this topic
+          </button>
         </section>
       </div>
     );

@@ -1,4 +1,4 @@
-# Finance & Consulting Academy · 1.0.0-rc.1
+# Finance & Consulting Academy · 1.0.0-rc.2
 
 This release candidate is prepared on `work`. It can run from a single file or from a static directory. The build, audit and packaging commands run locally. They never publish a site, push a branch, create a tag or upload backups.
 
@@ -18,20 +18,21 @@ An unreadable profile blocks automatic overwrites. Restore a known good JSON bac
 
 ## Validation register
 
-The candidate passed 174 Vitest tests and 56 Playwright tests on Chromium 156 for Linux. The browser run included offline reopening from a local server under `/fin_understanding/`. Both editions were packaged and the ZIP contents and SHA-256 checksums verified locally.
+The candidate passed 192 Vitest tests and 59 Playwright tests on Chromium 156 for Linux. The browser run included offline reopening from a local server under `/fin_understanding/`. Both editions were packaged and the ZIP contents and SHA-256 checksums verified locally.
 
 | Scope | Evidence | Limits |
 | --- | --- | --- |
-| 64 lessons and 900 bank IDs | [Question register](VALIDATION.csv), lesson and drill reference answers, 20 seeds per prompt, accepted answers, rejected distractors, blanks, option membership and prompt checks | Several prompts have fixed wording. Repeated seeds check grading, they do not increase the number of questions. |
-| 98 exhibits | 502 benchmark values at the reference input. The Python check parses the expressions independently and compares 10,040 computed outputs using 45-digit decimal arithmetic. | The two evaluators share the authored formulas. Agreement verifies evaluation. Economic assumptions need separate review. |
+| 78 lessons and 1,040 bank IDs | [Question register](VALIDATION.csv), lesson and drill reference answers, 20 seeds per prompt, accepted answers, rejected distractors, blanks, option membership and prompt checks | Several prompts have fixed wording. Repeated seeds check grading, they do not increase the number of questions. |
+| Phase 9 | The 900 existing register entries are unchanged. Tests check all 560 new standalone numerical results, all 280 new exhibit endpoints, lesson completion, saved questions and an offline 320-pixel layout. | Two topics per subject. Each adds ten distinct bank prompts. |
+| 112 exhibits | 572 benchmark values at the reference input. The Python check parses the expressions independently and compares 11,440 computed outputs using 45-digit decimal arithmetic. | The two evaluators share the authored formulas. Agreement verifies evaluation. Economic assumptions need separate review. |
 | Three financial statements, DCF and LBO | Reconciliations, debt service, returns and model sensitivity tests. A flat forecast is checked against an independently capitalised perpetuity across 20 capital structures. | See [modelling conventions](AUTHORING.md) for simplified tax, debt, growth and cash timing. |
 | Four calculators | Portfolio, bond, break-even and simulation checks, including perfect negative correlation, par pricing, unit rounding and all ten confidence levels | Simulated outcomes depend on a model and seed. |
 | Six consulting cases and 18 assignments | Six case references, 36 simulator calculation checks, stage progression, saved work and scoring tests | Recommendations are examples assessed through disclosed criteria. |
 | Interviews and error detection | 32 interview prompts across three variants, ten review files and saved assessments | Numerical reference checks and classification tests do not establish interview readiness. |
 | Access and storage | Chromium tests for 15 main screens in both themes with axe WCAG 2.0 and 2.1 A/AA tags, mobile keyboard navigation, offline reopening, subpath installation and backup recovery | Automated scans cover the starting state of each screen. They do not establish WCAG conformance. |
-| Other browsers | Firefox ESR 153 desktop smoke checks on the hosted and file editions covered navigation and persistence after reload. | Full Firefox and WebKit Playwright suites, physical phone installation and assistive technology review remain open. |
+| Other browsers | Phase 8 Firefox ESR 153 desktop smoke checks on the hosted and file editions covered navigation and persistence after reload. | Full Firefox and WebKit Playwright suites, physical phone installation and assistive technology review remain open. |
 
-All 65 bank reading destinations matched module IDs in the local OpenStax collection. [Source notes](SOURCES.md) distinguish supporting concepts from assumptions and retrospective references. Direct checks of specialist IFRS, BIS/Basel and valuation materials remain open. This build has no independent professional sign-off.
+All 75 bank reading destinations matched module IDs in the local OpenStax collection. [Source notes](SOURCES.md) distinguish supporting concepts from assumptions and retrospective references. Direct checks of specialist IFRS, BIS/Basel and valuation materials remain open. This build has no independent professional sign-off.
 
 ## Reproduce the checks
 

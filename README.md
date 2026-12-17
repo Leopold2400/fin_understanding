@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Release candidate 1.0.0-rc.1 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Release candidate 1.0.0-rc.2 includes 78 lessons, 1,040 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -34,13 +34,29 @@ The **Performance** page has four sections.
 
 Earlier backups work without conversion. Existing answers are rescored for mastery under the new rules. Their original correctness, XP and completion records are preserved. Response times and perfect-session awards require new timing and session data recorded by version 0.7. Timing runs from opening a question until submission, including breaks on that question. History before the update is excluded from time averages. The activity calendar and career plans use local data only.
 
+## New lessons
+
+Open **Learning modules → New lessons** to see all 14 additions and your completion count. The same lessons appear in their subject modules. At the end of any lesson, use **Browse questions on this topic** to open its filtered question bank. Existing question selections remain available across filters. Clear the selection to practise a random mix from the current topic.
+
+Each new topic includes two lesson checks, an applied calculation, a true-or-false question and a six-part exhibit. For example, open **Can the business service its debt?** and choose **Browse 10 questions on this topic → Practise full exhibit**. Test both the ability to pay and the lender’s minimum cover. A company with £12m available and £10m due can pay its bills while failing a 1.25× test.
+
+| Subject | Added lessons | Total bank questions |
+| --- | --- | ---: |
+| Accounting | Prepayments and DuPont analysis | 140 |
+| Corporate finance | CAPM and annuity valuation | 170 |
+| Private equity | Debt service cover and payment-in-kind interest | 120 |
+| M&A | Market concentration and EPS-neutral synergies | 120 |
+| Consulting | High-low cost estimation and special-order pricing | 150 |
+| Risk | Conditional probability and regression residuals | 170 |
+| Markets | Labour participation and the GDP deflator | 170 |
+
 ## Question bank and practice
 
-Open **Question bank** to search 900 questions across 64 topics. Filter by module, topic, difficulty, format or status. Use the checkboxes to build a custom set across result pages or practise a random mix of up to ten matches. Your selection stays available when you return from a session until you clear it or reload. Each bookmark here saves an individual question. The separate Bookmarks page retains saved lessons.
+Open **Question bank** to search 1,040 questions across 78 topics. Filter by module, topic, difficulty, format or status. Use the checkboxes to build a custom set across result pages or practise a random mix of up to ten matches. Your selection stays available when you return from a session until you clear it or reload. Each bookmark here saves an individual question. The separate Bookmarks page retains saved lessons.
 
 Expand **Solution and references** to inspect an example, read the explanation or revisit your own attempts. The bank shows an example input of 10. Practice can use different figures. The incorrect filter uses the most recent attempt at that question. Attempts across modes share a history for each question.
 
-The bank includes 64 core calculations, 64 multiple-choice questions, 18 additional exercises, 77 applied calculations, 77 new true-or-false checks and 600 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
+The bank includes 78 core calculations, 78 multiple-choice questions, 18 additional exercises, 91 applied calculations, 91 true-or-false checks and 684 exhibit questions. Select **Practise full exhibit** to work through one set of figures and its final decision. Counts exclude numerical variants, case stages and guided workbooks. Open **Practice** for scheduled reviews or sessions by format. [Source coverage and review limits](SOURCES.md) describes the academic readings and pending specialist checks.
 
 Open **Consulting cases** from the sidebar or Practice. Each case takes about 15–20 minutes. Start with Linden Grocers for a retail expansion decision, or use North Firth Power for a discounted investment case. The other cases cover automotive warranty costs, manufacturing capacity, bank credit decisions and software pricing. Each includes a brief, two choices of hypotheses, two requests for evidence, an exhibit, a calculation, an interpretation and a recommendation. Review each stage before continuing. Reopen a case to resume work after a refresh.
 
@@ -53,7 +69,7 @@ Choose investment banking, private equity, strategy consulting, risk, corporate 
 1. Plan the day from 08:30. Read the deadlines and time estimates. Reading and drafting take no simulated time. Asking for optional context advances the clock by 30 minutes. Submitting advances it by the work estimate. A late submission still receives full technical feedback.
 2. Enter two figures in the specified units, select an interpretation and write a reply. The draft is saved locally. Submitting locks it. Nothing is emailed.
 3. Review both calculations and the factual check. Compare your reply with one possible response and use the three self-review criteria to assess your reasoning. Written recommendations have no automatic score.
-4. Open the day review to revisit assignments and recommended lessons. Each new correct check is worth 10 XP, up to 90 XP per role. Submissions count towards activity and streaks. These 54 checks are separate from practice accuracy, mastery and the 900 questions. Replay replaces the current replies and self-review after confirmation, keeping your best technical score, XP and activity dates.
+4. Open the day review to revisit assignments and recommended lessons. Each new correct check is worth 10 XP, up to 90 XP per role. Submissions count towards activity and streaks. These 54 checks are separate from practice accuracy, mastery and the 1,040 questions. Replay replaces the current replies and self-review after confirmation, keeping your best technical score, XP and activity dates.
 
 ## Interview mode
 
@@ -67,7 +83,7 @@ Choose investment banking, private equity, a consulting case, risk management, q
 
 Choose a fictional draft to review. Flag every incorrect line, then calculate the corrected output independently from the original brief. A perfect set of flags earns one point and the calculation earns another. After submission each line shows the explanation, including missed errors and false alarms. Retrying replaces the draft and keeps the best result. The file figures remain the same for comparison.
 
-Both modes save drafts locally. Each technical point earns 10 XP, or 5 with a hint. Replays retain the highest XP for each interview question or review file. Submitted answers contribute to streaks and activity. These modes are separate from the 900 practice questions, practice accuracy and lesson mastery.
+Both modes save drafts locally. Each technical point earns 10 XP, or 5 with a hint. Replays retain the highest XP for each interview question or review file. Submitted answers contribute to streaks and activity. These modes are separate from the 1,040 practice questions, practice accuracy and lesson mastery.
 
 ## Explore the modelling lab
 
@@ -86,7 +102,7 @@ Open **Modelling lab → Calculators** for four additional tools. Each saves its
 - **Break-even** — reduce monthly capacity below 500 units to test whether the original cost structure is viable.
 - **Monte Carlo** — compare 95% and 99% tail losses on the same 10,000 simulated outcomes. Choose New sample to change the random seed. Re-enter a previous seed to reproduce it.
 
-Earlier profiles and backups remain compatible. The new lessons increase the completion denominator from 40 to 64. Previous completions stay intact. Case briefs use fixed local currencies. The example currency setting changes the labels on generic examples and calculators without applying an exchange rate.
+Earlier profiles and backups remain compatible. The lesson total has grown from 64 to 78. A lower completion percentage reflects the extra lessons. Existing completions, question IDs, notes and XP stay intact. Case briefs use fixed local currencies. The example currency setting changes the labels on generic examples and calculators without applying an exchange rate.
 
 ## Develop and test
 
@@ -108,7 +124,7 @@ npm run preview
 
 Playwright uses system Chromium at /usr/bin/chromium when present. Otherwise run `npx playwright install chromium` once. The browser suite uses the production build on localhost port 4173. Run the build before the browser tests. Tests cover financial reference values, every generated question variant, scoring, spaced review, browser persistence, backup restoration, responsive navigation and offline interaction after loading.
 
-Run `npm run audit:bank` to check the [900-question register](VALIDATION.csv). The optional `-- --decimal` flag also evaluates every exhibit with a separate Python implementation. Use `npm run release:check` for the whole suite and `npm run release:pack` to create the checked local ZIP, standalone copy and SHA-256 checksums. These two release commands require Python 3.10 or later. See [RELEASE.md](RELEASE.md).
+Run `npm run audit:bank` to check the [1,040-question register](VALIDATION.csv). The optional `-- --decimal` flag also evaluates every exhibit with a separate Python implementation. Use `npm run release:check` for the whole suite and `npm run release:pack` to create the checked local ZIP, standalone copy and SHA-256 checksums. These two release commands require Python 3.10 or later. See [RELEASE.md](RELEASE.md).
 
 ## Deploy
 
@@ -153,5 +169,6 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **6 · Interviews and model review, complete.** Added eight four-question interviews, three numerical variants per round, optional countdowns, transparent self-review criteria and ten files with line-by-line error feedback.
 - **7 · Adaptive learning, complete.** Added adaptive practice, a 14-question diagnostic, evidence-based score limits, career preparation, records, weekly goals and interactive analytics. Independent educational calibration remains open.
 - **8 · Release candidate.** Added reproducible financial checks, targeted calculation feedback, accessible navigation, improved backup recovery, an installable offline edition and local packaging. See [the validation register and outstanding reviews](RELEASE.md).
+- **9 · Curriculum expansion.** Added two lessons, two linked exhibits and 20 questions per subject. All 900 original question IDs remain available.
 
 Future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.

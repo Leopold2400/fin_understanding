@@ -1224,3 +1224,18 @@ dialog .row {
     scroll-behavior: auto !important;
   }
 }
+
+.additions > summary {
+  border-top: 0;
+  background: var(--soft);
+}
+.additions > summary .tile {
+  color: var(--accent);
+  background: var(--surface);
+}
+.additions > summary:focus-visible {
+  outline-offset: -3px;
+}
+.additions[open] > summary > svg {
+  transform: rotate(90deg);
+}

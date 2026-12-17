@@ -1,16 +1,9 @@
 import type { Challenge } from "./drills";
+import { expansion, type PracticePair } from "./expansion";
 import { find } from "./academy";
 
 // Each pair tests two different skills. # is the numerical scenario input.
-type Pair = [
-  string,
-  string,
-  (n: number) => number,
-  string,
-  string,
-  boolean,
-  string,
-];
+type Pair = [string, ...PracticePair];
 const pairs: Pair[] = [
   [
     "links",
@@ -705,6 +698,7 @@ const pairs: Pair[] = [
     false,
     "The existing cash flows stay fixed and the traded price adjusts.",
   ],
+  ...expansion.map(({ id, practice }): Pair => [id, ...practice]),
 ];
 
 export const applied = pairs.flatMap(

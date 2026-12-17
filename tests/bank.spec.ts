@@ -7,9 +7,9 @@ test("question bank supports selections across filters, solutions, saved questio
     page.getByRole("button", { name, exact: true }).click();
   await click("Question bank");
   const bank = page.locator(".bank");
-  await expect(bank).toContainText("900 results");
+  await expect(bank).toContainText("1,040 results");
   await click("Next");
-  await expect(bank).toContainText("Page 2 of 75");
+  await expect(bank).toContainText("Page 2 of 87");
   await click("Previous");
   const search = page.getByLabel("Search questions");
   await search.fill("Opening equity is");

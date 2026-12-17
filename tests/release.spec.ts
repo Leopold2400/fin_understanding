@@ -70,22 +70,34 @@ test("damaged local profile stays untouched until a valid restore is confirmed",
   await page.reload();
   await expect(page.getByRole("alert")).toBeVisible();
   await page.getByTitle("Settings", { exact: true }).click();
-  const restore = async (data: unknown) =>
-    page.locator("input[type=file]").setInputFiles({
-      name: "local.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(data)),
-    });
-  page.once("dialog", (d) => d.accept());
-  await restore({ ...initial, daily: { items: [] } });
+  // Reading the selected file is asynchronous. Wait for this specific dialogue
+  // to finish before uploading the next file or navigating away.
+  const restore = async (data: unknown, accept: boolean) => {
+    const [type] = await Promise.all([
+      page.waitForEvent("dialog").then(async (dialog) => {
+        if (accept) await dialog.accept();
+        else await dialog.dismiss();
+        return dialog.type();
+      }),
+      page.locator("input[type=file]").setInputFiles({
+        name: "local.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(data)),
+      }),
+    ]);
+    return type;
+  };
+  expect(await restore({ ...initial, daily: { items: [] } }, true)).toBe(
+    "alert",
+  );
   await expect(page.getByRole("alert")).toBeVisible();
-  page.once("dialog", (d) => d.dismiss());
-  await restore({ ...initial, name: "Cancelled" });
+  expect(await restore({ ...initial, name: "Cancelled" }, false)).toBe(
+    "confirm",
+  );
   await page.reload();
   await expect(page.getByRole("alert")).toBeVisible();
   await page.getByTitle("Settings", { exact: true }).click();
-  page.once("dialog", (d) => d.accept());
-  await restore({ ...initial, name: "Restored" });
+  expect(await restore({ ...initial, name: "Restored" }, true)).toBe("confirm");
   await expect(page.getByText(/Backup restored and saved/)).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page.getByLabel("First name").fill("Taylor");

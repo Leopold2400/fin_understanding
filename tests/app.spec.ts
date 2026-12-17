@@ -1,3 +1,4 @@
+import { topics } from "../src/content/academy";
 import { test, expect, type Page } from "@playwright/test";
 function click(page: Page, name: string) {
   return page.getByRole("button", { name, exact: true }).click();
@@ -23,7 +24,7 @@ test("knowledge check and storage", async ({ page }) => {
   await expect(page.getByText("2 / 2 correct")).toBeVisible();
   await page.reload();
   await expect(page.getByText("20 XP", { exact: true })).toBeVisible();
-  await expect(page.getByText("1 / 64")).toBeVisible();
+  await expect(page.getByText("1 / 78")).toBeVisible();
   await click(page, "Bookmarks");
   await expect(page.getByText("The three financial statements")).toBeVisible();
 });
@@ -99,10 +100,8 @@ test("filtered practice, history and review", async ({ page }) => {
       .filter({ hasText: "· Advanced" })
       .innerText()
   ).split(" · ")[0];
-  expect([
-    "Separating operational value creation",
-    "Debt schedules and cash sweeps",
-  ]).toContain(selected);
+  const lesson = topics.find((t) => t.title === selected);
+  expect(lesson).toMatchObject({ area: 2, level: 2 });
   await page.getByText("Show hint", { exact: false }).click();
   await page.getByPlaceholder("Enter a number").fill("1000");
   await click(page, "Check answer");

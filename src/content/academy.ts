@@ -1,3 +1,4 @@
+import { expansion } from "./expansion";
 import {
   depreciation,
   fcff,
@@ -1543,6 +1544,7 @@ export const topics = [
     "Reduce cash and reduce retained earnings",
     "Both an asset and a liability increase. No performance obligation has been satisfied for a customer.",
   ),
+  ...expansion,
 ];
 export const find = (id: string) => topics.find((t) => t.id === id)!;
 export const fmt = (n: number) =>
