@@ -37,7 +37,7 @@ Which change lifts quick assets without changing current assets?|Sell inventory 
 
 time|sinking|Equipment reserve|Annual effective interest. Payments are made at each year end for three years. Target and deposits are £k.|F8-m00053
 Annual deposit=10+n|Rate (%)=10|Target at year three=100
-first deposit value at maturity=a*(1+b/100)^2|interest on second deposit by maturity=a*b/100|total reserve at maturity=A+a+B+a|funding shortfall=c-C|annual deposit required from scratch=c*a/C
+first deposit value at maturity=a*(1+b/100)^2|interest on second deposit by maturity=a*b/100|total reserve at maturity=A+a+B+a|signed funding gap (target less reserve, negative for a surplus)=c-C|annual deposit required from scratch=c*a/C
 What happens if each deposit moves one year earlier?|Every deposit earns one more year|Only the last deposit grows|The target must also increase|Moving all payments to the start of each year adds one compounding period to each deposit.
 24.2 2 66.2 33.8 30.21148
 
@@ -188,7 +188,7 @@ Which assumption limits the benefit of very high market share?|Appointment capac
 retention|cohort|Subscription cohort|£k monthly recurring revenue. Losses, downgrades and upgrades refer to opening clients. New clients join at month end.|F18-m00114
 Opening revenue=100|Churned revenue=n|Downgrades=6|Upgrades=12|New bookings=15
 retained revenue before upgrades=a-b-c|gross retention in per cent=100*A/a|net retention in per cent=100*(A+d)/a|closing recurring revenue=A+d+e|new bookings needed to keep revenue flat=max(0,a-A-d)
-What explains rising total revenue with shrinking opening accounts?|New bookings can more than offset lost revenue|Upgrades are included in gross retention|New customers count as retained customers|New sales can conceal deterioration in the original cohort. Track existing accounts separately.
+If revenue from opening clients shrinks, how could total revenue still grow?|New bookings can more than offset lost revenue|Upgrades are included in gross retention|New customers count as retained customers|New sales can conceal deterioration in the original cohort. Track existing accounts separately.
 84 84 96 111 4
 
 capacity|lathe|Lathe schedule|Two parts use one scarce lathe. Produce whole parts to maximise contribution. Demand for A is unlimited, with no changeover costs.|M10-m68086

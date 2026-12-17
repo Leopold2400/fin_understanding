@@ -1,6 +1,6 @@
 # Finance & Consulting Academy
 
-A local-first learning app for university students and aspiring analysts. Version 0.7 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
+A local-first learning app for university students and aspiring analysts. Release candidate 1.0.0-rc.1 includes 64 lessons, 900 distinct practice questions, six consulting cases, six simulated workdays, eight interview tracks, ten error-detection files, three guided modelling workbooks and four interactive calculators. All companies and figures are fictional. This is educational material.
 
 ## Run the Academy
 
@@ -9,6 +9,8 @@ Open **Academy.html** in a modern desktop browser. This file bundles the code, s
 If your browser restricts local files or IndexedDB, serve the repository on a local web server. For example, with Python 3 installed, run `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist` after building, then visit http://127.0.0.1:5173. To serve a fresh checkout without a build, copy Academy.html into an empty folder, run `python3 -m http.server 5173 --bind 127.0.0.1` there and open http://127.0.0.1:5173/Academy.html.
 
 Use **Settings → Export progress** before clearing browsing data or switching file paths, browsers, hosts or ports. Restore with **Restore from a backup**. A confirmed restore replaces the current profile. Progress and notes stay in this browser’s IndexedDB database. Private browsing and some local file policies can make storage temporary or unavailable. The app warns if saving fails. Use one active tab at a time. Backups are plain JSON and include your notes, written case responses, simulator drafts and replies, interview answers, error reviews and model inputs.
+
+For offline reopening on a local server, run `npm ci`, `npm run build` and `npm run preview`. Open the URL printed by Vite. Check **Settings → Offline access** for **Ready offline**. Use **Install app** or **Add to Home Screen** if your browser offers it. [Release notes and verification](RELEASE.md) cover the standalone file, installation, backup recovery and known limits.
 
 ## Try a session
 
@@ -106,9 +108,11 @@ npm run preview
 
 Playwright uses system Chromium at /usr/bin/chromium when present. Otherwise run `npx playwright install chromium` once. The browser suite uses the production build on localhost port 4173. Run the build before the browser tests. Tests cover financial reference values, every generated question variant, scoring, spaced review, browser persistence, backup restoration, responsive navigation and offline interaction after loading.
 
+Run `npm run audit:bank` to check the [900-question register](VALIDATION.csv). The optional `-- --decimal` flag also evaluates every exhibit with a separate Python implementation. Use `npm run release:check` for the whole suite and `npm run release:pack` to create the checked local ZIP, standalone copy and SHA-256 checksums. These two release commands require Python 3.10 or later. See [RELEASE.md](RELEASE.md).
+
 ## Deploy
 
-Build, then publish **only the contents of dist** to a static HTTPS host. For GitHub Pages use a Pages workflow that runs npm ci and npm run build and uploads dist. For Cloudflare Pages use the same build command and select dist as the output directory. No API credentials, server functions or external database are required. The bundle includes inline scripts and styles, so an inline-blocking content security policy needs appropriate hashes. No client-side URL rewrites are needed. A hosted page requires an initial connection. Keep a copy of Academy.html for offline reopening.
+Build, then publish **only the contents of dist** to a static HTTPS host. For GitHub Pages use a Pages workflow that runs npm ci and npm run build and uploads dist. For Cloudflare Pages use the same build command and select dist as the output directory. No API credentials, server functions or external database are required. The bundle includes inline scripts and styles, so an inline-blocking content security policy needs appropriate hashes. No client-side URL rewrites are needed. The hosted edition needs an initial connection for installation. The local packaging commands leave the site unpublished.
 
 ## Code map
 
@@ -132,6 +136,8 @@ Build, then publish **only the contents of dist** to a static HTTPS host. For Gi
 | `src/**/*.test.ts` and `tests/*.spec.ts`    | Vitest and Playwright coverage                                                               |
 | scripts/package.mjs                         | Checks for external resources and packages the offline file with licences                    |
 
+The hosted package adds a manifest, icons and a scoped service worker through scripts/hosted.mjs and scripts/worker.js. The standalone file has no external runtime dependencies.
+
 Source edits go in src. Regenerate Academy.html with npm run build. See [the author guide](AUTHORING.md) for formulas, conventions and content changes.
 
 ## Milestones
@@ -146,6 +152,6 @@ Source edits go in src. Regenerate Academy.html with npm run build. See [the aut
 - **5 · Analyst simulator, complete.** Added 18 assignments across six roles with linked companies, inboxes, simulated deadlines, feedback, written self-review and workday reports.
 - **6 · Interviews and model review, complete.** Added eight four-question interviews, three numerical variants per round, optional countdowns, transparent self-review criteria and ten files with line-by-line error feedback.
 - **7 · Adaptive learning, complete.** Added adaptive practice, a 14-question diagnostic, evidence-based score limits, career preparation, records, weekly goals and interactive analytics. Independent educational calibration remains open.
-- **8 · Release checks.** Complete the financial content audit, accessibility review, cross-browser testing, installable PWA and deployment validation.
+- **8 · Release candidate.** Added reproducible financial checks, targeted calculation feedback, accessible navigation, improved backup recovery, an installable offline edition and local packaging. See [the validation register and outstanding reviews](RELEASE.md).
 
 Future features have no placeholder navigation. The current course samples each subject. It does not cover the full syllabus yet.

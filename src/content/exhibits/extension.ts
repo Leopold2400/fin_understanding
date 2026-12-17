@@ -2,7 +2,7 @@ export const extension = `
 capex|replacement|Replacement equipment|£k. The old machine is sold on day one. Fresh equipment is installed and available immediately. Capitalise installation and depreciate straight line over five years. No tax.|A11-m67897
 Old cost=90|Accumulated charge=60|Sale proceeds=20+n|New equipment=100|Installation=10|New residual=5
 old carrying value=a-b|signed disposal gain=c-A|new capitalised cost=d+e|net investing outflow as a positive amount=C-c|first full year charge=(C-f)/5|closing equipment value=C-E
-Why exclude the gain when reconciling profit to operating cash?|Sale proceeds belong in investing flows|The buyer pays no cash|Gains are a financing flow|Removing a disposal gain from profit prevents double counting when the whole cash receipt appears in investing flows.
+Why reverse any disposal gain or loss when reconciling profit to operating cash?|Sale proceeds belong in investing flows|The buyer pays no cash|Gains are a financing flow|Subtracting a gain or adding back a loss prevents double counting when the whole cash receipt appears in investing flows.
 30 0 110 80 21 89
 
 impairment|recover|Asset recovery test|£m. A single asset uses the higher of value in use and fair value less disposal costs. Ignore tax. Depreciate the post-test amount equally over four years with no residual.|A11-m67899
@@ -272,12 +272,12 @@ What invalidates a literal probability reading of market prices?|A priced risk p
 fiscal|debtpath|Debt dynamics|£bn. Apply interest to opening debt only. Add interest and subtract the primary surplus to obtain closing debt. No valuation adjustments.|E30-m63972
 Opening debt=800|Opening GDP=1000|Effective interest (%)=5|Nominal GDP growth (%)=2+n/10|Primary surplus=10
 annual debt interest=a*c/100|closing GDP=b*(1+d/100)|closing debt=a+A-e|closing debt ratio in per cent=100*C/B|primary surplus required to keep the opening ratio=a+A-B*a/b
-Why can a primary surplus coexist with a rising debt ratio?|Interest exceeds the stabilising effect of growth and the surplus|A surplus directly adds to debt|GDP is measured at constant prices here|Compare the effective interest cost with nominal growth. A small primary surplus may be insufficient to stabilise debt.
+Under what condition can a primary surplus coexist with a rising debt ratio?|Interest exceeds the stabilising effect of growth and the surplus|A surplus directly adds to debt|GDP is measured at constant prices here|Compare the effective interest cost with nominal growth. A small primary surplus may be insufficient to stabilise debt.
 40 1030 830 80.58252 16
 
 real|linker|Inflation-linked principal|Use a simple indexed bond with no lag or floor. The annual fixed real coupon applies to adjusted principal. Amounts in £.|E22-m64138
 Original principal=1000|Base index=200|Current index=200+n|Real coupon (%)=2
-index ratio=c/b|adjusted principal=a*A|inflation uplift=B-a|current nominal coupon=B*d/100|current coupon in base-year pounds=D/A
+index ratio=c/b|adjusted principal=a*A|inflation uplift=B-a|current nominal coupon=B*d/100|current coupon at base-year prices=D/A
 Why does the nominal coupon rise here?|The fixed percentage applies to a larger indexed base|The real coupon rate rises with inflation|The coupon is paid twice|Indexation changes the nominal principal. Dividing by the price index ratio restores the coupon’s original purchasing power.
 1.05 1050 50 21 20
 

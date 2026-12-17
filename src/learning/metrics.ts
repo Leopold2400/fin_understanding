@@ -94,7 +94,26 @@ export function mistake(
     : [find(a.id).generate(a.n).answer];
   for (const [i, n] of expected.entries()) {
     const v = Number(values[i]);
-    if (!v || !n || Math.abs(n - v) <= 0.005000001) continue;
+    if (!Number.isFinite(v) || Math.abs(n - v) <= 0.005000001) continue;
+    const matches = (x: number) => Math.abs(v - x) <= 0.005000001;
+    if (!drill) {
+      if (a.id === "bridge" && matches(120))
+        return "Enterprise versus equity value";
+      if (a.id === "bridge" && matches(n - 8)) return "Excess cash omitted";
+      if (a.id === "time" && matches((10 * a.n) / 1.08))
+        return "Discount period";
+      if (a.id === "terminal" && matches(n / 1.02))
+        return "Terminal cash flow timing";
+      if (a.id === "policy" && matches(25 + a.n))
+        return "Headline versus surprise";
+      if (a.id === "policy" && v !== 0 && matches(n / 100))
+        return "Basis points";
+      if (a.id === "wacc" && matches(11 - (5 * (20 + 2 * a.n)) / 100))
+        return "Interest tax shield";
+      if (a.id === "fx" && matches(5 * a.n * 1.25))
+        return "Exchange rate direction";
+    }
+    if (!v || !n) continue;
     if (Math.abs(v + n) <= 0.005000001) return "Reversed sign";
     if (
       [100, 0.01, 1000, 0.001, 1e6, 1e-6].some(
@@ -102,6 +121,8 @@ export function mistake(
       )
     )
       return "Possible unit or percentage error";
+    if (Math.abs(v - n) < 0.05 && Math.abs(v - Number(n.toFixed(1))) < 1e-9)
+      return "Possible early rounding";
   }
   return "Other calculation";
 }

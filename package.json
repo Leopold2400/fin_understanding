@@ -1,7 +1,7 @@
 {
   "name": "finance-consulting-academy",
   "private": true,
-  "version": "0.7.0",
+  "version": "1.0.0-rc.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,10 @@
     "build": "tsc --noEmit && vite build && node scripts/package.mjs",
     "test": "vitest run src",
     "test:e2e": "playwright test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:bank": "node scripts/audit.mjs",
+    "release:check": "npm run audit:bank -- --decimal && npm run build && npm test && npm run test:e2e",
+    "release:pack": "python3 scripts/archive.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -19,10 +22,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",

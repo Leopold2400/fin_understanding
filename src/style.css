@@ -93,12 +93,13 @@ small b,
   --surface: #fff;
   --bg: #f5f7fb;
   --fg: #111e36;
-  --muted: #607089;
+  --muted: #53647d;
   --text: #43516a;
   --line: #e1e6ef;
   --accent: #245ce0;
   --soft: #eff5ff;
-  --green: #108364;
+  --green: #087157;
+  --loss: #b42d3c;
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
@@ -114,6 +115,7 @@ small b,
   --accent: #8cb5ff;
   --soft: #1c335a;
   --green: #52dcaf;
+  --loss: #ff9a9f;
 }
 .inline,
 .line,
@@ -749,7 +751,7 @@ input[type="checkbox"] {
 }
 .miss,
 .negative {
-  color: #dc5656;
+  color: var(--loss);
 }
 summary::-webkit-details-marker {
   display: none;
@@ -965,7 +967,13 @@ dialog .row {
     width: 19px;
     height: 19px;
   }
-  .search span,
+  .search span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
   kbd,
   .sep,
   .intro span {
@@ -1176,5 +1184,43 @@ dialog .row {
 @media (max-width: 370px) {
   .statement .bar {
     display: none;
+  }
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  color: var(--fg);
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 6px;
+}
+.skip:focus {
+  transform: none;
+}
+.formula {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+@media (max-width: 900px) {
+  body:has(.mobile) {
+    overflow: hidden;
+  }
+  .mobile aside {
+    overscroll-behavior: contain;
+  }
+  .workspace button.icon {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

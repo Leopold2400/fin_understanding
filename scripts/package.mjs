@@ -1,3 +1,4 @@
+import { hosted } from "./hosted.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 const deps = [
   "react",
@@ -23,5 +24,5 @@ const bundled = page.replace(
     notices +
     "</script></body>",
 );
-writeFileSync("dist/index.html", bundled);
+hosted(bundled);
 writeFileSync("Academy.html", bundled);

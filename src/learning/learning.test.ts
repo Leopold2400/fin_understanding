@@ -1,3 +1,4 @@
+import { drillFor } from "../content/drills";
 import { it, expect } from "vitest";
 import {
   initial,
@@ -59,7 +60,18 @@ function attempt(offset = 0, patch: Partial<Attempt> = {}): Attempt {
 }
 function distinct(id: string) {
   const pool = bank.filter((a) => a.id === id);
-  return [-7, -6, -5, -4, -1, 0].map((d, i) => attempt(d, pool[i]));
+  return [-7, -6, -5, -4, -1, 0].map((d, i) =>
+    attempt(d, {
+      ...pool[i],
+      ...(pool[i].drill
+        ? {
+            value: JSON.stringify(
+              drillFor(pool[i].drill!).build(pool[i].n).answers,
+            ),
+          }
+        : {}),
+    }),
+  );
 }
 function run(
   mode: string,

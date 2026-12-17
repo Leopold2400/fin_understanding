@@ -227,6 +227,26 @@ export function Practice({
     </>
   );
 }
+const checks: Record<string, string> = {
+  "Enterprise versus equity value":
+    "Your number matches the value of the operations. To find the shareholders’ proceeds, deduct debt and add excess cash.",
+  "Excess cash omitted":
+    "Your figure matches enterprise value less debt. Excess cash also belongs to the shareholders in this example.",
+  "Discount period":
+    "Your figure matches one year of discounting. The payment is two years away, so divide by the annual growth factor twice.",
+  "Terminal cash flow timing":
+    "This matches a perpetuity starting with year 5 cash flow. At the end of year 5 the next payment is year 6 FCFF. Grow the final forecast once.",
+  "Headline versus surprise":
+    "This matches the announced increase. Subtract the move that markets had already priced in.",
+  "Basis points":
+    "Your answer matches the change in percentage points. Multiply it by 100 for basis points. A move from 3% to 3.25% is 25 bp.",
+  "Interest tax shield":
+    "Your number matches a weighted average using pre-tax debt. Adjust only the cost of debt for the deductible interest.",
+  "Exchange rate direction":
+    "This matches multiplication by euros per pound. Divide euros by euros per pound to leave pounds.",
+  "Possible early rounding":
+    "This matches the result rounded to one decimal place. Carry full precision through each step and round the final answer to two decimal places.",
+};
 export function solution(
   a: Task & Pick<Attempt, "currency" | "value" | "correct">,
 ) {
@@ -246,6 +266,11 @@ export function solution(
             ? t.choices[0]
             : fmt(ex.answer) + " " + m(ex.unit)}
       </strong>
+      {flag && checks[flag] && (
+        <p>
+          <strong>{flag}.</strong> {checks[flag]}
+        </p>
+      )}
       {flag === "Reversed sign" && (
         <p>
           <strong>Check the sign.</strong> The amount matches in size but runs
@@ -451,7 +476,7 @@ export function Exercise({
                 <small>
                   {ex.unit === "jobs"
                     ? "Enter whole jobs."
-                    : "Round to two decimal places. Use a decimal point and omit unit symbols."}
+                    : "Round to two decimal places. Use a decimal point, include any minus sign and omit unit symbols."}
                 </small>
               </label>
             )}

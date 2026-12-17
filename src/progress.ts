@@ -7,7 +7,7 @@ import {
 } from "./assessment/state";
 import { validOffice, workDates, type Office } from "./simulator/state";
 import { bank, keyOf } from "./content/bank";
-import { drillFor, grade } from "./content/drills";
+import { drillFor, grade, isReady } from "./content/drills";
 import { validCases, type Casebook } from "./cases/state";
 import { validLab, type LabState } from "./lab/state";
 import { find, topics, paths } from "./content/academy";
@@ -122,7 +122,7 @@ export function correct(t: Task, answer: string) {
   if (t.choice) return answer === topic.choices[0];
   const expected = topic.generate(t.n);
   return (
-    answer.trim() !== "" &&
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(answer.trim()) &&
     Math.abs(Number(answer) - expected.answer) <=
       (expected.unit === "jobs" ? 0 : 0.0050000001)
   );
@@ -140,12 +140,18 @@ export function due(p: Profile, now = Date.now()) {
     .sort((a, b) => Number(a.correct) - Number(b.correct) || a.time - b.time);
 }
 const natural = (x: number) => Number.isSafeInteger(x) && x >= 0;
+const currency = (c: string) => ["£", "€", "$"].includes(c);
+const calendarDay = (s: string) =>
+  typeof s === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+  Number.isFinite(Date.parse(s)) &&
+  new Date(s).toISOString().slice(0, 10) === s;
 export function validate(data: unknown): data is Profile {
   const p = data as Profile;
   const valid = (t: Task) =>
     t &&
     !!find(t.id) &&
-    (t.drill === undefined || drillFor(t.drill)?.id === t.id) &&
+    (t.drill === undefined || (!t.choice && drillFor(t.drill)?.id === t.id)) &&
     typeof t.choice === "boolean" &&
     Number.isInteger(t.n) &&
     t.n >= 2 &&
@@ -164,13 +170,15 @@ export function validate(data: unknown): data is Profile {
         natural(a.round.elapsed))) &&
     typeof a.value === "string" &&
     typeof a.correct === "boolean" &&
-    Number.isFinite(a.time) &&
-    typeof a.date === "string" &&
-    Number.isInteger(a.xp) &&
+    natural(a.time) &&
+    a.time <= 8640000000000000 &&
+    calendarDay(a.date) &&
+    (!a.drill || isReady(a.drill, a.n, a.value)) &&
+    Number.isSafeInteger(a.xp) &&
     a.xp >= 0 &&
     typeof a.hint === "boolean" &&
     typeof a.mode === "string" &&
-    typeof a.currency === "string";
+    currency(a.currency);
   return (
     !!p &&
     typeof p.name === "string" &&
@@ -186,6 +194,8 @@ export function validate(data: unknown): data is Profile {
       (list) => Array.isArray(list) && list.every((id) => !!find(id)),
     ) &&
     !!p.notes &&
+    typeof p.notes === "object" &&
+    !Array.isArray(p.notes) &&
     Object.entries(p.notes).every(
       ([k, v]) => !!find(k) && typeof v === "string",
     ) &&
@@ -197,16 +207,25 @@ export function validate(data: unknown): data is Profile {
     (p.office === undefined || validOffice(p.office)) &&
     (p.casebook === undefined || validCases(p.casebook)) &&
     (p.lab === undefined || validLab(p.lab)) &&
-    (!p.daily ||
-      (Array.isArray(p.daily.items) &&
+    (p.daily === undefined ||
+      (!!p.daily &&
+        p.daily.mode === "Daily challenge" &&
+        Array.isArray(p.daily.items) &&
         p.daily.items.length === 10 &&
         p.daily.items.every(valid) &&
         Array.isArray(p.daily.answers) &&
         p.daily.answers.length <= 10 &&
-        p.daily.answers.every(result) &&
-        typeof p.daily.day === "string" &&
-        Number.isFinite(p.daily.start) &&
-        typeof p.daily.currency === "string"))
+        p.daily.answers.every(
+          (a, i) =>
+            result(a) &&
+            keyOf(a) === keyOf(p.daily!.items[i]) &&
+            a.n === p.daily!.items[i].n &&
+            a.mode === p.daily!.mode &&
+            a.currency === p.daily!.currency,
+        ) &&
+        calendarDay(p.daily.day) &&
+        natural(p.daily.start) &&
+        currency(p.daily.currency)))
   );
 }
 

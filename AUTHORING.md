@@ -167,3 +167,13 @@ Use the five-line blocks in `src/content/exhibits` for problems that share a set
 5. Enter independently calculated values for all targets at n = 10, separated by spaces. Keep full precision in the calculations. The displayed intermediate figures are rounded. The checker accepts absolute differences of 0.005 in the requested unit.
 
 Keep the slug and target order stable for history. Verify references, generated figures, units and economic assumptions across the range before publishing. A full exhibit session shares the same scenario between its questions. Sampling a calculation separately should still provide every necessary input.
+
+## Release checks for content changes
+
+Run `npm run audit:bank -- --write --decimal` after changing the bank. This regenerates VALIDATION.csv and compares the JS exhibit engine with independent decimal evaluation. The decimal option needs Python 3.10 or later. Run `npm run audit:bank` alone for a read-only register check. Inspect the CSV diff. Keep historical IDs, answer encoding and question order within linked exhibits stable. A new bank size requires updating the expected count and module totals in the audit and test fixtures.
+
+For a new calculation, work a benchmark independently, state units and direction in the question, and check both ends of the seed range. Verify that a generated decision remains reasonable when a number changes sign or crosses a threshold. Check the worked example using the information actually visible to a learner. If an interpretation needs an extra assumption, state it or make the question explicitly conditional.
+
+The release script parses the same formulas with a separate evaluator. It cannot catch a shared modelling error. Record a supporting chapter and any primary specialist source in SOURCES.md. Treat a general chapter as background. For new feedback rules in src/learning/metrics.ts, test a specific wrong value and the accepted result. Explain the numerical match in src/Exercises.tsx without claiming to know the learner’s reasoning.
+
+Before distributing an update, run the checks in [RELEASE.md](RELEASE.md) and regenerate Academy.html. The installable edition lives in dist. Changes to its assets produce a new worker cache key automatically.

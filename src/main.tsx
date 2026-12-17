@@ -1,3 +1,4 @@
+import { offlineStatus } from "./offline";
 import { analystXP, workDates } from "./simulator/state";
 import { Bank, useBank } from "./Bank";
 import { ListChecks } from "lucide-react";
@@ -155,6 +156,29 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
     [modal, show] = useState(""),
     dialog = useRef<HTMLDialogElement>(null);
   const bankState = useBank();
+  const [offline, setOffline] = useState("Preparing offline access…");
+  useEffect(() => {
+    if (import.meta.env.PROD) void offlineStatus().then(setOffline);
+    else
+      setOffline(
+        "Development server. Use the production build for offline access.",
+      );
+  }, []);
+  const menuButton = useRef<HTMLButtonElement>(null),
+    side = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (mobile) {
+      side.current?.querySelector<HTMLButtonElement>(".nav.active")?.focus();
+      const query = window.matchMedia("(min-width: 901px)");
+      const close = () => toggle(false);
+      query.addEventListener("change", close);
+      wasOpen.current = true;
+      return () => query.removeEventListener("change", close);
+    }
+    if (wasOpen.current) menuButton.current?.focus();
+    wasOpen.current = false;
+  }, [mobile]);
   const [note, edit] = useState(""),
     [now, tick] = useState(Date.now);
   useEffect(() => {
@@ -178,10 +202,16 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
       dialog.current?.querySelector("input")?.focus();
     } else dialog.current?.close();
   }, [modal]);
+  const blocked = useRef(failed);
+  const [backupStatus, reportBackup] = useState("");
   function save(changes: Partial<Profile>) {
     const next = { ...p, ...changes };
     set(next);
-    if (!failed) store.put({ id: 1, data: next }).catch(() => setError(true));
+    if (!blocked.current)
+      store
+        .put({ id: 1, data: next })
+        .then(() => setError(false))
+        .catch(() => setError(true));
   }
   function clear() {
     window.scrollTo(0, 0);
@@ -1025,6 +1055,8 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           </label>
         </section>
         <section className="card article stack">
+          <h2>Offline access</h2>
+          <p role="status">{offline}</p>
           <h2>Local progress</h2>
           <p>
             Data stays in this browser. Download a backup before moving the
@@ -1054,6 +1086,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                 const f = e.target.files?.[0];
                 if (!f) return;
                 e.target.value = "";
+                reportBackup("");
                 try {
                   const next = JSON.parse(await f.text());
                   if (!validate(next)) throw Error();
@@ -1061,18 +1094,20 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
                     confirm(
                       "Replace your current progress and notes with this backup?",
                     )
-                  )
-                    save({
-                      lab: undefined,
-                      casebook: undefined,
-                      office: undefined,
-                      assessments: undefined,
-                      weeklyGoal: undefined,
-                      savedQuestions: undefined,
-                      last: undefined,
-                      daily: undefined,
-                      ...next,
-                    });
+                  ) {
+                    try {
+                      await store.put({ id: 1, data: next });
+                    } catch {
+                      reportBackup(
+                        "Restore failed. Check browser storage permissions and free space. Your current progress is unchanged.",
+                      );
+                      return;
+                    }
+                    blocked.current = false;
+                    setError(false);
+                    set(next);
+                    reportBackup("Backup restored and saved on this device.");
+                  }
                 } catch {
                   alert(
                     "This is not a valid Academy backup. Your progress has not changed.",
@@ -1081,6 +1116,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
               }}
             />
           </label>
+          {backupStatus && <p role="status">{backupStatus}</p>}
         </section>
       </div>
     );
@@ -1205,7 +1241,10 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           onClick={() => toggle(false)}
         />
       )}
-      <aside>
+      <a className="skip" href="#content" inert={mobile}>
+        Skip to content
+      </a>
+      <aside id="sidebar" ref={side}>
         <button className="brand inline" onClick={() => go("Dashboard")}>
           <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
             <path fill="#559cff" d="M1 34L17 5h8L9 34z" />
@@ -1249,7 +1288,7 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           {nav("Settings")}
         </div>
       </aside>
-      <div className="workspace">
+      <div className="workspace" inert={mobile}>
         <header>
           <div className="inline">
             <button
@@ -1262,6 +1301,9 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             <button
               className="icon hamburger"
               aria-label="Menu"
+              ref={menuButton}
+              aria-expanded={mobile}
+              aria-controls="sidebar"
               onClick={() => toggle(true)}
             >
               <Menu size={21} />
@@ -1272,12 +1314,12 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
           <div className="inline tools">
             <button
               className="search inline"
-              aria-label="Search academy"
+              aria-keyshortcuts="Control+k Meta+k"
               onClick={() => show("Search")}
             >
               <Search size={16} />
-              <span>Search academy...</span>
-              <kbd>⌘ K</kbd>
+              <span>Search academy</span>
+              <kbd>{/Mac/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
             </button>
             <button
               className="icon"
@@ -1297,11 +1339,12 @@ function App({ data, failed }: { data: Profile; failed: boolean }) {
             </button>
           </div>
         </header>
-        <main>
+        <main id="content" tabIndex={-1}>
           {error && (
             <div role="alert" className="example">
               Browser storage unavailable. Export your progress from Settings
-              before closing.
+              before closing. If your stored profile is damaged, restoring a
+              valid backup can recover saving.
             </div>
           )}
           {content}

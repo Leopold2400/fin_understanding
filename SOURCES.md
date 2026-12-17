@@ -1,4 +1,4 @@
-# Academy content review · 0.6
+# Academy content review · 1.0.0-rc.1
 
 The 900 prompts are Academy originals. The initial 146 prompts have no per-question provenance log. The reading map below is retrospective. It identifies sources for underlying concepts, without attributing the questions or individual answers to the publisher.
 
@@ -9,6 +9,12 @@ The linked OpenStax editions are official GitHub snapshots. Each link points to 
 US accounting textbooks supply general concepts. For an IFRS conclusion, the stated IFRS standard takes precedence. Direct access to the IFRS website was unavailable during this pass. References labelled further reading are suggested checks, including IAS 36, IFRS 3 and the Basel framework. They have not been independently verified here.
 
 In particular, the introductory readings cover inputs to many specialist questions. They do not establish all the specific buyout sweep conventions, takeover assumptions, regulatory risk measures or consulting judgements. These applications use the stated hypothetical terms. A full question-by-question specialist audit remains open. Check those claims against primary guidance or a specialist text before marking them verified.
+
+## Release audit
+
+[VALIDATION.csv](VALIDATION.csv) maps all 900 stable question IDs to their format, module, lesson, difficulty and supporting reading. All 65 distinct bank references matched module IDs in the local OpenStax collection. The follow-up column identifies additional specialist readings where listed. Blank cells do not imply specialist approval. This check covered the local snapshots. Direct online verification of IFRS, Basel and NYU valuation references was unavailable.
+
+The review clarified signed reserve gaps when deposits exceed the target, separated an opening cohort decline from a hypothetical decline, covered losses as well as gains on equipment disposal and clarified the condition for a rising debt ratio. It also removed a fixed currency name from an inflation-linked coupon label. Tests exercise automated grading on 18,000 prompt and seed pairs. A second arithmetic implementation checked the 10,040 exhibit outputs. See [RELEASE.md](RELEASE.md) for the scope of each check.
 
 ## Interviews and error detection
 
